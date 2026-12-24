@@ -230,41 +230,126 @@ def readme_section(meta: dict, papers: list[dict]) -> str:
     roles = Counter(p["role"] for p in shown if p["role"])
     years = [p["y"] for p in shown if p["y"]]
 
-    out = [START, "",
-           f"**{len(shown)} papers** from the ACL Anthology, {min(years)} to {max(years)}. "
-           f"Updated {meta['month']}. "
-           f"[Search them all on the website]({SITE_URL}).", "",
-           "| Role of Bangla | Papers |", "| --- | ---: |"]
+    contribs = Counter(c for p in shown for c in p["c"])
+    order = sorted(by_task, key=lambda t: (t == "other", -len(by_task[t])))
+
+    out = [START, "", "## At a glance", "",
+           f"**{len(shown)} papers** from {min(years)} to {max(years)}, last refreshed {meta['month']}. "
+           f"The [website]({SITE_URL}) searches all of them, including abstracts.", "",
+           "<table>", "<tr>", '<td valign="top">', "",
+           "| Role of Bangla | Papers |", "| :-- | --: |"]
     for r in ["primary", "multilingual_few", "multilingual_many"]:
         out.append(f"| {names['role'][r]} | {roles.get(r, 0)} |")
-    out.append("")
+    out += ["", "</td>", '<td valign="top">', "", "| Largest tasks | Papers |", "| :-- | --: |"]
+    for t in [t for t in order if t != "other"][:5]:
+        out.append(f"| {names['task'].get(t, t)} | {len(by_task[t])} |")
+    out += ["", "</td>", '<td valign="top">', "", "| Contribution | Papers |", "| :-- | --: |"]
+    for c in ["dataset", "shared_task", "tool", "survey"]:
+        out.append(f"| {names['c'][c]} | {contribs.get(c, 0)} |")
+    out += ["", "</td>", "</tr>", "</table>", ""]
 
     new = [p for p in shown if p["new"]]
     if new:
-        out += [f"### New this month ({len(new)})", ""]
+        out += [f"## New this month ({len(new)})", ""]
         out += [line(p, names) for p in new] + [""]
 
-    out += ["### Papers by task", ""]
-    order = sorted(by_task, key=lambda t: (t == "other", -len(by_task[t])))
+    out += ["## Papers by task", "",
+            "Each task opens to its papers, newest first. Tags mark what a paper contributes.", ""]
     for t in order:
         ps = by_task[t]
         out += ["<details>",
                 f"<summary><b>{names['task'].get(t, t)}</b> ({len(ps)})</summary>", ""]
         out += [line(p, names) for p in ps]
         out += ["", "</details>", ""]
-    out += ["Task and contribution labels come from decision models and can be wrong. "
+    out += ["> [!NOTE]",
+            "> Task and contribution labels come from decision models and can be wrong. "
             "Papers that only mention Bangla in passing are left out here but are on the website.",
             "", END]
     return "\n".join(out)
 
 
-def write_readme(section: str) -> None:
+def replace_block(text: str, name: str, content: str) -> str:
+    start, end = f"<!-- {name}:START -->", f"<!-- {name}:END -->"
+    if start not in text or end not in text:
+        return text
+    return text[: text.index(start)] + start + content + end + text[text.index(end) + len(end):]
+
+
+def write_readme(section: str, badges: str) -> None:
     text = README.read_text(encoding="utf-8") if README.exists() else ""
     if START in text and END in text:
         text = text[: text.index(START)] + section + text[text.index(END) + len(END):]
     else:
         text = (text.rstrip() + "\n\n" if text else "# **Awesome** - Bangla NLP Papers\n\n") + section + "\n"
+    text = replace_block(text, "BADGES", badges)
     README.write_text(text, encoding="utf-8")
+
+
+def badges(meta: dict, papers: list[dict]) -> str:
+    n = sum(p["role"] != "passing" for p in papers)
+    repo = "sakhadib/Awesome-Bangla-NLP-Papers"
+    items = [
+        ("Awesome", "https://awesome.re/badge.svg", "https://awesome.re"),
+        (f"{n} papers", f"https://img.shields.io/badge/papers-{n}-2B3A8C?style=flat-square",
+         SITE_URL),
+        (f"Updated {meta['month']}",
+         f"https://img.shields.io/badge/updated-{meta['month'].replace('-', '--')}-B07A00?style=flat-square",
+         f"https://github.com/{repo}/actions/workflows/update.yml"),
+        ("Search the website", "https://img.shields.io/badge/search-website-1C2240?style=flat-square",
+         SITE_URL),
+        ("GitHub stars", f"https://img.shields.io/github/stars/{repo}?style=flat-square&color=2B3A8C",
+         f"https://github.com/{repo}/stargazers"),
+    ]
+    return "\n" + "\n".join(f'  <a href="{u}"><img alt="{a}" src="{img}"></a>' for a, img, u in items) + "\n"
+
+
+def draw_hero_bars(papers: list[dict]) -> None:
+    """Redraw the bar chart inside assets/hero-*.svg from this month's papers."""
+    spec_file = ROOT / "assets" / "digits.json"
+    if not spec_file.exists():
+        return
+    spec = json.loads(spec_file.read_text(encoding="utf-8"))
+    c, glyphs = spec["chart"], spec["glyphs"]
+    counts = Counter(p["y"] for p in papers if p["y"] and p["role"] != "passing")
+    if not counts:
+        return
+    lo, hi = min(counts), max(counts)
+    years = list(range(lo, hi + 1))
+    peak = max(counts.values())
+    gap = 3
+    bw = (c["x1"] - c["x0"] - gap * (len(years) - 1)) / len(years)
+    height = c["base"] - c["top"]
+
+    def label(year: int, x: float, anchor: str, fill: str) -> str:
+        s = str(year)
+        w = sum(glyphs[d]["w"] for d in s)
+        x -= {"start": 0, "middle": w / 2, "end": w}[anchor]
+        out = []
+        for d in s:
+            out.append(f'<path transform="translate({x:.1f} {c["label_y"]})" d="{glyphs[d]["d"]}"/>')
+            x += glyphs[d]["w"]
+        return f'<g fill="{fill}">' + "".join(out) + "</g>"
+
+    for name, t in spec["themes"].items():
+        f = ROOT / "assets" / f"hero-{name}.svg"
+        if not f.exists():
+            continue
+        g = []
+        for i, y in enumerate(years):
+            n = counts.get(y, 0)
+            h = max(2.0, n / peak * height) if n else 0
+            x = c["x0"] + i * (bw + gap)
+            fill = t["halud"] if y == hi else t["bar"]
+            if h:
+                g.append(f'<rect x="{x:.1f}" y="{c["base"] - h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="1.5" fill="{fill}"/>')
+        g.append(f'<path d="M{c["x0"]} {c["base"] + 0.5}H{c["x1"]}" stroke="{t["ink"]}" stroke-width="1"/>')
+        g.append(label(lo, c["x0"], "start", t["muted"]))
+        g.append(label(hi, c["x1"], "end", t["muted"]))
+        for y in years:
+            if y % 10 == 0 and y - lo > 3 and hi - y > 3:
+                i = y - lo
+                g.append(label(y, c["x0"] + i * (bw + gap) + bw / 2, "middle", t["muted"]))
+        f.write_text(replace_block(f.read_text(encoding="utf-8"), "BARS", "".join(g)), encoding="utf-8")
 
 
 def main() -> int:
@@ -273,10 +358,11 @@ def main() -> int:
     (SITE / "papers.json").write_text(
         json.dumps({"meta": meta, "papers": papers}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8")
-    write_readme(readme_section(meta, papers))
+    write_readme(readme_section(meta, papers), badges(meta, papers))
+    draw_hero_bars(papers)
     print(f"{meta['month']}: {meta['count']} papers ({meta['labelled']} labelled), "
           f"{sum(p['new'] for p in papers)} new")
-    print("Wrote site/papers.json and README.md")
+    print("Wrote site/papers.json, README.md and the hero chart")
     return 0
 
 
