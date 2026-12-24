@@ -1,3 +1,5 @@
 raw/*.part
 __pycache__/
 .venv/
+.env
+scripts/.env
