@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Build the website data and the README paper list.
 
-Reads the latest bibtex/<month>.bib (every paper with its BibTeX) and the
-merged labels in results/<month>/merged.json (newest month wins per paper),
-then writes:
+Reads bibtex/papers.bib (every paper with its BibTeX), bibtex/new/*.bib (the
+month each paper first appeared) and results/merged.json (labels), then writes:
 
-    site/papers.json   everything the search site needs
-    README.md          the part between the PAPERS markers is regenerated
+    site/papers.json      everything the search site needs (built, not committed)
+    README.md             the parts between the PAPERS and BADGES markers
+    assets/hero-*.svg     the papers-per-year chart
 
 Usage (from repo root):
     python3 scripts/build_site.py
@@ -136,28 +136,29 @@ def entries(path: Path):
 
 
 def load_labels() -> dict[str, dict]:
-    labels: dict[str, dict] = {}
-    for folder in sorted(p for p in RESULTS.glob("*") if p.is_dir()):
-        f = folder / "merged.json"
-        if f.exists():
-            for r in json.loads(f.read_text(encoding="utf-8")):
-                labels[r["key"]] = r
-    return labels
+    f = RESULTS / "merged.json"
+    if not f.exists():
+        return {}
+    return {r["key"]: r for r in json.loads(f.read_text(encoding="utf-8"))}
 
 
 def build() -> tuple[dict, list[dict]]:
-    bibs = sorted(BIB_DIR.glob("*.bib"))
-    if not bibs:
-        sys.exit("No bibtex/*.bib found. Run scripts/process.py first.")
-    latest = bibs[-1]
+    latest = BIB_DIR / "papers.bib"
+    if not latest.exists():
+        sys.exit("No bibtex/papers.bib found. Run scripts/process.py first.")
+    meta_file = BIB_DIR / "meta.json"
+    updated = (json.loads(meta_file.read_text(encoding="utf-8")).get("updated")
+             if meta_file.exists() else dt.date.today().strftime("%Y-%m"))
 
     first_seen: dict[str, str] = {}
-    for b in bibs:
+    new_files = sorted((BIB_DIR / "new").glob("*.bib"))
+    for b in new_files:
         for key, _ in entries(b):
             first_seen.setdefault(key, b.stem)
 
     labels = load_labels()
-    has_history = len(bibs) > 1
+    # The first month holds the whole back catalogue, so nothing is "new" until a second month exists.
+    has_history = len(new_files) > 1
     papers = []
     for key, bib in entries(latest):
         L = labels.get(key, {})
@@ -181,12 +182,12 @@ def build() -> tuple[dict, list[dict]]:
             "mod": lab.get("modality"),
             "c": lab.get("contributions", []),
             "rv": bool(L.get("review")),
-            "new": has_history and first_seen.get(key) == latest.stem,
+            "new": has_history and first_seen.get(key) == updated,
         })
     papers.sort(key=lambda p: (-(p["y"] or 0), -(p["mo"] or 0), p["t"].lower()))
 
     meta = {
-        "month": latest.stem,
+        "month": updated,
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
         "count": len(papers),
         "labelled": sum(1 for p in papers if p["task"]),

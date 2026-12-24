@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """Merge decision-model results from several models into final labels.
 
-Reads every results/<month>/*.jsonl written by classify.py (default: the
-latest month), averages each model's probabilities per question (a soft
-vote), and writes:
+Reads results/<model>.jsonl for every model in scripts/models.txt, keeps the
+papers still in bibtex/papers.bib, averages each model's probabilities per
+question (a soft vote), and writes:
 
-    results/<month>/merged.json   full record per paper: labels, averaged
-                                  probabilities, each model's own label
-    results/<month>/merged.csv    one row per paper, labels only
-    results/<month>/review.csv    papers that need a human look, with reasons
+    results/merged.json   full record per paper: labels, averaged
+                          probabilities, each model's own label
+    results/merged.csv    one row per paper, labels only
+    results/review.csv    papers that need a human look, with reasons
 
 Usage (from repo root):
     python3 scripts/merge.py
-    python3 scripts/merge.py --month 2026-12
-    python3 scripts/merge.py --models typesafe_jev-1.16 google_gemini-decision-2
+    python3 scripts/merge.py --models typesafe/jev-1.16 baseten/joey-1
 """
 
 from __future__ import annotations
@@ -21,13 +20,15 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
-OWN_FILES = {"merged"}
+MODELS_FILE = Path(__file__).resolve().parent / "models.txt"
+BIB = ROOT / "bibtex" / "papers.bib"
 
 # ---- Gates. Each threshold applies to the probability averaged over models.
 # Yes/no questions: >= YES counts as yes. Between REVIEW_LOW and REVIEW_HIGH
@@ -152,27 +153,29 @@ def merge_paper(key: str, per_model: dict[str, dict]) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--month", help="results/<month> folder (default: latest)")
-    ap.add_argument("--models", nargs="+", help="file stems to merge (default: all)")
+    ap.add_argument("--models", nargs="+", help="model ids to merge (default: scripts/models.txt)")
     args = ap.parse_args()
 
-    if args.month:
-        folder = RESULTS / args.month
-    else:
-        folders = sorted(p for p in RESULTS.glob("*") if p.is_dir())
-        if not folders:
-            sys.exit("No results/<month>/ folder found. Run scripts/classify.py first.")
-        folder = folders[-1]
-
-    files = sorted(p for p in folder.glob("*.jsonl") if p.stem not in OWN_FILES)
-    if args.models:
-        files = [p for p in files if p.stem in set(args.models)]
+    models = args.models or [ln.strip() for ln in MODELS_FILE.read_text().splitlines()
+                             if ln.strip() and not ln.strip().startswith("#")]
+    folder = RESULTS
+    files = []
+    for m in models:
+        f = RESULTS / (re.sub(r"[^A-Za-z0-9._-]+", "_", m) + ".jsonl")
+        if f.exists():
+            files.append(f)
+        else:
+            print(f"  note: no results yet for {m}")
     if not files:
-        sys.exit(f"No model results in {folder}.")
+        sys.exit("No model results found. Run scripts/classify.py first.")
 
+    current = set(re.findall(r"^@\w+\s*\{\s*([^,\s]+)\s*,", BIB.read_text(encoding="utf-8"), re.M)) \
+        if BIB.exists() else None
     data = {p.stem: load_model(p) for p in files}
     all_keys = sorted(set().union(*data.values()))
-    print(f"Merging {len(files)} models from {folder.relative_to(ROOT)}: " + ", ".join(data))
+    if current is not None:
+        all_keys = [k for k in all_keys if k in current]
+    print(f"Merging {len(files)} models: " + ", ".join(data))
 
     merged, missing = [], Counter()
     for key in all_keys:
@@ -215,7 +218,7 @@ def main() -> int:
     print(f"{len(flagged)} flagged for review")
     for m, n in missing.items():
         print(f"  note: {m} has no answer for {n} papers")
-    print(f"Wrote {folder.relative_to(ROOT)}/merged.json, merged.csv, review.csv")
+    print("Wrote results/merged.json, merged.csv, review.csv")
     return 0
 
 

@@ -4,3 +4,5 @@ __pycache__/
 .env
 scripts/.env
 raw/
+site/papers.json
+results/*.tmp

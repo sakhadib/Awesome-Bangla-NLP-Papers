@@ -7,7 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       refresh:
-        description: "Download the Anthology and classify again even if this month already exists"
+        description: "Download the Anthology again even if this month is already done"
+        type: boolean
+        default: false
+      reclassify:
+        description: "Classify every paper again (use after changing the questions; costs more)"
         type: boolean
         default: false
   # Any manual push to main rebuilds the README and website from what is committed.
@@ -44,10 +48,11 @@ jobs:
         run: |
           MONTH=$(date -u +%Y-%m)
           echo "month=$MONTH" >> "$GITHUB_OUTPUT"
-          if [ ! -f "bibtex/$MONTH.bib" ] || [ "${{ inputs.refresh }}" = "true" ]; then
+          DONE=$(python -c "import json;print(json.load(open('bibtex/meta.json')).get('updated',''))" 2>/dev/null || true)
+          if [ "$DONE" != "$MONTH" ] || [ "${{ inputs.refresh }}" = "true" ]; then
             python scripts/process.py --download --month "$MONTH"
           else
-            echo "bibtex/$MONTH.bib already exists, skipping download"
+            echo "Papers were already collected for $MONTH, skipping download"
           fi
 
       - name: Classify new papers with decision models
@@ -59,26 +64,27 @@ jobs:
             echo "::warning::The OR_KEY secret is not set, so new papers were not classified."
             exit 0
           fi
-          # Papers already classified in an earlier month reuse their answers,
-          # so each month only pays for the new ones.
-          REUSE="--reuse-previous"
-          [ "${{ inputs.refresh }}" = "true" ] && REUSE=""
+          # Each model's results file is cumulative: papers with an answer are
+          # skipped, so a normal month only pays for the new papers.
+          FRESH=""
+          [ "${{ inputs.reclassify }}" = "true" ] && FRESH="--fresh"
           grep -vE '^\s*(#|$)' scripts/models.txt | while read -r MODEL; do
             echo "::group::$MODEL"
-            python scripts/classify.py --model "$MODEL" $REUSE \
+            python scripts/classify.py --model "$MODEL" $FRESH \
               || echo "::warning::$MODEL had failures; rerun the workflow to retry them."
             echo "::endgroup::"
           done
           python scripts/merge.py
 
+      # site/papers.json is built here for the website only and never committed.
       - name: Build README and website data
         run: python scripts/build_site.py
 
       - name: Commit updated files
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bibtex results README.md site/papers.json assets
+          git config user.name "sakhadib"
+          git config user.email "sakhadib@gmail.com"
+          git add bibtex results README.md assets
           if git diff --cached --quiet; then
             echo "Nothing changed"
           else

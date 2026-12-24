@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Classify Bangla-relevant papers with an OpenRouter decision model.
 
-Reads a bib produced by process.py (default: the latest bibtex/*.bib), asks a
-decision model a fixed set of typed questions per paper (one request each),
-and stores the full raw answers (probabilities, confidences, resolved model
-build, cost) as JSON Lines in results/<bib-name>/<model>.jsonl.
+Reads bibtex/papers.bib (written by process.py), asks a decision model a
+fixed set of typed questions per paper (one request each), and keeps the full
+raw answers (probabilities, confidences, resolved model build, cost) in one
+file per model: results/<model>.jsonl.
 
-Papers already in the output file are skipped, so a rerun only pays for
-what is missing or previously failed.
+The file is cumulative. Papers that already have an answer are skipped, so
+each month only new papers are paid for. Use --fresh after changing the
+questions to classify everything again.
 
 Needs scripts/.env containing:  OR_KEY=sk-or-...
 
@@ -15,6 +16,7 @@ Usage (from repo root):
     python3 scripts/classify.py --model <decision-model-id>
     python3 scripts/classify.py --model <id> --limit 20      # probe first
     python3 scripts/classify.py --model <id> --dry-run       # print one request
+    python3 scripts/classify.py --model <id> --fresh         # ignore earlier answers
 """
 
 from __future__ import annotations
@@ -195,27 +197,38 @@ def call(session, key: str, body: dict, retries: int = 5) -> dict:
     raise RuntimeError(err)
 
 
+def compact(path: Path) -> None:
+    """Keep one line per paper: its latest answer, or its latest error if it never succeeded."""
+    best: dict[str, dict] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if "answers" in rec or "answers" not in best.get(rec["key"], {}):
+            best[rec["key"]] = rec
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in best.values()), encoding="utf-8")
+    tmp.replace(path)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--model", required=True, help="decision model id from the OpenRouter catalog")
-    ap.add_argument("--input", type=Path, help="bib file (default: latest bibtex/*.bib)")
-    ap.add_argument("--out", type=Path, help="output .jsonl (default: results/<bib>/<model>.jsonl)")
+    ap.add_argument("--input", type=Path, default=ROOT / "bibtex" / "papers.bib",
+                    help="bib file (default: bibtex/papers.bib)")
+    ap.add_argument("--out", type=Path, help="output .jsonl (default: results/<model>.jsonl)")
     ap.add_argument("--limit", type=int, help="only the first N papers (for probing)")
     ap.add_argument("--keys", nargs="+", help="only these bib keys")
     ap.add_argument("--workers", type=int, default=4, help="parallel requests (default 4)")
     ap.add_argument("--dry-run", action="store_true", help="print the first request and exit")
-    ap.add_argument("--reuse-previous", action="store_true",
-                    help="copy answers for papers already classified by this model in an "
-                         "earlier month, so only new papers are paid for. Don't use this "
-                         "after changing the questions.")
+    ap.add_argument("--fresh", action="store_true",
+                    help="classify every paper again, replacing earlier answers")
     args = ap.parse_args()
 
     bib = args.input
-    if bib is None:
-        bibs = sorted((ROOT / "bibtex").glob("*.bib"))
-        if not bibs:
-            sys.exit("No bibtex/*.bib found. Run scripts/process.py first.")
-        bib = bibs[-1]
+    if not bib.exists():
+        sys.exit(f"{bib} not found. Run scripts/process.py first.")
 
     papers = read_bib(bib)
     if args.keys:
@@ -231,9 +244,11 @@ def main() -> int:
     import requests
 
     model_slug = re.sub(r"[^A-Za-z0-9._-]+", "_", args.model)
-    out = args.out or ROOT / "results" / bib.stem / f"{model_slug}.jsonl"
+    out = args.out or ROOT / "results" / f"{model_slug}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
 
+    if args.fresh and out.exists():
+        out.unlink()
     done = set()
     if out.exists():
         for line in out.read_text(encoding="utf-8").splitlines():
@@ -243,26 +258,6 @@ def main() -> int:
                 continue
             if "answers" in rec:
                 done.add(rec["key"])
-    if args.reuse_previous:
-        prev = [d for d in sorted((ROOT / "results").glob("*"))
-                if d.is_dir() and d.name < bib.stem and (d / out.name).exists()]
-        if prev:
-            old = {}
-            for line in (prev[-1] / out.name).read_text(encoding="utf-8").splitlines():
-                try:
-                    rec = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                if "answers" in rec:
-                    old[rec["key"]] = rec
-            reused = [p for p in papers if p["key"] not in done and p["key"] in old]
-            with open(out, "a", encoding="utf-8") as f:
-                for p in reused:
-                    rec = dict(old[p["key"]], reused_from=prev[-1].name)
-                    f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                    done.add(p["key"])
-            print(f"Reused {len(reused)} answers from results/{prev[-1].name}/{out.name}")
-
     todo = [p for p in papers if p["key"] not in done]
     print(f"{os.path.relpath(bib, ROOT)}: {len(papers)} papers, {len(done & {p['key'] for p in papers})} "
           f"already done, {len(todo)} to classify with {args.model}")
@@ -309,6 +304,7 @@ def main() -> int:
                     ok += 1
                     cost += float((rec.get("usage") or {}).get("cost") or 0)
                 print(f"\r  {i}/{len(todo)}  ok={ok} failed={failed}  cost=${cost:.4f}", end="")
+    compact(out)
     print(f"\nWrote {os.path.relpath(out, ROOT)}")
     if failed:
         print("Rerun the same command to retry the failed papers.")

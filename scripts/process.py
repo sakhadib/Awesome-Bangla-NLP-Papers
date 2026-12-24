@@ -4,7 +4,13 @@
 Reads raw/anthology+abstracts.bib.gz (or downloads a fresh copy with
 --download), keeps every paper whose title, abstract or venue mentions Bangla /
 Bengali / Bangladesh(i) / Sylheti / Chittagonian / বাংলা, and writes the
-original BibTeX entries (abstracts included) to bibtex/<YYYY-MM>.bib.
+original BibTeX entries (abstracts included) to:
+
+    bibtex/papers.bib            the full current list, overwritten each run
+    bibtex/new/<YYYY-MM>.bib     only the papers first seen this month
+    bibtex/meta.json             when the list was last refreshed
+
+Only new papers add to the repository's size each month.
 
 Usage (from repo root):
     python scripts/process.py              # use existing raw dump
@@ -16,6 +22,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import gzip
+import json
 import re
 import sys
 from pathlib import Path
@@ -108,7 +115,7 @@ def main() -> int:
     ap.add_argument("--download", action="store_true", help="fetch the latest dump first")
     ap.add_argument("--input", type=Path, default=RAW, help="path to the .bib.gz dump")
     ap.add_argument("--month", default=dt.date.today().strftime("%Y-%m"),
-                    help="output name, default current YYYY-MM")
+                    help="month the new papers are filed under, default current YYYY-MM")
     args = ap.parse_args()
 
     if args.download:
@@ -118,9 +125,15 @@ def main() -> int:
         return 1
 
     OUT_DIR.mkdir(exist_ok=True)
-    out_path = OUT_DIR / f"{args.month}.bib"
+    out_path = OUT_DIR / "papers.bib"
+    known = set()
+    if out_path.exists():
+        known = set(re.findall(r"^@\w+\s*\{\s*([^,\s]+)\s*,", out_path.read_text(encoding="utf-8"), re.M))
+    for old in (OUT_DIR / "new").glob("*.bib"):
+        known |= set(re.findall(r"^@\w+\s*\{\s*([^,\s]+)\s*,", old.read_text(encoding="utf-8"), re.M))
 
     total = kept = no_abstract = 0
+    new_entries: list[str] = []
     with open(out_path, "w", encoding="utf-8") as out:
         for entry in iter_entries(args.input):
             m = re.match(r"@(\w+)\s*\{", entry)
@@ -135,12 +148,25 @@ def main() -> int:
             if PATTERN.search(title) or PATTERN.search(abstract) or PATTERN.search(venue):
                 out.write(entry.rstrip() + "\n\n")
                 kept += 1
+                key = re.match(r"@\w+\s*\{\s*([^,\s]+)\s*,", entry)
+                if key and key.group(1) not in known:
+                    new_entries.append(entry.rstrip())
                 if not abstract:
                     no_abstract += 1
 
+    if new_entries:
+        new_dir = OUT_DIR / "new"
+        new_dir.mkdir(exist_ok=True)
+        month_file = new_dir / f"{args.month}.bib"
+        earlier = month_file.read_text(encoding="utf-8").strip() if month_file.exists() else ""
+        month_file.write_text("\n\n".join(([earlier] if earlier else []) + new_entries) + "\n", encoding="utf-8")
+    (OUT_DIR / "meta.json").write_text(json.dumps(
+        {"updated": args.month, "papers": kept, "new": len(new_entries)}, indent=2) + "\n", encoding="utf-8")
+
     print(f"Scanned {total:,} papers, kept {kept:,} Bangla-relevant "
-          f"({no_abstract:,} without abstract).")
-    print(f"Wrote {out_path.relative_to(ROOT)}")
+          f"({no_abstract:,} without abstract), {len(new_entries):,} new.")
+    print(f"Wrote {out_path.relative_to(ROOT)}" +
+          (f" and bibtex/new/{args.month}.bib" if new_entries else ""))
     return 0
 
 
