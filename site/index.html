@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bangla NLP papers in the ACL Anthology</title>
+<title>Awesome - Bangla NLP Papers</title>
 <meta name="description" content="Search every Bangla (Bengali) NLP paper in the ACL Anthology by title, author, venue and abstract. Filter by task, contribution and year, and copy BibTeX.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,10 +17,20 @@
 <a class="skip" href="#results">Skip to results</a>
 
 <header class="masthead">
+  <div class="topbar">
+    <a class="star" href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers" id="star">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+      <span>Star on GitHub</span><span class="star-count" id="star-count" hidden></span>
+    </a>
+    <button type="button" class="theme" id="theme" aria-label="Switch to dark mode">
+      <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a.6.6 0 0 0-.8-.7A9.7 9.7 0 1 0 21.4 15.4a.6.6 0 0 0-.7-.8z"/></svg>
+      <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
+    </button>
+  </div>
   <div class="masthead-inner">
     <h1 class="wordmark">
-      <span class="wordmark-bn" lang="bn">বাংলা</span>
-      <span class="wordmark-en">NLP papers</span>
+      <span class="wordmark-bn" lang="bn" aria-hidden="true">বাংলা</span>
+      <span class="wordmark-en"><strong>Awesome</strong><span class="wordmark-sep"> - </span>Bangla NLP Papers</span>
     </h1>
     <div class="intro">
       <p class="lede">Every paper in the ACL Anthology that works on Bangla, in one searchable place.</p>
@@ -73,12 +84,16 @@
       <p>Try fewer words, or <button type="button" class="link" id="empty-reset">clear the filters</button>.</p>
     </div>
     <button type="button" class="btn more" id="more" hidden></button>
+    <aside class="ask" aria-label="Support this list">
+      <p class="ask-text">This list is free and updates itself every month. A star on GitHub helps other Bangla NLP researchers find it.</p>
+      <a class="btn btn-solid" href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers">Star the repository</a>
+    </aside>
   </main>
 </div>
 
 <footer class="footer">
   <p>Paper data comes from the <a href="https://aclanthology.org">ACL Anthology</a> and is refreshed on the first of every month. Task, data and contribution labels are assigned by decision models and can be wrong.</p>
-  <p><a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers">Source and monthly lists on GitHub</a>. Found a wrong label? <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/issues">Open an issue</a>.</p>
+  <p><strong>Awesome - Bangla NLP Papers</strong> is open source. <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers">Star it, browse the monthly lists or reuse the BibTeX on GitHub</a>. Found a wrong label? <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/issues">Open an issue</a>.</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

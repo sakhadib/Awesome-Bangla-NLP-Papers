@@ -1,4 +1,8 @@
-# Awesome Bangla NLP Papers
+# **Awesome** - Bangla NLP Papers
+
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+[![GitHub stars](https://img.shields.io/github/stars/sakhadib/Awesome-Bangla-NLP-Papers?style=social)](https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/stargazers)
+[![Website](https://img.shields.io/badge/search-website-2B3A8C)](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/)
 
 Every paper in the [ACL Anthology](https://aclanthology.org) that works on Bangla (Bengali), collected automatically each month and sorted by task.
 
@@ -678,6 +682,10 @@ A GitHub Actions workflow runs all four on the first of every month.
 Task and contribution labels come from decision models and can be wrong. Papers that only mention Bangla in passing are left out here but are on the website.
 
 <!-- PAPERS:END -->
+
+## Support the list
+
+If this list saves you time, **[give it a star](https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/stargazers)**. Stars help other Bangla NLP researchers find it, and the list keeps itself up to date every month.
 
 ## Contributing
 

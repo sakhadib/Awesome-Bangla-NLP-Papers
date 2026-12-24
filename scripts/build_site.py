@@ -263,7 +263,7 @@ def write_readme(section: str) -> None:
     if START in text and END in text:
         text = text[: text.index(START)] + section + text[text.index(END) + len(END):]
     else:
-        text = (text.rstrip() + "\n\n" if text else "# Awesome Bangla NLP Papers\n\n") + section + "\n"
+        text = (text.rstrip() + "\n\n" if text else "# **Awesome** - Bangla NLP Papers\n\n") + section + "\n"
     README.write_text(text, encoding="utf-8")
 
 
