@@ -294,6 +294,7 @@
     }
 
     els.empty.hidden = n > 0;
+    els.results.setAttribute("aria-busy", "false");
     els.results.innerHTML = r.list.slice(0, state.shown).map((p) => paperHTML(p, r.terms, p._i)).join("");
     const left = n - state.shown;
     els.more.hidden = left <= 0;
@@ -452,7 +453,11 @@
 
     window.addEventListener("hashchange", () => { readHash(); syncInputs(); render(); });
 
-    if (matchMedia("(max-width: 52rem)").matches) els.filtersBox.open = false;
+    // Filters fold away on narrow screens and are always open from 64rem.
+    const wide = matchMedia("(min-width: 64rem)");
+    const syncFilters = () => { els.filtersBox.open = wide.matches; };
+    syncFilters();
+    wide.addEventListener("change", syncFilters);
   }
 
   function syncInputs() {
@@ -506,6 +511,8 @@
       render();
     })
     .catch(() => {
+      els.results.setAttribute("aria-busy", "false");
+      els.results.innerHTML = "";
       els.count.textContent = "The paper list did not load. Reload the page to try again.";
     });
 })();
