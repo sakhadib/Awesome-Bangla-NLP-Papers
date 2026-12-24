@@ -204,6 +204,10 @@ def main() -> int:
     ap.add_argument("--keys", nargs="+", help="only these bib keys")
     ap.add_argument("--workers", type=int, default=4, help="parallel requests (default 4)")
     ap.add_argument("--dry-run", action="store_true", help="print the first request and exit")
+    ap.add_argument("--reuse-previous", action="store_true",
+                    help="copy answers for papers already classified by this model in an "
+                         "earlier month, so only new papers are paid for. Don't use this "
+                         "after changing the questions.")
     args = ap.parse_args()
 
     bib = args.input
@@ -239,6 +243,26 @@ def main() -> int:
                 continue
             if "answers" in rec:
                 done.add(rec["key"])
+    if args.reuse_previous:
+        prev = [d for d in sorted((ROOT / "results").glob("*"))
+                if d.is_dir() and d.name < bib.stem and (d / out.name).exists()]
+        if prev:
+            old = {}
+            for line in (prev[-1] / out.name).read_text(encoding="utf-8").splitlines():
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if "answers" in rec:
+                    old[rec["key"]] = rec
+            reused = [p for p in papers if p["key"] not in done and p["key"] in old]
+            with open(out, "a", encoding="utf-8") as f:
+                for p in reused:
+                    rec = dict(old[p["key"]], reused_from=prev[-1].name)
+                    f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    done.add(p["key"])
+            print(f"Reused {len(reused)} answers from results/{prev[-1].name}/{out.name}")
+
     todo = [p for p in papers if p["key"] not in done]
     print(f"{os.path.relpath(bib, ROOT)}: {len(papers)} papers, {len(done & {p['key'] for p in papers})} "
           f"already done, {len(todo)} to classify with {args.model}")

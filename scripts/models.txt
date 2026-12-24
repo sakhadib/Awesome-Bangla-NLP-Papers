@@ -1,0 +1,5 @@
+# Decision models used by the monthly workflow, one OpenRouter model id per line.
+# Results from every model listed here are averaged by scripts/merge.py.
+google/gemini-decision-2
+perplexity/pplx-decider-v1.2
+typesafe/jev-1.16

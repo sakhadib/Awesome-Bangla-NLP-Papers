@@ -1,0 +1,103 @@
+name: Update papers and website
+
+on:
+  # 02:23 UTC on the 1st of every month (08:23 in Dhaka).
+  schedule:
+    - cron: "23 2 1 * *"
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Download the Anthology and classify again even if this month already exists"
+        type: boolean
+        default: false
+  # Any manual push to main rebuilds the README and website from what is committed.
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Extract this month's Bangla papers
+        id: extract
+        if: github.event_name != 'push'
+        run: |
+          MONTH=$(date -u +%Y-%m)
+          echo "month=$MONTH" >> "$GITHUB_OUTPUT"
+          if [ ! -f "bibtex/$MONTH.bib" ] || [ "${{ inputs.refresh }}" = "true" ]; then
+            python scripts/process.py --download --month "$MONTH"
+          else
+            echo "bibtex/$MONTH.bib already exists, skipping download"
+          fi
+
+      - name: Classify new papers with decision models
+        if: github.event_name != 'push'
+        env:
+          OR_KEY: ${{ secrets.OR_KEY }}
+        run: |
+          if [ -z "$OR_KEY" ]; then
+            echo "::warning::The OR_KEY secret is not set, so new papers were not classified."
+            exit 0
+          fi
+          # Papers already classified in an earlier month reuse their answers,
+          # so each month only pays for the new ones.
+          REUSE="--reuse-previous"
+          [ "${{ inputs.refresh }}" = "true" ] && REUSE=""
+          grep -vE '^\s*(#|$)' scripts/models.txt | while read -r MODEL; do
+            echo "::group::$MODEL"
+            python scripts/classify.py --model "$MODEL" $REUSE \
+              || echo "::warning::$MODEL had failures; rerun the workflow to retry them."
+            echo "::endgroup::"
+          done
+          python scripts/merge.py
+
+      - name: Build README and website data
+        run: python scripts/build_site.py
+
+      - name: Commit updated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibtex results README.md site/papers.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+          else
+            git commit -m "Update Bangla NLP papers for ${{ steps.extract.outputs.month || 'site' }}"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

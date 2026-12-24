@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangla NLP papers in the ACL Anthology</title>
+<meta name="description" content="Search every Bangla (Bengali) NLP paper in the ACL Anthology by title, author, venue and abstract. Filter by task, contribution and year, and copy BibTeX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232B3A8C'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23F5F6F8' font-family='serif'%3E%E0%A6%AC%E0%A6%BE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1 class="wordmark">
+      <span class="wordmark-bn" lang="bn">বাংলা</span>
+      <span class="wordmark-en">NLP papers</span>
+    </h1>
+    <div class="intro">
+      <p class="lede">Every paper in the ACL Anthology that works on Bangla, in one searchable place.</p>
+      <p class="stamp" id="stamp"></p>
+      <form class="search" role="search" onsubmit="return false">
+        <label class="sr-only" for="q">Search papers</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Search titles, authors, venues and abstracts">
+        <kbd class="search-key" aria-hidden="true">/</kbd>
+      </form>
+      <p class="hint">Use quotes for an exact phrase, like <button type="button" class="example" data-q='"hate speech"'>"hate speech"</button> or <button type="button" class="example" data-q="BanglaBERT">BanglaBERT</button>.</p>
+    </div>
+  </div>
+  <section class="years" aria-labelledby="years-label">
+    <div class="years-head">
+      <h2 id="years-label" class="years-label">Papers per year</h2>
+      <p class="years-state" id="years-state" aria-live="polite"></p>
+    </div>
+    <div class="years-bars" id="years" role="group" aria-label="Filter by year"></div>
+  </section>
+</header>
+
+<div class="layout">
+  <aside class="filters" aria-label="Filters">
+    <details class="filters-box" id="filters-box" open>
+      <summary class="filters-summary">Filters <span id="filter-count"></span></summary>
+      <div id="filters"></div>
+    </details>
+  </aside>
+
+  <main class="main">
+    <div class="toolbar">
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="toolbar-actions">
+        <label class="sort">Sort by
+          <select id="sort">
+            <option value="auto">Best match</option>
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="title">Title</option>
+          </select>
+        </label>
+        <button type="button" class="btn" id="download">Download BibTeX</button>
+        <button type="button" class="btn btn-quiet" id="reset" hidden>Clear all</button>
+      </div>
+    </div>
+    <p class="note" id="passing-note" hidden></p>
+    <ol class="results" id="results" tabindex="-1"></ol>
+    <div class="empty" id="empty" hidden>
+      <p>No papers match this search.</p>
+      <p>Try fewer words, or <button type="button" class="link" id="empty-reset">clear the filters</button>.</p>
+    </div>
+    <button type="button" class="btn more" id="more" hidden></button>
+  </main>
+</div>
+
+<footer class="footer">
+  <p>Paper data comes from the <a href="https://aclanthology.org">ACL Anthology</a> and is refreshed on the first of every month. Task, data and contribution labels are assigned by decision models and can be wrong.</p>
+  <p><a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers">Source and monthly lists on GitHub</a>. Found a wrong label? <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/issues">Open an issue</a>.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
