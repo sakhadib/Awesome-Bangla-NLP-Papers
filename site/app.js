@@ -17,6 +17,7 @@
     { id: "role", label: "Role of Bangla", get: (p) => (p.role ? [p.role] : []), fixedOrder: true },
     { id: "c", label: "Contribution", get: (p) => p.c || [] },
     { id: "mod", label: "Data", get: (p) => (p.mod ? [p.mod] : []), fixedOrder: true },
+    { id: "src", label: "Source", get: (p) => (p.src ? [p.src] : []), fixedOrder: true },
   ];
   const DEFAULT_ROLES = ["primary", "multilingual_few", "multilingual_many"];
 
@@ -24,7 +25,7 @@
   let NAMES = {};
   const state = {
     q: "", sort: "auto", y0: null, y1: null, shown: PAGE,
-    sel: { task: new Set(), role: new Set(DEFAULT_ROLES), c: new Set(), mod: new Set() },
+    sel: { task: new Set(), role: new Set(DEFAULT_ROLES), c: new Set(), mod: new Set(), src: new Set() },
   };
 
   // ------------------------------------------------------------ text helpers
@@ -265,7 +266,8 @@
         <button type="button" class="act" data-act="abs" aria-expanded="false" aria-controls="abs-${i}">Abstract</button>
         <button type="button" class="act" data-act="bib">Copy BibTeX</button>
         ${p.pdf ? `<a href="${esc(p.pdf)}">PDF</a>` : ""}
-        ${p.u ? `<a href="${esc(p.u)}">Anthology page</a>` : ""}
+        ${p.u ? `<a href="${esc(p.u)}">${p.src === "acl" ? "Anthology page" : "Paper page"}</a>` : ""}
+        ${p.or && p.or !== p.u ? `<a href="${esc(p.or)}">OpenReview</a>` : ""}
         ${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">DOI</a>` : ""}
       </div>
       <div class="abstract" id="abs-${i}" hidden></div>

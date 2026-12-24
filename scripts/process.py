@@ -2,7 +2,8 @@
 """Extract Bangla-relevant papers from the ACL Anthology BibTeX dump.
 
 Reads raw/anthology+abstracts.bib.gz (or downloads a fresh copy with
---download), keeps every paper whose title, abstract or venue mentions Bangla /
+--download), adds Bangla papers found on OpenReview (collect_openreview.py,
+skip with --no-openreview), keeps every paper whose title, abstract or venue mentions Bangla /
 Bengali / Bangladesh(i) / Sylheti / Chittagonian / বাংলা, and writes the
 original BibTeX entries (abstracts included) to:
 
@@ -114,6 +115,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--download", action="store_true", help="fetch the latest dump first")
     ap.add_argument("--input", type=Path, default=RAW, help="path to the .bib.gz dump")
+    ap.add_argument("--no-openreview", action="store_true",
+                    help="skip the OpenReview search and keep last month's OpenReview papers")
     ap.add_argument("--month", default=dt.date.today().strftime("%Y-%m"),
                     help="month the new papers are filed under, default current YYYY-MM")
     args = ap.parse_args()
@@ -132,27 +135,50 @@ def main() -> int:
     for old in (OUT_DIR / "new").glob("*.bib"):
         known |= set(re.findall(r"^@\w+\s*\{\s*([^,\s]+)\s*,", old.read_text(encoding="utf-8"), re.M))
 
-    total = kept = no_abstract = 0
-    new_entries: list[str] = []
-    with open(out_path, "w", encoding="utf-8") as out:
-        for entry in iter_entries(args.input):
-            m = re.match(r"@(\w+)\s*\{", entry)
-            if not m or m.group(1).lower() in SKIP_TYPES:
-                continue
-            total += 1
-            title = plain(get_field(entry, "title"))
-            abstract = plain(get_field(entry, "abstract"))
-            # booktitle catches papers in Bangla venues (e.g. the BLP workshop)
-            # that never name the language in their own title or abstract.
-            venue = plain(get_field(entry, "booktitle"))
-            if PATTERN.search(title) or PATTERN.search(abstract) or PATTERN.search(venue):
-                out.write(entry.rstrip() + "\n\n")
-                kept += 1
-                key = re.match(r"@\w+\s*\{\s*([^,\s]+)\s*,", entry)
-                if key and key.group(1) not in known:
-                    new_entries.append(entry.rstrip())
-                if not abstract:
-                    no_abstract += 1
+    previous = out_path.read_text(encoding="utf-8") if out_path.exists() else ""
+
+    total = no_abstract = 0
+    acl_entries: list[str] = []
+    for entry in iter_entries(args.input):
+        m = re.match(r"@(\w+)\s*\{", entry)
+        if not m or m.group(1).lower() in SKIP_TYPES:
+            continue
+        total += 1
+        title = plain(get_field(entry, "title"))
+        abstract = plain(get_field(entry, "abstract"))
+        # booktitle catches papers in Bangla venues (e.g. the BLP workshop)
+        # that never name the language in their own title or abstract.
+        venue = plain(get_field(entry, "booktitle"))
+        if PATTERN.search(title) or PATTERN.search(abstract) or PATTERN.search(venue):
+            acl_entries.append(entry.rstrip())
+            if not abstract:
+                no_abstract += 1
+    print(f"ACL Anthology: scanned {total:,} papers, kept {len(acl_entries):,} "
+          f"({no_abstract:,} without abstract).")
+
+    or_entries: list[str] = []
+    if not args.no_openreview:
+        from collect_openreview import acl_index, collect
+        acl_seen, keys = acl_index("\n\n".join(acl_entries))
+        or_entries, stats = collect(acl_seen, keys)
+        print("OpenReview:", ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in stats.items()))
+        if not stats["complete"]:
+            # A failed search must not drop papers found in earlier months.
+            kept_before = [e.strip() for e in re.split(r"\n(?=@)", previous) if "openreview = {" in e]
+            if len(kept_before) > len(or_entries):
+                print(f"  OpenReview search was incomplete; keeping last month's {len(kept_before)} papers.")
+                or_entries = kept_before
+    else:
+        or_entries = [e.strip() for e in re.split(r"\n(?=@)", previous) if "openreview = {" in e]
+
+    entries = acl_entries + or_entries
+    out_path.write_text("\n\n".join(entries) + "\n", encoding="utf-8")
+    kept = len(entries)
+    new_entries = []
+    for entry in entries:
+        key = re.match(r"@\w+\s*\{\s*([^,\s]+)\s*,", entry)
+        if key and key.group(1) not in known:
+            new_entries.append(entry)
 
     if new_entries:
         new_dir = OUT_DIR / "new"
@@ -163,8 +189,8 @@ def main() -> int:
     (OUT_DIR / "meta.json").write_text(json.dumps(
         {"updated": args.month, "papers": kept, "new": len(new_entries)}, indent=2) + "\n", encoding="utf-8")
 
-    print(f"Scanned {total:,} papers, kept {kept:,} Bangla-relevant "
-          f"({no_abstract:,} without abstract), {len(new_entries):,} new.")
+    print(f"{kept:,} papers in total ({len(acl_entries):,} ACL Anthology, "
+          f"{len(or_entries):,} OpenReview), {len(new_entries):,} new.")
     print(f"Wrote {out_path.relative_to(ROOT)}" +
           (f" and bibtex/new/{args.month}.bib" if new_entries else ""))
     return 0

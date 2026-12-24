@@ -29,6 +29,7 @@ SITE = ROOT / "site"
 README = ROOT / "README.md"
 SITE_URL = "https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"
 START, END = "<!-- PAPERS:START -->", "<!-- PAPERS:END -->"
+NEW_SHOWN = 30  # the README lists at most this many new papers; the website has the rest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from process import get_field  # noqa: E402
@@ -64,6 +65,10 @@ CONTRIB_NAMES = {
     "survey": "Survey",
     "shared_task": "Shared task",
     "tool": "Tool",
+}
+SOURCE_NAMES = {
+    "acl": "ACL Anthology",
+    "other": "Other venues and arXiv",
 }
 MODALITY_NAMES = {
     "text": "Text",
@@ -173,7 +178,9 @@ def build() -> tuple[dict, list[dict]]:
             "y": int(get_field(bib, "year") or 0) or None,
             "mo": MONTHS.get(month),
             "u": url,
-            "pdf": (url.rstrip("/") + ".pdf") if "aclanthology.org" in url else "",
+            "pdf": get_field(bib, "pdf") or ((url.rstrip("/") + ".pdf") if "aclanthology.org" in url else ""),
+            "or": get_field(bib, "openreview"),
+            "src": "acl" if "aclanthology.org" in url else "other",
             "doi": get_field(bib, "doi"),
             "ab": latex(get_field(bib, "abstract")),
             "bib": bib,
@@ -192,7 +199,7 @@ def build() -> tuple[dict, list[dict]]:
         "count": len(papers),
         "labelled": sum(1 for p in papers if p["task"]),
         "names": {"task": TASK_NAMES, "role": ROLE_NAMES, "c": CONTRIB_NAMES,
-                  "mod": MODALITY_NAMES},
+                  "mod": MODALITY_NAMES, "src": SOURCE_NAMES},
     }
     return meta, papers
 
@@ -235,7 +242,11 @@ def readme_section(meta: dict, papers: list[dict]) -> str:
     order = sorted(by_task, key=lambda t: (t == "other", -len(by_task[t])))
 
     out = [START, "", "## At a glance", "",
-           f"**{len(shown)} papers** from {min(years)} to {max(years)}, last refreshed {meta['month']}. "
+           f"**{len(shown)} papers** from {min(years)} to {max(years)}"
+           + (f": {sum(p['src'] == 'acl' for p in shown)} from the ACL Anthology and "
+              f"{sum(p['src'] != 'acl' for p in shown)} from other venues and arXiv, found through OpenReview. "
+              if any(p['src'] != 'acl' for p in shown) else ". ")
+           + f"Last refreshed {meta['month']}. "
            f"The [website]({SITE_URL}) searches all of them, including abstracts.", "",
            "<table>", "<tr>", '<td valign="top">', "",
            "| Role of Bangla | Papers |", "| :-- | --: |"]
@@ -252,7 +263,10 @@ def readme_section(meta: dict, papers: list[dict]) -> str:
     new = [p for p in shown if p["new"]]
     if new:
         out += [f"## New this month ({len(new)})", ""]
-        out += [line(p, names) for p in new] + [""]
+        out += [line(p, names) for p in new[:NEW_SHOWN]]
+        if len(new) > NEW_SHOWN:
+            out.append(f"- …and {len(new) - NEW_SHOWN} more. [See them all on the website]({SITE_URL}).")
+        out.append("")
 
     out += ["## Papers by task", "",
             "Each task opens to its papers, newest first. Tags mark what a paper contributes.", ""]

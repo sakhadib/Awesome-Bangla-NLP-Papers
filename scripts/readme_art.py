@@ -103,8 +103,8 @@ def hero(f: dict, t: dict) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{HERO_W}" height="{HERO_H}" '
         f'viewBox="0 0 {HERO_W} {HERO_H}" role="img" aria-labelledby="t d">',
         '<title id="t">Awesome - Bangla NLP Papers</title>',
-        '<desc id="d">Every Bangla NLP paper in the ACL Anthology, sorted by task and refreshed every month, '
-        'with a chart of papers per year.</desc>',
+        '<desc id="d">Bangla NLP papers from the ACL Anthology, OpenReview and arXiv, sorted by task and '
+        'refreshed every month, with a chart of papers per year.</desc>',
         f'<rect x="0.5" y="0.5" width="{HERO_W - 1}" height="{HERO_H - 1}" rx="16" '
         f'fill="{t["card"]}" stroke="{t["edge"]}"/>',
         text(bn, "বাংলা", 64, 196, 156, t["nil"]),
@@ -115,8 +115,8 @@ def hero(f: dict, t: dict) -> str:
     parts.append(text(h5, "-", x, 268, 44, t["muted"]))
     x += h5.width("-", 44) + 12
     parts.append(text(h5, "Bangla NLP Papers", x, 268, 44, t["ink"]))
-    parts.append(text(lit, "Every Bangla NLP paper in the ACL Anthology,", 70, 318, 24, t["muted"]))
-    parts.append(text(lit, "sorted by task and refreshed every month.", 70, 350, 24, t["muted"]))
+    parts.append(text(lit, "Bangla NLP papers from the ACL Anthology, OpenReview", 70, 318, 24, t["muted"]))
+    parts.append(text(lit, "and arXiv, sorted by task and refreshed every month.", 70, 350, 24, t["muted"]))
     parts.append(text(h5, "Papers per year", CHART["x0"], CHART["top"] - 22, 18, t["ink"]))
     parts.append("<!-- BARS:START --><!-- BARS:END -->")
     parts.append("</svg>")
@@ -127,8 +127,8 @@ def hero(f: dict, t: dict) -> str:
 
 PIPE_W, PIPE_H = 1280, 250
 STEPS = [
-    ("ACL Anthology", ["The full BibTeX export,", "abstracts included"]),
-    ("Bangla filter", ["Title, abstract or venue", "mentions Bangla"]),
+    ("Two sources", ["ACL Anthology export and", "an OpenReview search"]),
+    ("Bangla filter", ["Keyword match, then", "duplicates removed"]),
     ("Decision models", ["Three models label task,", "data and contribution"]),
     ("Merged labels", ["Averaged into this list", "and the search website"]),
 ]
@@ -142,7 +142,7 @@ def pipeline(f: dict, t: dict) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{PIPE_W}" height="{PIPE_H}" '
         f'viewBox="0 0 {PIPE_W} {PIPE_H}" role="img" aria-labelledby="t d">',
         '<title id="t">How the list is made</title>',
-        '<desc id="d">Four steps: the ACL Anthology BibTeX export, a Bangla keyword filter, '
+        '<desc id="d">Four steps: the ACL Anthology BibTeX export and an OpenReview search, a Bangla keyword filter with duplicates removed, '
         'three decision models that label each paper, and merged labels that build the README and website.</desc>',
         f'<rect x="0.5" y="0.5" width="{PIPE_W - 1}" height="{PIPE_H - 1}" rx="16" '
         f'fill="{t["card"]}" stroke="{t["edge"]}"/>',

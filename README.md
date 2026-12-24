@@ -2,7 +2,7 @@
   <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-      <img alt="Awesome - Bangla NLP Papers. Every Bangla NLP paper in the ACL Anthology, sorted by task and refreshed every month." src="assets/hero-light.svg" width="100%">
+      <img alt="Awesome - Bangla NLP Papers. Bangla NLP papers from the ACL Anthology, OpenReview and arXiv, sorted by task and refreshed every month." src="assets/hero-light.svg" width="100%">
     </picture>
   </a>
 </p>
@@ -25,13 +25,13 @@
   <a href="#how-the-list-is-made">How it works</a>
 </p>
 
-Looking for prior work in Bangla NLP means searching the ACL Anthology for "Bangla", then "Bengali", then reading every abstract to see whether Bangla is really the focus. This list does that for you. Each paper is tagged with its task, what it contributes, and how central Bangla is to it, and the list rebuilds itself on the first of every month.
+Looking for prior work in Bangla NLP means searching the ACL Anthology, then OpenReview, then arXiv, for "Bangla" and again for "Bengali", then reading every abstract to see whether Bangla is really the focus. This list does that for you, and lists a paper only once even when it appears in several places. Each paper is tagged with its task, what it contributes, and how central Bangla is to it, and the list rebuilds itself on the first of every month.
 
 <!-- PAPERS:START -->
 
 ## At a glance
 
-**570 papers** from 1994 to 2026, last refreshed 2026-12. The [website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/) searches all of them, including abstracts.
+**570 papers** from 1994 to 2026. Last refreshed 2026-12. The [website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/) searches all of them, including abstracts.
 
 <table>
 <tr>
@@ -731,7 +731,7 @@ Everything here is plain files you can use in your own work.
 
 | File | What it holds |
 | :-- | :-- |
-| [`bibtex/papers.bib`](bibtex/papers.bib) | Every matching paper as the Anthology's own BibTeX, abstracts included. Drop it into Overleaf or Zotero. |
+| [`bibtex/papers.bib`](bibtex/papers.bib) | Every paper with its BibTeX and abstract: the Anthology's own entries, then entries built from OpenReview records. Drop it into Overleaf or Zotero. |
 | [`bibtex/new/`](bibtex/new/) | One file per month with only the papers that appeared that month. |
 | [`results/merged.csv`](results/merged.csv) | One row per paper with its task, contribution and data type labels. |
 | [`results/merged.json`](results/merged.json) | The same labels with the averaged probabilities and each model's vote. |
@@ -746,7 +746,7 @@ On the [website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/), **Downl
   <img alt="Four steps: the ACL Anthology BibTeX export, a Bangla keyword filter, three decision models that label each paper, and merged labels that build this README and the website." src="assets/pipeline-light.svg" width="100%">
 </picture>
 
-1. **Collect.** `scripts/process.py` downloads the Anthology's full BibTeX export and keeps papers whose title, abstract or venue mentions Bangla, Bengali, Bangladesh, Sylheti, Chittagonian or বাংলা. Proceedings volumes are skipped, and a bare "Bengal" does not count, so the Bay of Bengal stays out.
+1. **Collect.** `scripts/process.py` downloads the ACL Anthology's full BibTeX export and keeps papers whose title, abstract or venue mentions Bangla, Bengali, Bangladesh, Sylheti, Chittagonian or বাংলা. A bare "Bengal" does not count, so the Bay of Bengal stays out. `scripts/collect_openreview.py` then searches all of OpenReview, which covers ICLR, NeurIPS, ICML and their workshops plus arXiv and many journals. It keeps published papers that name the language, and drops any paper already found: an exact title match or the same first author with a near-identical title counts as a duplicate. The ACL Anthology copy wins, then a published venue, then arXiv.
 2. **Label.** `scripts/classify.py` asks three decision models on [OpenRouter](https://openrouter.ai) ten questions about each paper: how central Bangla is, its task, its data type, and six kinds of contribution. Each model keeps one results file that only grows by the new papers, so a month costs cents and adds very little to the repository.
 3. **Merge.** `scripts/merge.py` averages the three models' probabilities into final labels and lists the papers they are unsure about in `review.csv`.
 4. **Publish.** `scripts/build_site.py` writes this README, redraws the chart at the top, and builds the search website. A [GitHub Actions workflow](.github/workflows/update.yml) runs all four steps each month.
@@ -770,10 +770,10 @@ The models used each month are listed in [`scripts/models.txt`](scripts/models.t
 
 ## Contributing
 
-Spotted a wrong label or a missing paper? [Open an issue](https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/issues) with the paper's Anthology link. Papers outside the ACL Anthology are not collected yet.
+Spotted a wrong label, a duplicate or a missing paper? [Open an issue](https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/issues) with the paper's link.
 
 ## Support the list
 
 If this list saves you a literature search, **[star the repository](https://github.com/sakhadib/Awesome-Bangla-NLP-Papers)**. Stars are how other Bangla NLP researchers find it.
 
-<p align="center"><sub>Paper metadata comes from the <a href="https://aclanthology.org">ACL Anthology</a>. Built by <a href="https://sakhadib.github.io">Adib Sakhawat</a>.</sub></p>
+<p align="center"><sub>Paper metadata comes from the <a href="https://aclanthology.org">ACL Anthology</a> and <a href="https://openreview.net">OpenReview</a>. Built by <a href="https://sakhadib.github.io">Adib Sakhawat</a>.</sub></p>
