@@ -444,7 +444,21 @@ def resources_section(res: dict) -> str:
     return "\n" + "\n".join(out) if out else "\n"
 
 
+def stamp_version() -> None:
+    """On deploy, give scripts, styles and data a fresh ?v= so browsers never mix old and new copies."""
+    import os
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    v = (os.environ.get("GITHUB_SHA") or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S"))[:10]
+    for page in SITE.glob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        html = re.sub(r'((?:href|src)="(?:style\.css|common\.js|app\.js|resources\.js))(?:\?v=[^"]*)?"',
+                      rf'\1?v={v}"', html)
+        page.write_text(html, encoding="utf-8")
+
+
 def main() -> int:
+    stamp_version()
     meta, papers = build()
     SITE.mkdir(exist_ok=True)
     (SITE / "papers.json").write_text(

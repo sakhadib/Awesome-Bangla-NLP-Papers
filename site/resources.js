@@ -2,6 +2,9 @@
   "use strict";
 
   const KIND = document.currentScript.dataset.kind; // "datasets" or "models"
+  // The deploy stamps a version on the script URL; the data file uses the same
+  // one, so a browser never pairs a cached file with a newer one.
+  const V = new URL(document.currentScript.src).searchParams.get("v") || "dev";
   const PAGE = 40;
   const $ = (id) => document.getElementById(id);
   const els = {
@@ -259,7 +262,7 @@
     wide.addEventListener("change", sync);
   }
 
-  fetch(`${KIND}.json`)
+  fetch(`${KIND}.json?v=${encodeURIComponent(V)}`)
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(({ meta, items }) => {
       NAMES = meta.names;

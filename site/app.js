@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const V = new URL(document.currentScript.src).searchParams.get("v") || "dev";
 
   const PAGE = 40;
   const $ = (id) => document.getElementById(id);
@@ -469,7 +470,7 @@
 
   // ------------------------------------------------------------ start
 
-  fetch("papers.json")
+  fetch(`papers.json?v=${encodeURIComponent(V)}`)
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(({ meta, papers }) => {
       NAMES = meta.names;
