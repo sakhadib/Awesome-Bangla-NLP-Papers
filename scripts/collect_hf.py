@@ -90,6 +90,13 @@ def fetch(api, log=print) -> tuple[dict[str, dict], dict[str, dict], Counter]:
     return found["dataset"], found["model"], hits
 
 
+def _licence(v) -> str:
+    """Cards give a licence as a string or a list of strings."""
+    if isinstance(v, (list, tuple)):
+        return ", ".join(str(x) for x in v if x)
+    return str(v) if v else ""
+
+
 def to_record(kind: str, it) -> dict | None:
     if _get(it, "private") or _get(it, "disabled"):
         return None
@@ -111,7 +118,7 @@ def to_record(kind: str, it) -> dict | None:
         "pipeline": _get(it, "pipeline_tag") or "",
         "library": _get(it, "library_name") or "",
         "gated": bool(_get(it, "gated")),
-        "license": (card.get("license") if isinstance(card, dict) else None)
+        "license": _licence(card.get("license") if isinstance(card, dict) else None)
                    or next((t.split(":", 1)[1] for t in tags if t.startswith("license:")), ""),
         "description": (_get(it, "description") or "").strip(),
         "arxiv": sorted({t.split(":", 1)[1] for t in tags if t.startswith("arxiv:")}),

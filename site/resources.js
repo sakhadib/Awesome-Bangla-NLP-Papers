@@ -20,8 +20,13 @@
     { id: "acc", label: "Access", get: (r) => [r.gated ? "gated" : "open"], fixed: true },
   ];
 
-  let DATA = [], NAMES = {};
+  // Broadly multilingual repos (C4, Whisper...) dwarf everything by downloads, so the
+  // default view shows Bangla-focused ones and offers the rest with one click.
+  const DEFAULT_ROLES = ["primary", "multilingual_few"];
+  let DATA = [], NAMES = {}, NOTE = "";
   const state = { q: "", sort: "downloads", shown: PAGE, sel: Object.fromEntries(GROUPS.map((g) => [g.id, new Set()])) };
+  state.sel.role = new Set(DEFAULT_ROLES);
+  const isDefaultRoles = () => state.sel.role.size === DEFAULT_ROLES.length && DEFAULT_ROLES.every((r) => state.sel.role.has(r));
 
   const fold = (s) => (s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
@@ -39,7 +44,7 @@
 
   // Licence names on the Hub are free text; group the common ones.
   function licence(l) {
-    l = (l || "").toLowerCase();
+    l = (Array.isArray(l) ? l[0] : String(l || "")).toLowerCase();
     if (!l || l === "other" || l === "unknown") return "unknown";
     if (l.startsWith("cc-by-nc") || l.includes("nc-")) return "non-commercial";
     if (l.startsWith("cc") || l.startsWith("odc") || l === "pddl") return "creative-commons";
@@ -55,13 +60,19 @@
     const h = new URLSearchParams(location.hash.slice(1));
     state.q = h.get("q") || "";
     state.sort = h.get("sort") || "downloads";
-    for (const g of GROUPS) state.sel[g.id] = new Set((h.get(g.id) || "").split(",").filter(Boolean));
+    for (const g of GROUPS) {
+      const v = h.get(g.id);
+      state.sel[g.id] = g.id === "role" && v === null ? new Set(DEFAULT_ROLES) : new Set((v || "").split(",").filter(Boolean));
+    }
   }
   function writeHash() {
     const h = new URLSearchParams();
     if (state.q) h.set("q", state.q);
     if (state.sort !== "downloads") h.set("sort", state.sort);
-    for (const g of GROUPS) if (state.sel[g.id].size) h.set(g.id, [...state.sel[g.id]].join(","));
+    for (const g of GROUPS) {
+      if (g.id === "role") { if (!isDefaultRoles()) h.set("role", [...state.sel.role].join(",")); }
+      else if (state.sel[g.id].size) h.set(g.id, [...state.sel[g.id]].join(","));
+    }
     const s = h.toString();
     history.replaceState(null, "", s ? `#${s}` : location.pathname + location.search);
   }
@@ -110,14 +121,14 @@
       }).join("");
       return opts ? `<fieldset class="group"><legend>${g.label}</legend>${opts}</fieldset>` : "";
     }).join("");
-    const active = GROUPS.reduce((n, g) => n + state.sel[g.id].size, 0);
+    const active = GROUPS.reduce((n, g) => n + (g.id === "role" ? (isDefaultRoles() ? 0 : 1) : state.sel[g.id].size), 0);
     els.filterCount.textContent = active ? `(${active} on)` : "";
     els.reset.hidden = !active && !state.q;
   }
 
   function renderBars() {
     const c = {};
-    for (const r of DATA) c[r.task] = (c[r.task] || 0) + 1;
+    for (const r of DATA) if (r.role !== "multilingual_many") c[r.task] = (c[r.task] || 0) + 1;
     const top = Object.entries(c).filter(([t]) => t !== "other").sort((a, b) => b[1] - a[1]).slice(0, 6);
     const max = Math.max(1, ...top.map(([, n]) => n));
     els.bars.innerHTML = top.map(([t, n]) => {
@@ -131,7 +142,8 @@
   function tag(group, value, extra = "") {
     const name = names(group)[value];
     if (!name) return "";
-    return `<button type="button" class="tag ${extra}${state.sel[group].has(value) ? " is-on" : ""}" data-tag-g="${group}" data-tag-v="${esc(value)}" title="Show only: ${esc(name)}">${esc(name)}</button>`;
+    const on = state.sel[group].has(value) && !(group === "role" && isDefaultRoles());
+    return `<button type="button" class="tag ${extra}${on ? " is-on" : ""}" data-tag-g="${group}" data-tag-v="${esc(value)}" title="Show only: ${esc(name)}">${esc(name)}</button>`;
   }
 
   function item(r, ts) {
@@ -168,6 +180,10 @@
     renderBars();
     const n = r.list.length;
     const noun = KIND === "datasets" ? "dataset" : "model";
+    const hidden = state.sel.role.has("multilingual_many") ? 0 : (r.counts.role.multilingual_many || 0);
+    els.note.innerHTML = (hidden
+      ? `${hidden.toLocaleString()} broadly multilingual ${noun}${hidden === 1 ? "" : "s"} that also cover Bangla ${hidden === 1 ? "is" : "are"} hidden. <button type="button" class="link" data-show-many>Include ${hidden === 1 ? "it" : "them"}</button>. `
+      : "") + esc(NOTE);
     els.count.textContent = `${n.toLocaleString()} ${noun}${n === 1 ? "" : "s"}`;
     els.empty.hidden = n > 0;
     els.results.setAttribute("aria-busy", "false");
@@ -209,6 +225,11 @@
       const again = els.bars.querySelector(`[data-task="${CSS.escape(b.dataset.task)}"]`);
       if (again) again.focus();
     });
+    els.note.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-show-many]")) return;
+      state.sel.role.add("multilingual_many");
+      render();
+    });
     els.results.addEventListener("click", (e) => {
       const b = e.target.closest("[data-tag-g]");
       if (!b) return;
@@ -224,7 +245,11 @@
       const next = els.results.children[first];
       if (next) next.querySelector("a").focus({ preventScroll: true });
     });
-    const reset = () => { state.q = ""; els.q.value = ""; for (const g of GROUPS) state.sel[g.id].clear(); render(); };
+    const reset = () => {
+      state.q = ""; els.q.value = "";
+      for (const g of GROUPS) state.sel[g.id] = new Set(g.id === "role" ? DEFAULT_ROLES : []);
+      render();
+    };
     els.reset.addEventListener("click", reset);
     els.emptyReset.addEventListener("click", reset);
     window.addEventListener("hashchange", () => { readHash(); els.q.value = state.q; els.sort.value = state.sort; render(); });
@@ -248,7 +273,7 @@
       els.stamp.textContent = DATA.length
         ? `${DATA.length.toLocaleString()} ${noun}, ${bangla.toLocaleString()} of them mainly Bangla. Refreshed monthly.`
         : `The ${noun} list is being built and will appear after the next monthly update.`;
-      els.note.textContent = KIND === "models"
+      NOTE = KIND === "models"
         ? "Quantized versions of a model (GGUF, AWQ and similar) are folded into the model they were made from."
         : "Repositories with an identical card are folded into the most downloaded copy.";
       readHash();

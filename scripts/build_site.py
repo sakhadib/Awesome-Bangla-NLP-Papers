@@ -395,6 +395,7 @@ def build_resources(papers: list[dict]) -> dict:
         rows = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
         for r in rows:
             r["papers"] = [by_arxiv[a] for a in r.get("arxiv", []) if a in by_arxiv]
+            r["desc"] = " ".join((r.get("desc") or "").split())
         rows.sort(key=lambda r: (-r["downloads"], r["id"].lower()))
         out[name] = rows
         (SITE / f"{name}.json").write_text(json.dumps(
@@ -407,17 +408,21 @@ def build_resources(papers: list[dict]) -> dict:
 def resources_section(res: dict) -> str:
     out = []
     for name, label, page in (("datasets", "Datasets", "datasets.html"), ("models", "Models", "models.html")):
-        rows = res.get(name, [])
-        if not rows:
+        everything = res.get(name, [])
+        if not everything:
             continue
-        roles = Counter(r["role"] for r in rows)
+        roles = Counter(r["role"] for r in everything)
+        # Broadly multilingual repos would top every list by downloads, so the
+        # README lists Bangla-focused ones; the website has the rest.
+        rows = [r for r in everything if r["role"] != "multilingual_many"]
         tasks = defaultdict(list)
         for r in rows:
             tasks[r["task"]].append(r)
         order = sorted(tasks, key=lambda t: (t == "other", -len(tasks[t])))
         out += ["", f"## {label}", "",
-                f"**{len(rows)} {name}** on Hugging Face that cover Bangla, with copies and quantized "
-                f"versions folded together. [Browse and search them on the website]({SITE_URL}{page}).", "",
+                f"**{len(everything)} {name}** on Hugging Face that cover Bangla, with copies and quantized "
+                f"versions folded together. The lists below show the {len(rows)} that focus on Bangla, most "
+                f"downloaded first. [Browse all of them on the website]({SITE_URL}{page}).", "",
                 "| Role of Bangla | " + label + " |", "| :-- | --: |"]
         for k in ["primary", "multilingual_few", "multilingual_many"]:
             out.append(f"| {ROLE_NAMES[k]} | {roles.get(k, 0)} |")
@@ -426,7 +431,8 @@ def resources_section(res: dict) -> str:
             rs = tasks[t]
             out += ["<details>", f"<summary><b>{TASK_NAMES.get(t, t)}</b> ({len(rs)})</summary>", ""]
             for r in rs[:RES_SHOWN]:
-                desc = md_escape(r["desc"][:110] + ("…" if len(r["desc"]) > 110 else "")) if r["desc"] else ""
+                d = " ".join((r["desc"] or "").split()).lstrip("-• ")
+                desc = md_escape(d[:110] + ("…" if len(d) > 110 else "")) if d else ""
                 stats = f"{compact_number(r['downloads'])} downloads"
                 out.append(f"- [{md_escape(r['id'])}]({r['url']}). {stats}." + (f" {desc}" if desc else ""))
             if len(rs) > RES_SHOWN:

@@ -145,7 +145,8 @@ def main() -> int:
             "author": c["author"], "desc": desc,
             "task": task, "role": role, "mod": code_modality(c),
             "downloads": c["downloads"], "likes": c["likes"], "updated": c["updated"],
-            "license": c["license"] or "", "gated": c["gated"],
+            "license": (", ".join(c["license"]) if isinstance(c["license"], list) else c["license"]) or "",
+            "gated": c["gated"],
             "arxiv": c["arxiv"][:5], "copies": len(c.get("copies", [])),
             "hub_task": (hub_tasks(c) or [""])[0],
         })

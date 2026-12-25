@@ -91,7 +91,7 @@ def state_for(r: dict) -> dict:
 
 
 def short_description(r: dict) -> str:
-    text = r.get("card") or r.get("description") or ""
+    text = " ".join((r.get("card") or r.get("description") or "").split())
     text = re.sub(r"^(dataset|model) card( for)?\s*\S*\s*", "", text, flags=re.I).strip()
     if len(text) > 280:
         text = text[:280].rsplit(" ", 1)[0] + "…"
