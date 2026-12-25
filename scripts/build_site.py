@@ -405,6 +405,19 @@ def build_resources(papers: list[dict]) -> dict:
     return out
 
 
+def write_status(meta: dict, papers: list[dict], res: dict) -> None:
+    """site/status.json: what the footer's status strip shows."""
+    meta_file = BIB_DIR / "meta.json"
+    m = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.exists() else {}
+    status = {
+        "refreshed": m.get("refreshed") or f"{meta['month']}-01",
+        "papers": sum(p["role"] != "passing" for p in papers),
+        "datasets": len(res.get("datasets", [])),
+        "models": len(res.get("models", [])),
+    }
+    (SITE / "status.json").write_text(json.dumps(status), encoding="utf-8")
+
+
 def resources_section(res: dict) -> str:
     out = []
     for name, label, page in (("datasets", "Datasets", "datasets.html"), ("models", "Models", "models.html")):
@@ -465,6 +478,7 @@ def main() -> int:
         json.dumps({"meta": meta, "papers": papers}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8")
     res = build_resources(papers)
+    write_status(meta, papers, res)
     write_readme(readme_section(meta, papers), badges(meta, papers))
     text = README.read_text(encoding="utf-8")
     README.write_text(replace_block(text, "RESOURCES", resources_section(res)), encoding="utf-8")

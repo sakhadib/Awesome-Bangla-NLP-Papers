@@ -2,6 +2,7 @@
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
+  const V = new URL(document.currentScript.src).searchParams.get("v") || "dev";
 
   const themeBtn = $("theme");
   const isDark = () => (document.documentElement.dataset.theme ||
@@ -27,4 +28,24 @@
     })
     .catch(() => {});
 
+
+  // Footer status strip, from site/status.json written at each deploy.
+  fetch(`status.json?v=${encodeURIComponent(V)}`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((st) => {
+      if (!st || !$("ft-status")) return;
+      const fmt = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+      const last = new Date(st.refreshed + "T00:00:00Z");
+      const next = new Date(Date.UTC(last.getUTCFullYear(), last.getUTCMonth() + 1, 1));
+      const days = (Date.now() - last) / 864e5;
+      const fresh = days <= 40;
+      $("ft-dot").classList.add(fresh ? "is-ok" : "is-late");
+      $("ft-state").textContent = fresh ? "All sources up to date" : "Monthly update is late";
+      const show = (id, text) => { const el = $(id); el.textContent = text; el.hidden = false; };
+      show("ft-last", `Last refreshed ${fmt(last)}`);
+      show("ft-next", `Next update ${fmt(next)}`);
+      const total = (st.papers || 0) + (st.datasets || 0) + (st.models || 0);
+      show("ft-count", `${total.toLocaleString()} entries indexed`);
+    })
+    .catch(() => {});
 })();

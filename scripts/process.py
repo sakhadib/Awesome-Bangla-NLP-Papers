@@ -187,7 +187,8 @@ def main() -> int:
         earlier = month_file.read_text(encoding="utf-8").strip() if month_file.exists() else ""
         month_file.write_text("\n\n".join(([earlier] if earlier else []) + new_entries) + "\n", encoding="utf-8")
     (OUT_DIR / "meta.json").write_text(json.dumps(
-        {"updated": args.month, "papers": kept, "new": len(new_entries)}, indent=2) + "\n", encoding="utf-8")
+        {"updated": args.month, "refreshed": dt.date.today().isoformat(), "papers": kept,
+         "new": len(new_entries)}, indent=2) + "\n", encoding="utf-8")
 
     print(f"{kept:,} papers in total ({len(acl_entries):,} ACL Anthology, "
           f"{len(or_entries):,} OpenReview), {len(new_entries):,} new.")

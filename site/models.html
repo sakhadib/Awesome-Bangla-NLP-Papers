@@ -104,39 +104,49 @@
 </div>
 
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
+  <div class="ft-main">
+    <div class="ft-intro">
       <a class="brand brand-footer" href="index.html" aria-label="Awesome Bangla NLP, home"><svg class="brand-mark" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="#B9B4FF" stroke-width="5" stroke-linejoin="round"><path d="M50 54 C40 40 42 22 50 10 C58 22 60 40 50 54 Z"/><path d="M50 54 C34 50 22 38 18 26 C32 26 46 36 50 54 Z"/><path d="M50 54 C66 50 78 38 82 26 C68 26 54 36 50 54 Z"/><path d="M50 56 C34 62 18 62 8 54 C20 46 38 46 50 56 Z"/><path d="M50 56 C66 62 82 62 92 54 C80 46 62 46 50 56 Z"/></g><path d="M14 76 H86" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><path d="M30 86 H70" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="55" r="7" fill="#FF5C93"/><circle cx="50" cy="10" r="4.5" fill="#FFFFFF"/><circle cx="18" cy="26" r="4.5" fill="#FFFFFF"/><circle cx="82" cy="26" r="4.5" fill="#FFFFFF"/><circle cx="8" cy="54" r="4.5" fill="#FFFFFF"/><circle cx="92" cy="54" r="4.5" fill="#FFFFFF"/></svg><span class="brand-word"><span class="brand-top">Awesome</span><span class="brand-bottom">Bangla NLP</span></span></a>
-      <p class="footer-tag">Every Bangla NLP paper, dataset and model we can find, in one searchable place. Free, open source, and rebuilt every month.</p>
-      <a class="support support-footer" href="https://ediphas.com">
-        <span class="support-label">Supported by</span>
-        <img src="assets/ediphas-on-dark.png" alt="Ediphas Labs" width="140" height="29">
-      </a>
-      <a class="footer-star" href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers">Star the repository</a>
+      <p class="ft-tag">Bangla papers, datasets and models from across the field, labelled by task and refreshed on the first of every month.</p>
+      <div class="ft-actions">
+        <a class="ft-btn ft-btn-solid" href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/subscription">Watch for monthly updates</a>
+        <a class="ft-btn" href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers">Star on GitHub</a>
+      </div>
     </div>
-    <nav class="footer-cols" aria-label="Footer">
-      <div class="footer-col">
+    <nav class="ft-cols" aria-label="Footer">
+      <div class="ft-col">
         <h2>Explore</h2>
         <a href="index.html">Papers</a>
         <a href="datasets.html">Datasets</a>
         <a href="models.html">Models</a>
       </div>
-      <div class="footer-col">
+      <div class="ft-col">
         <h2>Get the data</h2>
         <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/blob/main/bibtex/papers.bib">All papers as BibTeX</a>
         <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/blob/main/results/merged.csv">Paper labels as CSV</a>
         <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/tree/main/resources">Dataset and model lists</a>
       </div>
-      <div class="footer-col">
+      <div class="ft-col">
         <h2>Project</h2>
         <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers">Source on GitHub</a>
         <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/issues">Report a wrong entry</a>
-        <a href="https://sakhadib.github.io">Built by Adib Sakhawat</a>
       </div>
     </nav>
   </div>
-  <div class="footer-fine">
-    <p>Models come from the <a href="https://huggingface.co">Hugging Face Hub</a> and are refreshed on the second of every month. Quantized versions are folded into the model they were made from. Tasks and the role of Bangla are judged by decision models and can be wrong.</p>
+  <div class="ft-credit">
+    <p>Built with <svg class="ft-heart" role="img" aria-label="love" viewBox="0 0 24 24"><path fill="#FF5C93" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.1 4.4 2.6l1 1.6 1-1.6c.8-1.5 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg> by <a href="https://sakhadib.github.io">Adib Sakhawat</a></p>
+  </div>
+  <div class="ft-status">
+    <ul class="ft-status-list" id="ft-status" aria-label="List status">
+      <li class="ft-state"><span class="ft-dot" id="ft-dot"></span><span id="ft-state">Checking for updates</span></li>
+      <li id="ft-last" hidden></li>
+      <li id="ft-next" hidden></li>
+      <li id="ft-count" hidden></li>
+    </ul>
+    <a class="support support-footer" href="https://ediphas.com">
+      <span class="support-label">Supported by</span>
+      <img src="assets/ediphas-on-dark.png" alt="Ediphas Labs" width="98" height="20">
+    </a>
   </div>
 </footer>
 
