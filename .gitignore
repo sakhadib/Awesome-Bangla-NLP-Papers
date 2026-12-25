@@ -10,3 +10,4 @@ resources/.work/
 site/datasets.json
 site/models.json
 site/status.json
+site/stats.json

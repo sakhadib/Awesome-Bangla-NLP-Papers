@@ -78,7 +78,7 @@ jobs:
 
       # site/papers.json is built here for the website only and never committed.
       - name: Build README and website data
-        run: python scripts/build_site.py
+        run: python scripts/build_site.py && python scripts/build_stats.py
 
       - name: Commit updated files
         run: |

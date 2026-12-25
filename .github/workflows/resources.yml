@@ -76,7 +76,7 @@ jobs:
 
       # Rebuilds the papers site too, so the deployed site always has all three pages.
       - name: Build README and website data
-        run: python scripts/build_site.py
+        run: python scripts/build_site.py && python scripts/build_stats.py
 
       - name: Commit updated files
         run: |
