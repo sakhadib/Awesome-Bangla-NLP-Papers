@@ -12,6 +12,10 @@ Chittagonian, then removes duplicates:
   * repos whose model card is a byte-for-byte copy of another one fold into
     the more downloaded repo.
 
+Code also settles two cases without a decision model: broadly multilingual
+repos (labelled "one of many languages", kept only when well used) and repos
+with no real card (dropped as undocumented).
+
 Writes resources/.work/candidates.jsonl (not committed) for the classifier.
 
     python3 scripts/collect_hf.py            # collect
@@ -34,6 +38,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "resources" / ".work"
+# A repo tagged with more than this many languages, whose name does not say
+# Bangla, is a broadly multilingual resource. Code labels it so without a model
+# call, and keeps only well-used ones (Whisper, XLM-R, C4...) because the long
+# tail is mostly fine-tunes for other languages that still carry every tag.
+MANY_LANGUAGES = 5
+MULTILINGUAL_MIN_DOWNLOADS = 1000
+# Cards shorter than this cannot be judged; the repo is treated as undocumented.
+MIN_CARD_CHARS = 80
 NAME = re.compile(r"bangla(?!desh)|bengali|sylheti|chittagonian|banglish", re.IGNORECASE)
 
 DATASET_FIELDS = ["author", "cardData", "description", "downloads", "likes", "lastModified",
@@ -198,6 +210,18 @@ def main() -> int:
     print(f"Quantized copies folded: {q}, leaving {len(mrecs)} models")
     recs += mrecs
 
+    kept, dropped = [], 0
+    for r in recs:
+        if len(r["languages"]) > MANY_LANGUAGES and not r["name_says_bangla"]:
+            if r["downloads"] < MULTILINGUAL_MIN_DOWNLOADS:
+                dropped += 1
+                continue
+            r["auto"] = "multilingual_many"
+        kept.append(r)
+    recs = kept
+    print(f"Broadly multilingual: {sum(bool(r.get('auto')) for r in recs)} well-used kept, "
+          f"{dropped} less-used dropped")
+
     if args.probe:
         for kind in ("dataset", "model"):
             rs = [r for r in recs if r["kind"] == kind]
@@ -237,6 +261,10 @@ def main() -> int:
         if fetched % 200 == 0:
             print(f"  fetched {fetched} cards")
     print(f"Fetched {fetched} model and dataset cards ({len(known)} already classified)")
+    before = len(recs)
+    recs = [r for r in recs if r["id"] in known or
+            len(r.get("card", "")) + len(r.get("description", "")) >= MIN_CARD_CHARS]
+    print(f"Undocumented repos dropped: {before - len(recs)}")
     recs, c = fold_copies(recs)
     print(f"Card copies folded: {c}")
 

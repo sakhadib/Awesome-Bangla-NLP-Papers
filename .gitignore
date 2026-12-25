@@ -6,3 +6,6 @@ scripts/.env
 raw/
 site/papers.json
 results/*.tmp
+resources/.work/
+site/datasets.json
+site/models.json

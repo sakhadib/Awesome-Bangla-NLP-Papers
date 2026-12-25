@@ -367,13 +367,87 @@ def draw_hero_bars(papers: list[dict]) -> None:
         f.write_text(replace_block(f.read_text(encoding="utf-8"), "BARS", "".join(g)), encoding="utf-8")
 
 
+# ---------------------------------------------------------------- datasets and models
+
+ARXIV = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})")
+RES_SHOWN = 12  # per task in the README; the website lists everything
+
+
+def compact_number(n: int) -> str:
+    for div, unit in ((1_000_000, "M"), (1_000, "k")):
+        if n >= div:
+            v = n / div
+            return f"{v:.1f}".rstrip("0").rstrip(".") + unit
+    return str(n)
+
+
+def build_resources(papers: list[dict]) -> dict:
+    """site/datasets.json and site/models.json, with links to papers in the list by arXiv id."""
+    by_arxiv = {}
+    for p in papers:
+        for u in (p["u"], p.get("pdf", "")):
+            m = ARXIV.search(u or "")
+            if m:
+                by_arxiv[m.group(1)] = {"k": p["k"], "t": p["t"]}
+    out = {}
+    for name in ("datasets", "models"):
+        f = ROOT / "resources" / f"{name}.json"
+        rows = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+        for r in rows:
+            r["papers"] = [by_arxiv[a] for a in r.get("arxiv", []) if a in by_arxiv]
+        rows.sort(key=lambda r: (-r["downloads"], r["id"].lower()))
+        out[name] = rows
+        (SITE / f"{name}.json").write_text(json.dumps(
+            {"meta": {"count": len(rows), "names": {"task": TASK_NAMES, "role": ROLE_NAMES,
+                                                     "mod": MODALITY_NAMES}},
+             "items": rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return out
+
+
+def resources_section(res: dict) -> str:
+    out = []
+    for name, label, page in (("datasets", "Datasets", "datasets.html"), ("models", "Models", "models.html")):
+        rows = res.get(name, [])
+        if not rows:
+            continue
+        roles = Counter(r["role"] for r in rows)
+        tasks = defaultdict(list)
+        for r in rows:
+            tasks[r["task"]].append(r)
+        order = sorted(tasks, key=lambda t: (t == "other", -len(tasks[t])))
+        out += ["", f"## {label}", "",
+                f"**{len(rows)} {name}** on Hugging Face that cover Bangla, with copies and quantized "
+                f"versions folded together. [Browse and search them on the website]({SITE_URL}{page}).", "",
+                "| Role of Bangla | " + label + " |", "| :-- | --: |"]
+        for k in ["primary", "multilingual_few", "multilingual_many"]:
+            out.append(f"| {ROLE_NAMES[k]} | {roles.get(k, 0)} |")
+        out.append("")
+        for t in order:
+            rs = tasks[t]
+            out += ["<details>", f"<summary><b>{TASK_NAMES.get(t, t)}</b> ({len(rs)})</summary>", ""]
+            for r in rs[:RES_SHOWN]:
+                desc = md_escape(r["desc"][:110] + ("…" if len(r["desc"]) > 110 else "")) if r["desc"] else ""
+                stats = f"{compact_number(r['downloads'])} downloads"
+                out.append(f"- [{md_escape(r['id'])}]({r['url']}). {stats}." + (f" {desc}" if desc else ""))
+            if len(rs) > RES_SHOWN:
+                out.append(f"- [See all {len(rs)} on the website]({SITE_URL}{page})")
+            out += ["", "</details>", ""]
+    if out:
+        out += ["> [!NOTE]", "> Lists are sorted by downloads. Tasks and the role of Bangla are judged by "
+                "decision models from each repository's card and can be wrong.", ""]
+    return "\n" + "\n".join(out) if out else "\n"
+
+
 def main() -> int:
     meta, papers = build()
     SITE.mkdir(exist_ok=True)
     (SITE / "papers.json").write_text(
         json.dumps({"meta": meta, "papers": papers}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8")
+    res = build_resources(papers)
     write_readme(readme_section(meta, papers), badges(meta, papers))
+    text = README.read_text(encoding="utf-8")
+    README.write_text(replace_block(text, "RESOURCES", resources_section(res)), encoding="utf-8")
     draw_hero_bars(papers)
     print(f"{meta['month']}: {meta['count']} papers ({meta['labelled']} labelled), "
           f"{sum(p['new'] for p in papers)} new")

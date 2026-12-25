@@ -20,6 +20,10 @@
   &nbsp;|&nbsp;
   <a href="#papers-by-task">Browse by task</a>
   &nbsp;|&nbsp;
+  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html">Datasets</a>
+  &nbsp;|&nbsp;
+  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html">Models</a>
+  &nbsp;|&nbsp;
   <a href="#reuse-the-data">Get the BibTeX</a>
   &nbsp;|&nbsp;
   <a href="#how-the-list-is-made">How it works</a>
@@ -1749,6 +1753,8 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 > Task and contribution labels come from decision models and can be wrong. Papers that only mention Bangla in passing are left out here but are on the website.
 
 <!-- PAPERS:END -->
+<!-- RESOURCES:START -->
+<!-- RESOURCES:END -->
 
 ## Reuse the data
 

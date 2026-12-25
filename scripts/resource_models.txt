@@ -1,0 +1,4 @@
+# Decision models that classify Hugging Face datasets and models, one OpenRouter id per line.
+# scripts/merge_resources.py averages the answers of every model listed here.
+perplexity/pplx-decider-v1.2
+typesafe/jev-1.16

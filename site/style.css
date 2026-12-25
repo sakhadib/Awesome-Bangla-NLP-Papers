@@ -531,3 +531,72 @@ mark {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------------------------------------------------------------- section nav (all pages) */
+
+a.brand { color: inherit; text-decoration: none; }
+
+.bar { flex-wrap: wrap; }
+.sections {
+  order: 3;
+  width: 100%;
+  display: flex;
+  gap: var(--s1);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+.sections a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: var(--s1) var(--s3);
+  border-radius: var(--radius);
+}
+.sections a:hover { color: var(--nil); background: var(--nil-soft); }
+.sections a[aria-current="page"] { color: var(--nil); background: var(--nil-soft); font-weight: 600; }
+
+@media (min-width: 48rem) {
+  .bar { flex-wrap: nowrap; }
+  .sections { order: 0; width: auto; margin-left: auto; margin-right: var(--s3); }
+}
+
+/* ---------------------------------------------------------------- datasets and models pages */
+
+h1.lede { font-weight: 400; }
+
+.res-tasks { min-width: 0; }
+.task-bars { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; gap: var(--s1); }
+.task-bar {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+  padding: var(--s1) var(--s2);
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+}
+.task-fill {
+  position: absolute; inset: 0 auto 0 0;
+  background: var(--nil-soft);
+  z-index: 0;
+}
+.task-name, .task-n { position: relative; z-index: 1; }
+.task-n { font-variant-numeric: tabular-nums; color: var(--muted); }
+.task-bar:hover .task-fill { background: var(--bar); opacity: 0.45; }
+.task-bar[aria-pressed="true"] .task-fill { background: var(--halud-soft); }
+.task-bar[aria-pressed="true"] { box-shadow: inset 3px 0 0 var(--halud-line); }
+
+.res .paper-title { font-family: var(--sans); font-weight: 500; font-size: var(--fs-md); word-break: break-word; }
+.res-owner { color: var(--muted); font-weight: 400; }
+.res-desc { margin: var(--s1) 0 0; font-size: var(--fs-sm); font-family: var(--serif); line-height: 1.6; max-width: 46rem; }
+.res-stats {
+  margin: var(--s2) 0 0; font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-variant-numeric: tabular-nums;
+}
