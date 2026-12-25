@@ -160,7 +160,6 @@ mark {
   gap: var(--s3);
   padding-top: var(--s3);
   padding-bottom: var(--s3);
-  border-bottom: 1px solid var(--rule);
 }
 
 .brand {
@@ -599,4 +598,71 @@ h1.lede { font-weight: 400; }
 .res-stats {
   margin: var(--s2) 0 0; font-size: var(--fs-xs); color: var(--muted);
   display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- dark header band and footer
+   Both stay dark in every theme, so they always carry the dark-background logo. */
+
+:root { --band: #11142B; --band-line: #262B52; --band-text: #FFFFFF; --band-muted: #B6BAD6; --band-lilac: #B9B4FF; }
+:root[data-theme="dark"] { --band: #0C0F22; --band-line: #232848; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --band: #0C0F22; --band-line: #232848; } }
+
+.topband { background: var(--band); }
+.topband .bar { border-bottom: 0; padding-top: var(--s3); padding-bottom: var(--s3); }
+
+.brand { gap: var(--s3); color: var(--band-text); text-decoration: none; }
+.brand-mark { width: 44px; height: 44px; flex: none; }
+.brand-word { display: flex; flex-direction: column; font-family: "Righteous", var(--sans); font-weight: 400; line-height: 1.02; white-space: nowrap; }
+.brand-top { color: var(--band-text); font-size: 19px; }
+.brand-bottom { color: var(--band-lilac); font-size: 19px; }
+
+.topband .sections a { color: var(--band-muted); }
+.topband .sections a:hover { color: var(--band-text); background: rgba(255, 255, 255, 0.08); }
+.topband .sections a[aria-current="page"] { color: var(--band-text); background: rgba(255, 255, 255, 0.14); }
+
+.topband .star { color: var(--band-text); border-color: rgba(255, 255, 255, 0.22); }
+.topband .star:hover { color: var(--band-text); border-color: var(--band-lilac); }
+.topband .star svg { color: #FFB84D; }
+.topband .star-count { color: var(--band-muted); border-color: rgba(255, 255, 255, 0.22); }
+.topband .theme { color: var(--band-text); border-color: rgba(255, 255, 255, 0.22); }
+.topband .theme:hover { color: var(--band-text); border-color: var(--band-lilac); }
+.topband :focus-visible { outline-color: var(--band-lilac); }
+
+@media (max-width: 29.99rem) {
+  .brand-mark { width: 36px; height: 36px; }
+  .brand-top, .brand-bottom { font-size: 16px; }
+}
+
+.site-footer { margin-top: var(--s7); background: var(--band); color: var(--band-muted); font-size: var(--fs-sm); }
+.site-footer a { color: var(--band-text); text-decoration: none; }
+.site-footer a:hover { color: var(--band-lilac); text-decoration: underline; }
+.site-footer :focus-visible { outline-color: var(--band-lilac); }
+
+.footer-inner {
+  max-width: var(--page); margin: 0 auto;
+  padding: var(--s7) var(--gutter) var(--s6);
+  display: flex; flex-wrap: wrap; gap: var(--s6) var(--s7); justify-content: space-between;
+}
+.footer-brand { flex: 1 1 18rem; max-width: 24rem; display: flex; flex-direction: column; gap: var(--s4); align-items: flex-start; }
+.brand-footer .brand-mark { width: 56px; height: 56px; }
+.brand-footer .brand-top, .brand-footer .brand-bottom { font-size: 24px; }
+.brand-footer:hover { text-decoration: none; }
+.footer-tag { margin: 0; line-height: 1.6; }
+.site-footer .footer-star {
+  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 var(--s4);
+  border-radius: var(--radius); background: var(--band-text); color: var(--band); font-weight: 600;
+}
+.site-footer .footer-star:hover { background: var(--band-lilac); color: var(--band); text-decoration: none; }
+
+.footer-cols { flex: 2 1 28rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
+.footer-col { display: flex; flex-direction: column; gap: var(--s2); }
+.footer-col h2 { margin: 0 0 var(--s1); font-size: var(--fs-sm); font-weight: 600; color: var(--band-text); }
+.footer-col a { color: var(--band-muted); }
+
+.footer-fine { border-top: 1px solid var(--band-line); }
+.footer-fine p { max-width: var(--page); margin: 0 auto; padding: var(--s4) var(--gutter) var(--s6); line-height: 1.6; }
+.footer-fine a { color: var(--band-text); text-decoration: underline; text-underline-offset: 0.18em; }
+
+@media (max-width: 40rem) {
+  .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

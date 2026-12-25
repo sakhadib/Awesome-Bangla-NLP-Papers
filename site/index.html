@@ -8,19 +8,19 @@
 <meta name="description" content="Search Bangla (Bengali) NLP papers from the ACL Anthology, OpenReview venues, journals and arXiv by title, author, venue and abstract. Filter by task, contribution and year, and copy BibTeX.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Righteous&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
 <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232B3A8C'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23F5F6F8' font-family='serif'%3E%E0%A6%AC%E0%A6%BE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233D33E0'/%3E%3Cg transform='translate(14 12) scale(.72)' fill='none' stroke='%23fff' stroke-width='9' stroke-linejoin='round'%3E%3Cpath d='M50 54 C40 40 42 22 50 10 C58 22 60 40 50 54 Z'/%3E%3Cpath d='M50 54 C34 50 22 38 18 26 C32 26 46 36 50 54 Z'/%3E%3Cpath d='M50 54 C66 50 78 38 82 26 C68 26 54 36 50 54 Z'/%3E%3Cpath d='M50 56 C34 62 18 62 8 54 C20 46 38 46 50 56 Z'/%3E%3Cpath d='M50 56 C66 62 82 62 92 54 C80 46 62 46 50 56 Z'/%3E%3Cpath d='M14 80 H86' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='50' cy='51.6' r='6.5' fill='%23FF5C93'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css?v=dev">
 </head>
 <body>
 <a class="skip" href="#results">Skip to results</a>
 
 <header class="masthead">
+  <div class="topband">
   <div class="bar">
-    <h1 class="brand">
-      <span class="brand-bn" lang="bn" aria-hidden="true">বাংলা</span>
-      <span class="brand-name"><strong>Awesome</strong> <span class="brand-sep">-</span> Bangla NLP Papers</span>
+    <h1 class="brand" aria-label="Awesome Bangla NLP">
+      <svg class="brand-mark" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="#B9B4FF" stroke-width="5" stroke-linejoin="round"><path d="M50 54 C40 40 42 22 50 10 C58 22 60 40 50 54 Z"/><path d="M50 54 C34 50 22 38 18 26 C32 26 46 36 50 54 Z"/><path d="M50 54 C66 50 78 38 82 26 C68 26 54 36 50 54 Z"/><path d="M50 56 C34 62 18 62 8 54 C20 46 38 46 50 56 Z"/><path d="M50 56 C66 62 82 62 92 54 C80 46 62 46 50 56 Z"/></g><path d="M14 76 H86" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><path d="M30 86 H70" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="55" r="7" fill="#FF5C93"/><circle cx="50" cy="10" r="4.5" fill="#FFFFFF"/><circle cx="18" cy="26" r="4.5" fill="#FFFFFF"/><circle cx="82" cy="26" r="4.5" fill="#FFFFFF"/><circle cx="8" cy="54" r="4.5" fill="#FFFFFF"/><circle cx="92" cy="54" r="4.5" fill="#FFFFFF"/></svg><span class="brand-word"><span class="brand-top">Awesome</span><span class="brand-bottom">Bangla NLP</span></span>
     </h1>
     <nav class="sections" aria-label="Sections">
       <a href="index.html" aria-current="page">Papers</a>
@@ -37,6 +37,7 @@
         <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
       </button>
     </nav>
+  </div>
   </div>
 
   <div class="hero">
@@ -105,9 +106,37 @@
   </main>
 </div>
 
-<footer class="footer">
-  <p>Paper data comes from the <a href="https://aclanthology.org">ACL Anthology</a> and <a href="https://openreview.net">OpenReview</a>, which also indexes arXiv and many journals, and is refreshed on the first of every month. A paper found in both is listed once. Task, data and contribution labels are assigned by decision models and can be wrong.</p>
-  <p><strong>Awesome - Bangla NLP Papers</strong> is open source. <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers">Star it, browse the monthly lists or reuse the BibTeX on GitHub</a>. Found a wrong label? <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/issues">Open an issue</a>.</p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand brand-footer" href="index.html" aria-label="Awesome Bangla NLP, home"><svg class="brand-mark" aria-hidden="true" viewBox="0 0 100 100"><g fill="none" stroke="#B9B4FF" stroke-width="5" stroke-linejoin="round"><path d="M50 54 C40 40 42 22 50 10 C58 22 60 40 50 54 Z"/><path d="M50 54 C34 50 22 38 18 26 C32 26 46 36 50 54 Z"/><path d="M50 54 C66 50 78 38 82 26 C68 26 54 36 50 54 Z"/><path d="M50 56 C34 62 18 62 8 54 C20 46 38 46 50 56 Z"/><path d="M50 56 C66 62 82 62 92 54 C80 46 62 46 50 56 Z"/></g><path d="M14 76 H86" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><path d="M30 86 H70" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="55" r="7" fill="#FF5C93"/><circle cx="50" cy="10" r="4.5" fill="#FFFFFF"/><circle cx="18" cy="26" r="4.5" fill="#FFFFFF"/><circle cx="82" cy="26" r="4.5" fill="#FFFFFF"/><circle cx="8" cy="54" r="4.5" fill="#FFFFFF"/><circle cx="92" cy="54" r="4.5" fill="#FFFFFF"/></svg><span class="brand-word"><span class="brand-top">Awesome</span><span class="brand-bottom">Bangla NLP</span></span></a>
+      <p class="footer-tag">Every Bangla NLP paper, dataset and model we can find, in one searchable place. Free, open source, and rebuilt every month.</p>
+      <a class="footer-star" href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers">Star the repository</a>
+    </div>
+    <nav class="footer-cols" aria-label="Footer">
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <a href="index.html">Papers</a>
+        <a href="datasets.html">Datasets</a>
+        <a href="models.html">Models</a>
+      </div>
+      <div class="footer-col">
+        <h2>Get the data</h2>
+        <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/blob/main/bibtex/papers.bib">All papers as BibTeX</a>
+        <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/blob/main/results/merged.csv">Paper labels as CSV</a>
+        <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/tree/main/resources">Dataset and model lists</a>
+      </div>
+      <div class="footer-col">
+        <h2>Project</h2>
+        <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers">Source on GitHub</a>
+        <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/issues">Report a wrong entry</a>
+        <a href="https://sakhadib.github.io">Built by Adib Sakhawat</a>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-fine">
+    <p>Papers come from the <a href="https://aclanthology.org">ACL Anthology</a> and <a href="https://openreview.net">OpenReview</a>, which also indexes arXiv and many journals. A paper found in both is listed once. Task, data and contribution labels are assigned by decision models and can be wrong.</p>
+  </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
