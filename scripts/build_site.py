@@ -305,14 +305,14 @@ def badges(meta: dict, papers: list[dict]) -> str:
     repo = "sakhadib/Awesome-Bangla-NLP-Papers"
     items = [
         ("Awesome", "https://awesome.re/badge.svg", "https://awesome.re"),
-        (f"{n} papers", f"https://img.shields.io/badge/papers-{n}-2B3A8C?style=flat-square",
+        (f"{n} papers", f"https://img.shields.io/badge/papers-{n}-3D33E0?style=flat-square",
          SITE_URL),
         (f"Updated {meta['month']}",
-         f"https://img.shields.io/badge/updated-{meta['month'].replace('-', '--')}-B07A00?style=flat-square",
+         f"https://img.shields.io/badge/updated-{meta['month'].replace('-', '--')}-E0306E?style=flat-square",
          f"https://github.com/{repo}/actions/workflows/update.yml"),
-        ("Search the website", "https://img.shields.io/badge/search-website-1C2240?style=flat-square",
+        ("Search the website", "https://img.shields.io/badge/search-website-11142B?style=flat-square",
          SITE_URL),
-        ("GitHub stars", f"https://img.shields.io/github/stars/{repo}?style=flat-square&color=2B3A8C",
+        ("GitHub stars", f"https://img.shields.io/github/stars/{repo}?style=flat-square&color=3D33E0",
          f"https://github.com/{repo}/stargazers"),
     ]
     return "\n" + "\n".join(f'  <a href="{u}"><img alt="{a}" src="{img}"></a>' for a, img, u in items) + "\n"

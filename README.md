@@ -2,17 +2,17 @@
   <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-      <img alt="Awesome - Bangla NLP Papers. Bangla NLP papers from the ACL Anthology, OpenReview and arXiv, sorted by task and refreshed every month." src="assets/hero-light.svg" width="100%">
+      <img alt="Awesome Bangla NLP: the shapla logo and a chart of Bangla NLP papers per year. Papers, datasets and models from the ACL Anthology, OpenReview, arXiv and Hugging Face." src="assets/hero-light.svg" width="100%">
     </picture>
   </a>
 </p>
 
 <p align="center"><!-- BADGES:START -->
   <a href="https://awesome.re"><img alt="Awesome" src="https://awesome.re/badge.svg"></a>
-  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"><img alt="1595 papers" src="https://img.shields.io/badge/papers-1595-2B3A8C?style=flat-square"></a>
-  <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/actions/workflows/update.yml"><img alt="Updated 2026-12" src="https://img.shields.io/badge/updated-2026--12-B07A00?style=flat-square"></a>
-  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"><img alt="Search the website" src="https://img.shields.io/badge/search-website-1C2240?style=flat-square"></a>
-  <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/sakhadib/Awesome-Bangla-NLP-Papers?style=flat-square&color=2B3A8C"></a>
+  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"><img alt="1595 papers" src="https://img.shields.io/badge/papers-1595-3D33E0?style=flat-square"></a>
+  <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/actions/workflows/update.yml"><img alt="Updated 2026-12" src="https://img.shields.io/badge/updated-2026--12-E0306E?style=flat-square"></a>
+  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"><img alt="Search the website" src="https://img.shields.io/badge/search-website-11142B?style=flat-square"></a>
+  <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/sakhadib/Awesome-Bangla-NLP-Papers?style=flat-square&color=3D33E0"></a>
 <!-- BADGES:END --></p>
 
 <p align="center">
@@ -27,6 +27,16 @@
   <a href="#reuse-the-data">Get the BibTeX</a>
   &nbsp;|&nbsp;
   <a href="#how-the-list-is-made">How it works</a>
+</p>
+
+<p align="center">
+  <sub>Supported by</sub><br>
+  <a href="https://ediphas.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/ediphas-on-dark.png">
+      <img alt="Ediphas Labs" src="assets/ediphas-on-light.png" height="28">
+    </picture>
+  </a>
 </p>
 
 Looking for prior work in Bangla NLP means searching the ACL Anthology, then OpenReview, then arXiv, for "Bangla" and again for "Bengali", then reading every abstract to see whether Bangla is really the focus. This list does that for you, and lists a paper only once even when it appears in several places. Each paper is tagged with its task, what it contributes, and how central Bangla is to it, and the list rebuilds itself on the first of every month.
@@ -2350,7 +2360,7 @@ On the [website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/), **Downl
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
-  <img alt="Four steps: the ACL Anthology BibTeX export, a Bangla keyword filter, three decision models that label each paper, and merged labels that build this README and the website." src="assets/pipeline-light.svg" width="100%">
+  <img alt="Four steps: two sources (the ACL Anthology export and an OpenReview search), a Bangla keyword filter with duplicates removed, three decision models that label each paper, and merged labels that build this README and the website." src="assets/pipeline-light.svg" width="100%">
 </picture>
 
 1. **Collect.** `scripts/process.py` downloads the ACL Anthology's full BibTeX export and keeps papers whose title, abstract or venue mentions Bangla, Bengali, Bangladesh, Sylheti, Chittagonian or বাংলা. A bare "Bengal" does not count, so the Bay of Bengal stays out. `scripts/collect_openreview.py` then searches all of OpenReview, which covers ICLR, NeurIPS, ICML and their workshops plus arXiv and many journals. It keeps published papers that name the language, and drops any paper already found: an exact title match or the same first author with a near-identical title counts as a duplicate. The ACL Anthology copy wins, then a published venue, then arXiv.
@@ -2383,4 +2393,4 @@ Spotted a wrong label, a duplicate or a missing paper? [Open an issue](https://g
 
 If this list saves you a literature search, **[star the repository](https://github.com/sakhadib/Awesome-Bangla-NLP-Papers)**. Stars are how other Bangla NLP researchers find it.
 
-<p align="center"><sub>Paper metadata comes from the <a href="https://aclanthology.org">ACL Anthology</a> and <a href="https://openreview.net">OpenReview</a>. Built by <a href="https://sakhadib.github.io">Adib Sakhawat</a>.</sub></p>
+<p align="center"><sub>Paper metadata comes from the <a href="https://aclanthology.org">ACL Anthology</a> and <a href="https://openreview.net">OpenReview</a>; datasets and models from the <a href="https://huggingface.co">Hugging Face Hub</a>. Built by <a href="https://sakhadib.github.io">Adib Sakhawat</a>, supported by <a href="https://ediphas.com">Ediphas Labs</a>.</sub></p>
