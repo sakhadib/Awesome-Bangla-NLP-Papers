@@ -8,7 +8,7 @@
   const PAGE = 40;
   const $ = (id) => document.getElementById(id);
   const els = {
-    q: $("q"), stamp: $("stamp"), bars: $("task-bars"), filters: $("filters"),
+    q: $("q"), filters: $("filters"),
     filterCount: $("filter-count"), filtersBox: $("filters-box"), count: $("count"),
     sort: $("sort"), reset: $("reset"), note: $("note"), results: $("results"),
     empty: $("empty"), emptyReset: $("empty-reset"), more: $("more"),
@@ -117,29 +117,35 @@
       const nm = names(g.id);
       let vals = Object.keys(nm).filter((v) => counts[g.id][v] || state.sel[g.id].has(v));
       if (!g.fixed) vals.sort((a, b) => (counts[g.id][b] || 0) - (counts[g.id][a] || 0));
+      if (!vals.length) return "";
       const opts = vals.map((v) => {
         const n = counts[g.id][v] || 0;
-        return `<label class="opt${n ? "" : " is-zero"}"><input type="checkbox" data-g="${g.id}" value="${esc(v)}"${state.sel[g.id].has(v) ? " checked" : ""}>
-          <span>${esc(nm[v])}</span><span class="opt-count">${n}</span></label>`;
-      }).join("");
-      return opts ? `<fieldset class="group"><legend>${g.label}</legend>${opts}</fieldset>` : "";
+        const on = state.sel[g.id].has(v);
+        return { on, html: `<label class="opt${n ? "" : " is-zero"}"><input type="checkbox" data-g="${g.id}" value="${esc(v)}"${on ? " checked" : ""}>
+          <span>${esc(nm[v])}</span><span class="opt-count">${n.toLocaleString()}</span></label>` };
+      });
+      const active = g.id === "role" ? (isDefaultRoles() ? 0 : state.sel.role.size) : state.sel[g.id].size;
+      return ABN.group(g.id, g.label, opts, active);
     }).join("");
     const active = GROUPS.reduce((n, g) => n + (g.id === "role" ? (isDefaultRoles() ? 0 : 1) : state.sel[g.id].size), 0);
     els.filterCount.textContent = active ? `(${active} on)` : "";
     els.reset.hidden = !active && !state.q;
+    const chips = [];
+    for (const g of GROUPS) {
+      if (g.id === "role") { if (!isDefaultRoles()) chips.push({ g: "role", v: "", label: "Role of Bangla: " + [...state.sel.role].map((v) => names("role")[v] || v).join(", ") }); continue; }
+      for (const v of state.sel[g.id]) chips.push({ g: g.id, v, label: names(g.id)[v] || v });
+    }
+    ABN.chips(document.getElementById("chips"), chips);
   }
 
+  let POPULAR = [];
   function renderBars() {
-    const c = {};
-    for (const r of DATA) if (r.role !== "multilingual_many") c[r.task] = (c[r.task] || 0) + 1;
-    const top = Object.entries(c).filter(([t]) => t !== "other").sort((a, b) => b[1] - a[1]).slice(0, 6);
-    const max = Math.max(1, ...top.map(([, n]) => n));
-    els.bars.innerHTML = top.map(([t, n]) => {
-      const on = state.sel.task.has(t);
-      return `<li><button type="button" class="task-bar" data-task="${esc(t)}" aria-pressed="${on}">
-        <span class="task-name">${esc(NAMES.task[t] || t)}</span><span class="task-n">${n}</span>
-        <span class="task-fill" style="width:${Math.round((n / max) * 100)}%"></span></button></li>`;
-    }).join("");
+    if (!POPULAR.length) {
+      const c = {};
+      for (const r of DATA) if (r.role !== "multilingual_many" && r.task !== "other") c[r.task] = (c[r.task] || 0) + 1;
+      POPULAR = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([t]) => [t, NAMES.task[t] || t]);
+    }
+    ABN.popular(state.sel.task, POPULAR);
   }
 
   function tag(group, value, extra = "") {
@@ -220,13 +226,22 @@
       const again = els.filters.querySelector(`input[data-g="${cb.dataset.g}"][value="${CSS.escape(cb.value)}"]`);
       if (again) again.focus();
     });
-    els.bars.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-task]");
+    document.getElementById("popular").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pop]");
       if (!b) return;
-      toggle("task", b.dataset.task);
+      toggle("task", b.dataset.pop);
       render();
-      const again = els.bars.querySelector(`[data-task="${CSS.escape(b.dataset.task)}"]`);
+      const again = document.querySelector(`[data-pop="${CSS.escape(b.dataset.pop)}"]`);
       if (again) again.focus();
+    });
+    ABN.bindGroups(els.filters, () => render(true));
+    document.getElementById("chips").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-chip-g]");
+      if (!c) return;
+      if (c.dataset.chipG === "role") state.sel.role = new Set(DEFAULT_ROLES);
+      else state.sel[c.dataset.chipG].delete(c.dataset.chipV);
+      render();
+      els.results.focus();
     });
     els.note.addEventListener("click", (e) => {
       if (!e.target.closest("[data-show-many]")) return;
@@ -273,9 +288,6 @@
       }));
       const noun = KIND === "datasets" ? "datasets" : "models";
       const bangla = DATA.filter((r) => r.role === "primary").length;
-      els.stamp.textContent = DATA.length
-        ? `${DATA.length.toLocaleString()} ${noun}, ${bangla.toLocaleString()} of them mainly Bangla. Refreshed monthly.`
-        : `The ${noun} list is being built and will appear after the next monthly update.`;
       NOTE = KIND === "models"
         ? "Quantized versions of a model (GGUF, AWQ and similar) are folded into the model they were made from."
         : "Repositories with an identical card are folded into the most downloaded copy.";

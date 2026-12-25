@@ -49,3 +49,80 @@
     })
     .catch(() => {});
 })();
+
+// Shared by the papers, datasets and models pages: filter groups that fold,
+// a short list per group, chips for active filters, and popular task buttons.
+window.ABN = (() => {
+  "use strict";
+  const LIMIT = 5;
+  const open = new Set(["task", "role"]);
+  const more = new Set();
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const CHEVRON = '<svg class="group-chev" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // opts: [{ html, on }] in display order. Checked options always stay visible.
+  function group(id, label, opts, active) {
+    const isOpen = open.has(id) || (active > 0 && !open.has("!" + id));
+    const all = more.has(id);
+    const shown = opts.filter((o, i) => all || i < LIMIT || o.on);
+    const extra = opts.length - shown.length;
+    const toggle = extra > 0
+      ? `<button type="button" class="group-more" data-more="${id}">Show ${extra} more</button>`
+      : all && opts.length > LIMIT ? `<button type="button" class="group-more" data-more="${id}">Show fewer</button>` : "";
+    return `<div class="group${isOpen ? " is-open" : ""}">
+      <h3 class="group-title"><button type="button" class="group-head" data-group="${id}" aria-expanded="${isOpen}">
+        <span>${esc(label)}</span>${active ? `<span class="group-on">${active}</span>` : ""}${CHEVRON}</button></h3>
+      <div class="group-body"${isOpen ? "" : " hidden"}>${shown.map((o) => o.html).join("")}${toggle}</div>
+    </div>`;
+  }
+
+  function bindGroups(box, rerender) {
+    box.addEventListener("click", (e) => {
+      const h = e.target.closest("[data-group]");
+      const m = e.target.closest("[data-more]");
+      if (!h && !m) return;
+      if (h) {
+        const id = h.dataset.group;
+        const was = h.getAttribute("aria-expanded") === "true";
+        open.delete(id); open.delete("!" + id);
+        open.add(was ? "!" + id : id);
+      } else {
+        const id = m.dataset.more;
+        more.has(id) ? more.delete(id) : more.add(id);
+      }
+      rerender();
+      const id = h ? h.dataset.group : m.dataset.more;
+      const back = box.querySelector(h ? `[data-group="${id}"]` : `[data-more="${id}"]`) || box.querySelector(`[data-group="${id}"]`);
+      if (back) back.focus();
+    });
+  }
+
+  // chips: [{ g, v, label }]
+  function chips(el, list) {
+    if (!el) return;
+    el.innerHTML = list.map((c) =>
+      `<button type="button" class="chip" data-chip-g="${esc(c.g)}" data-chip-v="${esc(c.v)}" aria-label="Remove filter: ${esc(c.label)}">${esc(c.label)}<span aria-hidden="true">×</span></button>`).join("");
+    el.hidden = !list.length;
+  }
+
+  // top: [[value, label]]
+  function popular(sel, top) {
+    const wrap = document.getElementById("popular-wrap");
+    const el = document.getElementById("popular");
+    if (!el) return;
+    el.innerHTML = top.map(([v, label]) =>
+      `<button type="button" class="pop" data-pop="${esc(v)}" aria-pressed="${sel.has(v)}">${esc(label)}</button>`).join("");
+    wrap.hidden = !top.length;
+  }
+
+  const form = document.getElementById("search-form");
+  if (form) form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    document.getElementById("q").dispatchEvent(new Event("input"));
+    const res = document.querySelector(".main");
+    if (res) res.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
+
+  return { group, bindGroups, chips, popular };
+})();

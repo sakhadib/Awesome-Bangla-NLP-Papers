@@ -167,6 +167,8 @@
 
   // ------------------------------------------------------------ rendering
 
+  const isDefaultRoles = () => state.sel.role.size === DEFAULT_ROLES.length && DEFAULT_ROLES.every((r) => state.sel.role.has(r));
+
   function renderFilters(counts) {
     els.filters.innerHTML = GROUPS.map((g) => {
       const names = NAMES[g.id] || {};
@@ -175,12 +177,22 @@
       const opts = values.map((v) => {
         const n = counts[g.id][v] || 0;
         const on = state.sel[g.id].has(v);
-        return `<label class="opt${n ? "" : " is-zero"}">
+        return { on, html: `<label class="opt${n ? "" : " is-zero"}">
           <input type="checkbox" data-g="${g.id}" value="${esc(v)}"${on ? " checked" : ""}>
-          <span>${esc(names[v] || v)}</span><span class="opt-count">${n}</span></label>`;
-      }).join("");
-      return `<fieldset class="group"><legend>${esc(g.label)}</legend>${opts}</fieldset>`;
+          <span>${esc(names[v] || v)}</span><span class="opt-count">${n.toLocaleString()}</span></label>` };
+      });
+      const active = g.id === "role" ? (isDefaultRoles() ? 0 : state.sel.role.size) : state.sel[g.id].size;
+      return ABN.group(g.id, g.label, opts, active);
     }).join("");
+
+    const chips = [];
+    if (state.y0) chips.push({ g: "year", v: "", label: state.y0 === state.y1 ? `${state.y0}` : `${state.y0} to ${state.y1}` });
+    for (const g of GROUPS) {
+      if (g.id === "role") { if (!isDefaultRoles()) chips.push({ g: "role", v: "", label: "Role of Bangla: " + [...state.sel.role].map((v) => (NAMES.role || {})[v] || v).join(", ") }); continue; }
+      for (const v of state.sel[g.id]) chips.push({ g: g.id, v, label: (NAMES[g.id] || {})[v] || v });
+    }
+    ABN.chips(document.getElementById("chips"), chips);
+    renderPopular();
 
     const active = GROUPS.reduce((n, g) => {
       if (g.id === "role") {
@@ -193,6 +205,16 @@
     els.reset.hidden = !active && !state.q;
   }
 
+  let POPULAR = [];
+  function renderPopular() {
+    if (!POPULAR.length) {
+      const c = {};
+      for (const p of DATA) if (p.task && p.task !== "other" && p.role !== "passing") c[p.task] = (c[p.task] || 0) + 1;
+      POPULAR = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([v]) => [v, (NAMES.task || {})[v] || v]);
+    }
+    ABN.popular(state.sel.task, POPULAR);
+  }
+
   function renderYears(yearCounts) {
     const all = DATA.map((p) => p.y).filter(Boolean);
     const lo = Math.min(...all), hi = Math.max(...all);
@@ -202,7 +224,7 @@
       const n = yearCounts[y] || 0;
       const pressed = state.y0 && y >= state.y0 && y <= state.y1;
       const h = n ? Math.max(4, Math.round((n / max) * 100)) : 0;
-      const cls = ["year", n ? "" : "is-empty", state.y0 && !pressed ? "is-dim" : ""].join(" ").trim();
+      const cls = ["year", n ? "" : "is-empty", y === hi ? "is-current" : "", state.y0 && !pressed ? "is-dim" : ""].join(" ").trim();
       bars += `<button type="button" class="${cls}" data-y="${y}" aria-pressed="${pressed ? "true" : "false"}"
         aria-label="${y}: ${n} paper${n === 1 ? "" : "s"}" title="${y}: ${n} paper${n === 1 ? "" : "s"}"
         ${n || pressed ? "" : 'tabindex="-1"'}><span class="year-bar" style="height:${h}%"></span></button>`;
@@ -374,6 +396,26 @@
       if (again) again.focus();
     });
 
+    ABN.bindGroups(els.filters, () => render({ keepPage: true }));
+    document.getElementById("chips").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-chip-g]");
+      if (!c) return;
+      const g = c.dataset.chipG;
+      if (g === "year") state.y0 = state.y1 = null;
+      else if (g === "role") state.sel.role = new Set(DEFAULT_ROLES);
+      else state.sel[g].delete(c.dataset.chipV);
+      render();
+      els.results.focus();
+    });
+    document.getElementById("popular").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pop]");
+      if (!b) return;
+      toggleSel("task", b.dataset.pop);
+      render();
+      const again = document.querySelector(`[data-pop="${CSS.escape(b.dataset.pop)}"]`);
+      if (again) again.focus();
+    });
+
     els.years.addEventListener("click", (e) => {
       const b = e.target.closest(".year");
       if (!b || (b.classList.contains("is-empty") && b.getAttribute("aria-pressed") !== "true")) return;
@@ -481,7 +523,7 @@
       }));
       const ys = DATA.map((p) => p.y).filter(Boolean);
       const core = DATA.filter((p) => p.role !== "passing").length;
-      els.stamp.textContent = `${core.toLocaleString()} papers from ${Math.min(...ys)} to ${Math.max(...ys)}, updated ${new Date(meta.month + "-01T00:00:00").toLocaleDateString("en", { month: "long", year: "numeric" })}.`;
+      els.stamp.textContent = `${core.toLocaleString()} papers from the ACL Anthology, OpenReview, arXiv and journals, labelled by task and refreshed on the first of every month.`;
       readHash();
       syncInputs();
       bind();
