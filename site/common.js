@@ -3,6 +3,7 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const V = new URL(document.currentScript.src).searchParams.get("v") || "dev";
+  const HOME = new URL(".", document.currentScript.src);   // the site's root, also from paper/ and author/
 
   const themeBtn = $("theme");
   const isDark = () => (document.documentElement.dataset.theme ||
@@ -30,7 +31,7 @@
 
 
   // Footer status strip, from site/status.json written at each deploy.
-  fetch(`status.json?v=${encodeURIComponent(V)}`)
+  fetch(new URL(`status.json?v=${encodeURIComponent(V)}`, HOME))
     .then((r) => (r.ok ? r.json() : null))
     .then((st) => {
       if (!st || !$("ft-status")) return;
@@ -124,5 +125,80 @@ window.ABN = (() => {
     if (res) res.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   });
 
-  return { group, bindGroups, chips, popular };
+  // ------------------------------------------------------------ names, copy, toast, my list
+
+  const fold = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i").replace(/ł/g, "l").replace(/ø/g, "o").replace(/đ/g, "d").replace(/ß/g, "ss").replace(/æ/g, "ae");
+  // Same rule as slug() in scripts/people.py.
+  const slug = (name) => fold(name).split(/[^\p{L}\p{N}_]+/u).filter(Boolean).join("-") || "author";
+
+  let toastTimer;
+  function toast(msg, href, label) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    if (href) {
+      const a = document.createElement("a");
+      a.href = href; a.textContent = label;
+      el.append(" ", a);
+    }
+    el.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-on"), href ? 3500 : 1800);
+  }
+
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.append(ta); ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    }
+  }
+
+  function download(name, text) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "application/x-bibtex;charset=utf-8" }));
+    a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  let memory = [];
+  const saved = () => { try { return JSON.parse(localStorage.getItem("abn-list")) || []; } catch { return memory; } };
+  function save(k, on) {
+    const l = saved().filter((x) => x !== k);
+    if (on) l.push(k);
+    memory = l;
+    try { localStorage.setItem("abn-list", JSON.stringify(l)); } catch {}
+    badge();
+  }
+  const listLink = document.getElementById("mylist");
+  function badge() {
+    const l = saved();
+    if (listLink) { listLink.hidden = !l.length; document.getElementById("mylist-n").textContent = l.length; }
+    document.querySelectorAll("[data-save]").forEach((b) => {
+      const on = l.includes(b.dataset.save);
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? "Saved" : (b.classList.contains("act") ? "Save" : "Save to my list");
+    });
+  }
+  document.addEventListener("click", async (e) => {
+    const s = e.target.closest("[data-save]");
+    if (s) {
+      const on = s.getAttribute("aria-pressed") !== "true";
+      save(s.dataset.save, on);
+      if (on) toast("Saved.", listLink ? listLink.href : "list.html", "Open my list"); else toast("Removed from my list");
+    }
+    const c = e.target.closest("[data-copy]");
+    if (c) toast((await copy(document.querySelector(c.dataset.copy).textContent)) ? "Copied" : "Could not copy. Select the text instead.");
+  });
+  badge();
+
+  // On a phone the menu scrolls sideways, so bring the current page into view.
+  const here = document.querySelector('.sections [aria-current="page"]');
+  if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.offsetLeft - 60;
+
+  return { group, bindGroups, chips, popular, esc, fold, slug, toast, copy, download, saved, save, badge };
 })();

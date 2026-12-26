@@ -1,0 +1,32 @@
+name: Fix an entry
+description: Something on a paper, person, dataset or model page is wrong or missing
+title: "Fix: "
+labels: ["fix entry"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page on the site
+      placeholder: https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - Authors, title or venue
+        - Two people share one page, or one person has two
+        - Wrong topic
+        - The same paper appears twice
+        - Missing citation, dataset or model
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it say?
+    validations:
+      required: true

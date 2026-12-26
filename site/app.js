@@ -74,7 +74,7 @@
 
   function readHash() {
     const h = new URLSearchParams(location.hash.slice(1));
-    state.q = h.get("q") || "";
+    state.q = h.get("q") || new URLSearchParams(location.search).get("q") || "";
     state.sort = h.get("sort") || "auto";
     const y = (h.get("y") || "").split("-").map(Number).filter(Boolean);
     state.y0 = y[0] || null;
@@ -154,6 +154,7 @@
     const byNew = (a, b) => (b.y || 0) - (a.y || 0) || (b.mo || 0) - (a.mo || 0) || a.t.localeCompare(b.t);
     if (sort === "rel") list.sort((a, b) => b._score - a._score || byNew(a, b));
     else if (sort === "new") list.sort(byNew);
+    else if (sort === "cited") list.sort((a, b) => b.cited - a.cited || (b.n || 0) - (a.n || 0) || byNew(a, b));
     else if (sort === "old") list.sort((a, b) => -byNew(a, b));
     else list.sort((a, b) => a.t.localeCompare(b.t));
 
@@ -253,7 +254,8 @@
     if (!a.length) return "";
     const shown = a.length > 8 ? a.slice(0, 6) : a;
     const rest = a.length - shown.length;
-    return highlight(shown.join(", "), terms) + (rest ? `, and ${rest} more` : "");
+    return shown.map((n) => `<a href="author/${encodeURIComponent(ABN.slug(n))}.html">${highlight(n, terms)}</a>`).join(", ")
+      + (rest ? `, and ${rest} more` : "");
   }
 
   function tagButton(group, value, extra = "") {
@@ -280,19 +282,19 @@
     ].join("");
     const venue = [p.v ? highlight(p.v, terms) : "", p.y ? `<span class="yr">${p.y}</span>` : ""]
       .filter(Boolean).join(", ");
-    const link = p.u ? `href="${esc(p.u)}"` : "";
     const extraLinks = Object.entries(p.extra || {}).map(([k, u]) =>
       `<a href="${esc(u)}">${esc(EXTRA_LABELS[k] || (k[0].toUpperCase() + k.slice(1)))}</a>`
     ).join("");
     return `<li class="paper" data-i="${i}">
-      <h3 class="paper-title"><a ${link}>${highlight(p.t, terms)}</a>${p.new ? '<span class="badge-new">New this month</span>' : ""}</h3>
+      <h3 class="paper-title"><a href="paper/${esc(p.k)}.html">${highlight(p.t, terms)}</a>${p.new ? '<span class="badge-new">New this month</span>' : ""}</h3>
       <p class="paper-authors">${authorLine(p.a, terms)}</p>
-      <p class="paper-venue">${venue}</p>
+      <p class="paper-venue">${venue}${p.cited ? ` <a class="paper-cited" href="paper/${esc(p.k)}.html#cited-by">Cited by ${p.cited} here</a>` : ""}</p>
       ${absMatch ? `<p class="snippet">${snippet(p.ab, terms)}</p>` : ""}
       ${tags ? `<div class="tags">${tags}</div>` : ""}
       <div class="actions">
         <button type="button" class="act" data-act="abs" aria-expanded="false" aria-controls="abs-${i}">Abstract</button>
         <button type="button" class="act" data-act="bib">Copy BibTeX</button>
+        <button type="button" class="act" data-save="${esc(p.k)}" aria-pressed="false">Save</button>
         ${p.pdf ? `<a href="${esc(p.pdf)}">PDF</a>` : ""}
         ${p.u ? `<a href="${esc(p.u)}">${p.src === "acl" ? "Anthology page" : "Paper page"}</a>` : ""}
         ${p.or && p.or !== p.u ? `<a href="${esc(p.or)}">OpenReview</a>` : ""}
@@ -327,6 +329,7 @@
     els.empty.hidden = n > 0;
     els.results.setAttribute("aria-busy", "false");
     els.results.innerHTML = r.list.slice(0, state.shown).map((p) => paperHTML(p, r.terms, p._i)).join("");
+    ABN.badge();
     const left = n - state.shown;
     els.more.hidden = left <= 0;
     els.more.textContent = `Show ${Math.min(PAGE, left)} more of ${left.toLocaleString()}`;
@@ -335,30 +338,7 @@
 
   // ------------------------------------------------------------ actions
 
-  let toastTimer;
-  function toast(msg) {
-    els.toast.textContent = msg;
-    els.toast.classList.add("is-on");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => els.toast.classList.remove("is-on"), 1800);
-  }
-
-  async function copy(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.append(ta);
-      ta.select();
-      const ok = document.execCommand("copy");
-      ta.remove();
-      return ok;
-    }
-  }
+  const { toast, copy } = ABN;
 
   function toggleSel(group, value, on) {
     const s = state.sel[group];
@@ -491,14 +471,7 @@
 
     els.download.addEventListener("click", () => {
       const text = current.list.map((p) => p.bib).join("\n\n") + "\n";
-      const blob = new Blob([text], { type: "application/x-bibtex;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = current.list.length === DATA.length ? "bangla-nlp-papers.bib" : "bangla-nlp-papers-selection.bib";
-      document.body.append(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      ABN.download(current.list.length === DATA.length ? "bangla-nlp-papers.bib" : "bangla-nlp-papers-selection.bib", text);
       toast(`Downloaded ${current.list.length} BibTeX entries`);
     });
 

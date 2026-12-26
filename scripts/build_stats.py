@@ -20,6 +20,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from people import slug  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 
@@ -501,7 +504,7 @@ def network(papers):
     for n in sorted(G, key=lambda n: count[n]):
         x, y = px(n)
         tip = f"{n}: {count[n]} papers, {G.degree(n)} co-authors among the most active"
-        body += link(f"index.html#q={json.dumps(n)}", f"<circle cx='{x:.1f}' cy='{y:.1f}' r='{rad(n):.1f}' fill='{colr(n)}' stroke='{SURFACE}' stroke-width='2' class='node'><title>{esc(tip)}</title></circle>", n)
+        body += link(f"author/{slug(n)}.html", f"<circle cx='{x:.1f}' cy='{y:.1f}' r='{rad(n):.1f}' fill='{colr(n)}' stroke='{SURFACE}' stroke-width='2' class='node'><title>{esc(tip)}</title></circle>", n)
     # label the most prolific author in each of the larger groups
     labelled = []
     for c in comms[:8]:
@@ -535,7 +538,7 @@ def top_authors(papers, B):
         sp = smooth([(k * 120 / (len(years) - 1), 26 - 22 * v / mx) for k, v in enumerate(vals)])
         first = min(per) if per else ""
         rows += (f"<li class='st-author'><span class='st-rank'>{i + 1}</span>"
-                 f"<a class='st-name' href='index.html#q={esc(json.dumps(a))}'>{esc(a)}</a>"
+                 f"<a class='st-name' href='author/{slug(a)}.html'>{esc(a)}</a>"
                  + svg(122, 28, f"<path d='{sp}' fill='none' stroke='{VIO}' stroke-width='2'/>", f"Papers per year by {a}", "st-spark")
                  + f"<span class='st-n'>{n}</span></li>")
         data.append({"author": a, "papers": n, "first": first})

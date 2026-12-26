@@ -32,6 +32,7 @@ START, END = "<!-- PAPERS:START -->", "<!-- PAPERS:END -->"
 NEW_SHOWN = 30  # the README lists at most this many new papers; the website has the rest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from people import canonical  # noqa: E402
 from process import get_field  # noqa: E402
 
 TASK_NAMES = {
@@ -164,12 +165,49 @@ def load_extra_links() -> dict[str, dict[str, str]]:
     return json.loads(f.read_text(encoding="utf-8"))
 
 
-def load_extra_authors() -> dict[str, list[str]]:
-    """Author names, by BibTeX key, for papers whose source gave none."""
-    f = BIB_DIR / "extra_authors.json"
-    if not f.exists():
-        return {}
-    return json.loads(f.read_text(encoding="utf-8"))
+def load_json(name: str, default):
+    """A curated or collected file in bibtex/, or the default when it is not there."""
+    f = BIB_DIR / name
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else default
+
+
+def fold_versions(papers: list[dict], versions: dict[str, str]) -> list[dict]:
+    """A preprint and its published version are one paper: keep the published entry, link the other."""
+    by = {p["k"]: p for p in papers}
+    out = []
+    for p in papers:
+        main = by.get(versions.get(p["k"], ""))
+        if not main:
+            out.append(p)
+            continue
+        main.setdefault("also", []).append({"k": p["k"], "t": p["t"], "v": p["v"], "y": p["y"], "u": p["u"]})
+        if not main["a"]:
+            main["a"] = p["a"]
+        if ARXIV.search(p["pdf"] or p["u"] or "") and not main["pdf"]:
+            main["pdf"] = p["pdf"]
+    return out
+
+
+def add_citations(papers, versions, openalex, extra) -> None:
+    """p["refs"]: papers in this list that p cites. p["cited"]: how many cite it. p["n"]: all citations."""
+    have = {p["k"] for p in papers}
+    year = {p["k"]: p["y"] or 0 for p in papers}
+    to = lambda k: versions.get(k, k)
+    refs = defaultdict(set)
+    for src in (extra, {k: v.get("refs", []) for k, v in openalex.items()}):
+        for k, rs in src.items():
+            for r in rs:
+                a, b = to(k), to(r)
+                # A citation cannot point well into the future; such links are matching errors.
+                if a != b and a in have and b in have and year[b] <= year[a] + 1:
+                    refs[a].add(b)
+    cited = Counter(b for rs in refs.values() for b in rs)
+    for p in papers:
+        p["refs"] = sorted(refs[p["k"]])
+        p["cited"] = cited[p["k"]]
+        p["n"] = max([openalex.get(k, {}).get("n", 0) for k in [p["k"], *(x["k"] for x in p.get("also", []))]])
+        if not p["pdf"] and openalex.get(p["k"], {}).get("pdf", "").startswith("https://"):
+            p["pdf"] = openalex[p["k"]]["pdf"]
 
 
 def build() -> tuple[dict, list[dict]]:
@@ -188,14 +226,18 @@ def build() -> tuple[dict, list[dict]]:
 
     labels = load_labels()
     extra_links = load_extra_links()
-    extra_authors = load_extra_authors()
+    # Author names: the source's own, then extra_authors.json (curated), then OpenAlex.
+    extra_authors = load_json("extra_authors.json", {})
+    openalex = load_json("openalex.json", {}).get("papers", {})
+    versions = load_json("versions.json", {})        # {preprint key: key of the published version}
     # The first month holds the whole back catalogue, so nothing is "new" until a second month exists.
     has_history = len(new_files) > 1
     papers = []
     for key, bib in entries(latest):
-        if key in extra_authors and not get_field(bib, "author"):
+        names = extra_authors.get(key) or openalex.get(key, {}).get("a")
+        if names and not get_field(bib, "author") and not get_field(bib, "editor"):
             head, rest = bib.split("\n", 1)
-            bib = f"{head}\n    author = {{{' and '.join(extra_authors[key])}}},\n{rest}"
+            bib = f"{head}\n    author = {{{' and '.join(names)}}},\n{rest}"
         L = labels.get(key, {})
         lab = L.get("labels", {})
         url = get_field(bib, "url")
@@ -227,6 +269,11 @@ def build() -> tuple[dict, list[dict]]:
             if "arxiv" in extra_links[key]:
                 paper["pdf"] = extra_links[key]["arxiv"].replace("/abs/", "/pdf/")
         papers.append(paper)
+    papers = fold_versions(papers, versions)
+    add_citations(papers, versions, openalex, load_json("extra_citations.json", {}))
+    show = canonical([p["a"] for p in papers])
+    for p in papers:
+        p["a"] = list(dict.fromkeys(show[n] for n in p["a"]))
     papers.sort(key=lambda p: (-(p["y"] or 0), -(p["mo"] or 0), p["t"].lower()))
 
     meta = {
@@ -506,7 +553,7 @@ def stamp_version() -> None:
     v = (os.environ.get("GITHUB_SHA") or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M%S"))[:10]
     for page in SITE.glob("*.html"):
         html = page.read_text(encoding="utf-8")
-        html = re.sub(r'((?:href|src)="(?:style\.css|common\.js|app\.js|resources\.js))(?:\?v=[^"]*)?"',
+        html = re.sub(r'((?:href|src)="(?:style\.css|common\.js|app\.js|resources\.js|stats\.js))(?:\?v=[^"]*)?"',
                       rf'\1?v={v}"', html)
         page.write_text(html, encoding="utf-8")
 

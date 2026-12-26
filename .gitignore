@@ -11,3 +11,18 @@ site/datasets.json
 site/models.json
 site/status.json
 site/stats.json
+
+# Pages written by scripts/build_pages.py on every deploy
+site/paper/
+site/author/
+site/topic/
+site/404.html
+site/about.html
+site/list.html
+site/map.html
+site/people.html
+site/topics.html
+site/people.json
+site/gaps.json
+site/feed.xml
+site/sitemap.xml

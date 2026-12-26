@@ -76,9 +76,17 @@ jobs:
           done
           python scripts/merge.py
 
+      # Fills in missing authors, citation counts and reference lists. It stops by
+      # itself when the free daily allowance runs out and carries on next month.
+      - name: Look up authors and citations in OpenAlex
+        if: github.event_name != 'push'
+        env:
+          OPENALEX_KEY: ${{ secrets.OPENALEX_KEY }}
+        run: python scripts/enrich.py || echo "::warning::OpenAlex could not be reached. The site uses last month's data."
+
       # site/papers.json is built here for the website only and never committed.
       - name: Build README and website data
-        run: python scripts/build_site.py && python scripts/build_stats.py
+        run: python scripts/build_site.py && python scripts/build_stats.py && python scripts/build_pages.py
 
       - name: Commit updated files
         run: |

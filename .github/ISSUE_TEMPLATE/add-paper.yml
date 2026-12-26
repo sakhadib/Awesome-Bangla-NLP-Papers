@@ -1,0 +1,43 @@
+name: Add a paper
+description: A paper about Bangla language technology that the list is missing
+title: "Add paper: "
+labels: ["add paper"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Any venue, workshop, journal, preprint or thesis is welcome, as long as Bangla text, speech or script is part of the work.
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: DOI, arXiv, ACL Anthology or the publisher's page
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: authors
+    attributes:
+      label: Authors
+      description: Full names in order, separated by commas
+  - type: input
+    id: venue
+    attributes:
+      label: Venue and year
+  - type: textarea
+    id: bibtex
+    attributes:
+      label: BibTeX
+      description: Optional, but it makes adding the paper much faster
+      render: bibtex
+  - type: textarea
+    id: extra
+    attributes:
+      label: Data, code or models
+      description: Links to anything others can use

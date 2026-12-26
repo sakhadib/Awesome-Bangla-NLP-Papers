@@ -1,0 +1,29 @@
+name: Add a dataset or model
+description: A Bangla dataset or model the list is missing, or one that belongs to a listed paper
+title: "Add resource: "
+labels: ["add resource"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Hugging Face, Kaggle, GitHub, Zenodo or your own site
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options: ["Dataset", "Model", "Tool"]
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Paper that introduced it
+  - type: textarea
+    id: about
+    attributes:
+      label: What is in it?
+      description: Size, domain, license, and what it can be used for

@@ -1,15 +1,11 @@
 {
-  "anon-2026-bafco": [
-    "Abu Tyeb Azad",
-    "Ishita Sur Apan",
-    "Fahim Ahmed",
-    "Sumaiya Karim Katha",
-    "Ezharuddin Jubaer",
-    "Armun Alam",
-    "Pranjal Kumar Nandi",
-    "Amin Ahsan Ali",
-    "Aman Chadha",
-    "Md Mofijul Islam",
-    "AKM Mahbubur Rahman"
-  ]
+  "anon-2019-developing": ["Hasan Sohaib Murad", "Nafis Irtiza Tripto", "Mohammed Eunus Ali"],
+  "anon-2024-multichannel": ["Farhanul Haque", "Md. Al-Hasan", "Sumaiya Tabssum Mou", "Abu Saleh Musa Miah", "Jungpil Shin"],
+  "anon-2025-banglaforge": ["Mahir Labib Dihan", "Sadif Ahmed", "Md Nafiu Rahman"],
+  "anon-2025-bdslw": ["Husne Ara Rubaiyeat", "Njayou Youssouf", "Md Kamrul Hasan", "Hasan Mahmud"],
+  "anon-2025-fine": ["Jubayer Ahmed Bhuiyan Shawon", "Hasan Mahmud", "Kamrul Hasan"],
+  "anon-2026-bafco": ["Abu Tyeb Azad", "Ishita Sur Apan", "Fahim Ahmed", "Sumaiya Karim Katha", "Ezharuddin Jubaer", "Armun Alam", "Pranjal Kumar Nandi", "Amin Ahsan Ali", "Aman Chadha", "Md Mofijul Islam", "AKM Mahbubur Rahman"],
+  "anon-2026-bdsli": ["Abir Bin Yousuf", "Muhammad Iqbal Hossain"],
+  "anon-2026-bridging": ["Deawan Rakin Ahamed Remal", "Sinthia Chowdhury", "Ashraful Islam", "Moinul Islam Zaber", "M. Ashraful Amin"],
+  "anon-2026-educating": ["Avijoy Chakma", "Adity Khisa", "Soham Khisa", "Jannatun Noor", "Sharifa Sultana"]
 }

@@ -171,7 +171,14 @@ def main() -> int:
     else:
         or_entries = [e.strip() for e in re.split(r"\n(?=@)", previous) if "openreview = {" in e]
 
-    entries = acl_entries + or_entries
+    # Papers added by hand (from "Add a paper" issues) that neither source has yet.
+    extra = OUT_DIR / "extra_papers.bib"
+    have = {re.sub(r"\W+", "", plain(get_field(e, "title")).lower()) for e in acl_entries + or_entries}
+    by_hand = [e.strip() for e in re.split(r"\n(?=@)", extra.read_text(encoding="utf-8"))
+               if e.strip().startswith("@") and re.sub(r"\W+", "", plain(get_field(e, "title")).lower()) not in have
+               ] if extra.exists() else []
+
+    entries = acl_entries + or_entries + by_hand
     out_path.write_text("\n\n".join(entries) + "\n", encoding="utf-8")
     kept = len(entries)
     new_entries = []
