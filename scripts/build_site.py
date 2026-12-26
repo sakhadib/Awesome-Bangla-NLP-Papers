@@ -164,6 +164,14 @@ def load_extra_links() -> dict[str, dict[str, str]]:
     return json.loads(f.read_text(encoding="utf-8"))
 
 
+def load_extra_authors() -> dict[str, list[str]]:
+    """Author names, by BibTeX key, for papers whose source gave none."""
+    f = BIB_DIR / "extra_authors.json"
+    if not f.exists():
+        return {}
+    return json.loads(f.read_text(encoding="utf-8"))
+
+
 def build() -> tuple[dict, list[dict]]:
     latest = BIB_DIR / "papers.bib"
     if not latest.exists():
@@ -180,10 +188,14 @@ def build() -> tuple[dict, list[dict]]:
 
     labels = load_labels()
     extra_links = load_extra_links()
+    extra_authors = load_extra_authors()
     # The first month holds the whole back catalogue, so nothing is "new" until a second month exists.
     has_history = len(new_files) > 1
     papers = []
     for key, bib in entries(latest):
+        if key in extra_authors and not get_field(bib, "author"):
+            head, rest = bib.split("\n", 1)
+            bib = f"{head}\n    author = {{{' and '.join(extra_authors[key])}}},\n{rest}"
         L = labels.get(key, {})
         lab = L.get("labels", {})
         url = get_field(bib, "url")
