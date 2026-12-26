@@ -147,6 +147,23 @@ def load_labels() -> dict[str, dict]:
     return {r["key"]: r for r in json.loads(f.read_text(encoding="utf-8"))}
 
 
+EXTRA_LINK_LABELS = {
+    "arxiv": "arXiv",
+    "dataset": "Dataset",
+    "code": "Code",
+    "pdf": "PDF",
+    "page": "Website",
+}
+
+
+def load_extra_links() -> dict[str, dict[str, str]]:
+    """Curated alternate/open-access links keyed by BibTeX key."""
+    f = BIB_DIR / "extra_links.json"
+    if not f.exists():
+        return {}
+    return json.loads(f.read_text(encoding="utf-8"))
+
+
 def build() -> tuple[dict, list[dict]]:
     latest = BIB_DIR / "papers.bib"
     if not latest.exists():
@@ -162,6 +179,7 @@ def build() -> tuple[dict, list[dict]]:
             first_seen.setdefault(key, b.stem)
 
     labels = load_labels()
+    extra_links = load_extra_links()
     # The first month holds the whole back catalogue, so nothing is "new" until a second month exists.
     has_history = len(new_files) > 1
     papers = []
@@ -170,7 +188,7 @@ def build() -> tuple[dict, list[dict]]:
         lab = L.get("labels", {})
         url = get_field(bib, "url")
         month = get_field(bib, "month").strip().lower()[:3]
-        papers.append({
+        paper = {
             "k": key,
             "t": latex(get_field(bib, "title")),
             "a": authors(get_field(bib, "author") or get_field(bib, "editor")),
@@ -190,7 +208,10 @@ def build() -> tuple[dict, list[dict]]:
             "c": lab.get("contributions", []),
             "rv": bool(L.get("review")),
             "new": has_history and first_seen.get(key) == updated,
-        })
+        }
+        if key in extra_links:
+            paper["extra"] = extra_links[key]
+        papers.append(paper)
     papers.sort(key=lambda p: (-(p["y"] or 0), -(p["mo"] or 0), p["t"].lower()))
 
     meta = {
@@ -226,7 +247,12 @@ def line(p: dict, names: dict) -> str:
     bits.append(", ".join(x for x in [who, venue, str(p["y"] or "")] if x))
     if tags:
         bits.append(tags)
-    return "- " + ". ".join(bits[:2]) + (f" {bits[2]}" if len(bits) > 2 else "")
+    extra = " · ".join(
+        f"[{EXTRA_LINK_LABELS.get(k, k.title())}]({v})"
+        for k, v in (p.get("extra") or {}).items()
+    )
+    out = "- " + ". ".join(bits[:2]) + (f" {bits[2]}" if len(bits) > 2 else "")
+    return f"{out} · {extra}" if extra else out
 
 
 def readme_section(meta: dict, papers: list[dict]) -> str:
@@ -385,7 +411,7 @@ def build_resources(papers: list[dict]) -> dict:
     """site/datasets.json and site/models.json, with links to papers in the list by arXiv id."""
     by_arxiv = {}
     for p in papers:
-        for u in (p["u"], p.get("pdf", "")):
+        for u in (p["u"], p.get("pdf", ""), *(p.get("extra") or {}).values()):
             m = ARXIV.search(u or "")
             if m:
                 by_arxiv[m.group(1)] = {"k": p["k"], "t": p["t"]}
