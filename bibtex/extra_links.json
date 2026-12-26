@@ -1,6 +1,7 @@
 {
   "anon-2026-bafco": {
     "arxiv": "https://arxiv.org/abs/2607.05614",
-    "dataset": "https://huggingface.co/datasets/Mausul/bafco"
+    "dataset": "https://huggingface.co/datasets/Mausul/bafco",
+    "code": "https://github.com/mausulazad/BaFCo"
   }
 }

@@ -211,6 +211,9 @@ def build() -> tuple[dict, list[dict]]:
         }
         if key in extra_links:
             paper["extra"] = extra_links[key]
+            # An open arXiv copy is a better PDF button than a paywalled publisher file.
+            if "arxiv" in extra_links[key]:
+                paper["pdf"] = extra_links[key]["arxiv"].replace("/abs/", "/pdf/")
         papers.append(paper)
     papers.sort(key=lambda p: (-(p["y"] or 0), -(p["mo"] or 0), p["t"].lower()))
 
