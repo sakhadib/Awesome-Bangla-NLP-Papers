@@ -2383,6 +2383,10 @@ The models used each month are listed in [`scripts/models.txt`](scripts/models.t
 
 [Add a paper](https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/issues/new?template=add-paper.yml), [add a dataset or model](https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/issues/new?template=add-resource.yml), or [fix an entry](https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/issues/new?template=fix-entry.yml). Every paper and person page also has its own fix link.
 
+## License
+
+[MIT](LICENSE). Paper abstracts belong to their authors and publishers.
+
 ## Support the list
 
 If this list saves you a literature search, **[star the repository](https://github.com/sakhadib/Awesome-Bangla-NLP-Papers)**. Stars are how other Bangla NLP researchers find it.
