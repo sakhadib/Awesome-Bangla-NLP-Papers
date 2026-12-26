@@ -264,6 +264,8 @@
       data-tag-v="${esc(value)}" title="Show only: ${esc(name)}">${esc(name)}</button>`;
   }
 
+  const EXTRA_LABELS = { arxiv: "arXiv", dataset: "Dataset", code: "Code", pdf: "PDF", page: "Website" };
+
   function paperHTML(p, terms, i) {
     const titleMatch = terms.some((t) => p._t.includes(t));
     const absMatch = terms.length && !titleMatch && terms.some((t) => p._ab.includes(t));
@@ -279,6 +281,9 @@
     const venue = [p.v ? highlight(p.v, terms) : "", p.y ? `<span class="yr">${p.y}</span>` : ""]
       .filter(Boolean).join(", ");
     const link = p.u ? `href="${esc(p.u)}"` : "";
+    const extraLinks = Object.entries(p.extra || {}).map(([k, u]) =>
+      `<a href="${esc(u)}">${esc(EXTRA_LABELS[k] || (k[0].toUpperCase() + k.slice(1)))}</a>`
+    ).join("");
     return `<li class="paper" data-i="${i}">
       <h3 class="paper-title"><a ${link}>${highlight(p.t, terms)}</a>${p.new ? '<span class="badge-new">New this month</span>' : ""}</h3>
       <p class="paper-authors">${authorLine(p.a, terms)}</p>
@@ -292,6 +297,7 @@
         ${p.u ? `<a href="${esc(p.u)}">${p.src === "acl" ? "Anthology page" : "Paper page"}</a>` : ""}
         ${p.or && p.or !== p.u ? `<a href="${esc(p.or)}">OpenReview</a>` : ""}
         ${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">DOI</a>` : ""}
+        ${extraLinks}
       </div>
       <div class="abstract" id="abs-${i}" hidden></div>
     </li>`;
