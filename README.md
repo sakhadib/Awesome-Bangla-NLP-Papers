@@ -51,6 +51,7 @@ Looking for prior work in Bangla NLP means searching the ACL Anthology, then Ope
 - **Open any paper** to see what it cites, who cites it, related papers, its datasets and models, and its BibTeX.
 - **[Start with a topic](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/topics.html>):** what to read first, which data and models exist, and who works on it now.
 - **[Find a gap](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/topics.html#gaps>):** a table of topics and angles that shows what has barely been studied.
+- **[Visit the lab](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/lab.html>)** to pull a lever for a thesis topic, check whether your idea has already been done, or take on a forgotten paper.
 - **[Look up a person](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/people.html>)**, or see on the **[map](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/map.html>)** how any two researchers are connected through shared papers.
 - **Save papers** to a reading list and share it as a link.
 - **[Follow new papers](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/feed.xml>)** in any feed reader. Every topic has its own feed too.

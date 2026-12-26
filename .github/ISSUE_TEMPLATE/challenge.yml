@@ -1,0 +1,41 @@
+name: Challenge a forgotten paper
+description: You tried to beat an old Bangla NLP paper from the Necromance-inator. Tell us how it went.
+title: "Challenge: "
+labels: ["challenge"]
+body:
+  - type: input
+    id: paper
+    attributes:
+      label: Paper
+      description: Its page on the site
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and version
+    validations:
+      required: true
+  - type: input
+    id: score
+    attributes:
+      label: Your score, and the metric
+    validations:
+      required: true
+  - type: dropdown
+    id: data
+    attributes:
+      label: Test data
+      options:
+        - The original test set
+        - A different public set for the same task
+        - A set I made
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: What you did
+      description: Prompt or training setup, number of examples, and a link to the code and outputs. Losing is a result too.
+    validations:
+      required: true

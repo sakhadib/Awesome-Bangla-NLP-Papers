@@ -515,12 +515,16 @@ def main() -> int:
     from pages_text import static_pages
     static_pages(sh, hero, sec, dict(papers=len(M), people=len(A), datasets=len(D), models=len(Mo), links=sum(len(p["refs"]) for p in P),
                                      month=data["meta"]["month"], placed=sum(len(n) > 7 for n in ppl["nodes"])))
+    from lab import lab_data, lab_page
+    lab = lab_data(M, D, Mo, cells, keys, TOPICS, ANGLES, B, slug)
+    (SITE / "lab.json").write_text(json.dumps(lab, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    lab_page(sh, hero, lab)
     first_seen = {}
     for b in sorted((BIB_DIR / "new").glob("*.bib")):
         for m in re.finditer(r"^@\w+\s*\{\s*([^,\s]+)\s*,", b.read_text(encoding="utf-8"), re.M):
             first_seen.setdefault(m.group(1), b.stem)
     feeds(M, first_seen)
-    top = ["", "topics.html", "people.html", "map.html", "datasets.html", "models.html", "stats.html", "about.html"]
+    top = ["", "lab.html", "topics.html", "people.html", "map.html", "datasets.html", "models.html", "stats.html", "about.html"]
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{SITE_URL}{esc(u)}</loc></url>" for u in top + ok) + "</urlset>\n", encoding="utf-8")
     print(f"Wrote {len(P)} paper pages, {len(A)} people, {len(TOPICS)} topics")
