@@ -89,7 +89,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 <details>
 <summary><b>OCR and handwriting</b> (349)</summary>
 
-- [BaFCo: A Document Understanding Benchmark for Complex Bangla Form Comprehension](https://doi.org/10.1007/978-3-032-37335-9_22). *ECCV (57) 2026*, 2026 `Dataset` `Evaluation`
+- [BaFCo: A Document Understanding Benchmark for Complex Bangla Form Comprehension](https://doi.org/10.1007/978-3-032-37335-9_22). *ECCV (57) 2026*, 2026 `Dataset` `Evaluation` · [arXiv](https://arxiv.org/abs/2607.05614) · [Dataset](https://huggingface.co/datasets/Mausul/bafco) · [Code](https://github.com/mausulazad/BaFCo)
 - [BDSLI: A hybrid CNN-Transformer model for Bengali Sign Language interpretation](https://doi.org/10.48550/arXiv.2609.26088). *arXiv*, 2026 `Dataset` `Method` `Tool`
 - [BornoDrishti: Leveraging Vision Encoders and Domain-Adaptive Learning for Bangla OCR on Diverse Documents](https://aclanthology.org/2026.eacl-industry.20/). S M Jishanul Islam et al., *Proceedings of the 19th Conference of the European Chapter of the Association for Computational Linguistics (Volume 5: Industry Track)*, 2026 `Method`
 - [Dark Channel Prior Based Hybrid Method for Bangla License Plate Detection and Recognition in Foggy Weather](https://doi.org/10.2139/ssrn.6661315). 2026 `Method`
