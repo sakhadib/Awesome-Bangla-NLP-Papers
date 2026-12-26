@@ -39,8 +39,10 @@ session = requests.Session()
 def call(**params):
     if os.environ.get("OPENALEX_KEY"):
         params["api_key"] = os.environ["OPENALEX_KEY"]
-    for attempt in range(5):
+    for attempt in range(4):
         r = session.get(API, params=params, timeout=60)
+        if r.status_code == 429 and "budget" in r.text.lower():
+            break
         if r.status_code in (429, 500, 502, 503, 504):
             time.sleep(min(60, 3 * 2 ** attempt))
             continue
@@ -123,8 +125,12 @@ def main() -> int:
             return (Y - y) * 12 + M - m < 6
         for k in [k for k in P if k not in new and not (k in tried and recent(tried[k]))]:
             q = " ".join(words(P[k]["title"])[:22])
-            hit = next((w for w in call(filter=f"title.search:{q}", select=SELECT, **{"per-page": 10})
-                        if same(P[k]["title"], P[k]["year"], w)), None) if q else None
+            try:
+                found = call(filter=f"title.search:{q}", select=SELECT, **{"per-page": 10}) if q else []
+            except RuntimeError as e:     # searches cost more than lookups; the free daily budget can run out
+                print(f"stopped searching titles, the rest wait for next month: {str(e)[:120]}")
+                break
+            hit = next((w for w in found if same(P[k]["title"], P[k]["year"], w)), None)
             if hit:
                 new[k] = record(hit)
             else:
