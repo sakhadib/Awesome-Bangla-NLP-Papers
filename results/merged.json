@@ -4868,6 +4868,78 @@
   }
  },
  {
+  "key": "alam-etal-2023-front",
+  "title": "Front Matter",
+  "year": "2023",
+  "url": "https://aclanthology.org/2023.banglalp-1.0/",
+  "has_abstract": false,
+  "labels": {
+   "centrality": "passing",
+   "task": "other",
+   "modality": "text",
+   "contributions": []
+  },
+  "include": false,
+  "review": [
+   "every model picked a different task"
+  ],
+  "notes": [],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.9043,
+    "multilingual_many": 0.0393,
+    "multilingual_few": 0.0236,
+    "primary": 0.0328
+   },
+   "task_fits": 0.0209,
+   "task": {
+    "core_linguistics": 0.1334,
+    "generation_summarization": 0.0753,
+    "hate_abuse_misinformation": 0.0218,
+    "information_extraction": 0.056,
+    "language_models_representations": 0.0785,
+    "llm_evaluation": 0.0482,
+    "machine_translation": 0.1794,
+    "ocr_handwriting": 0.1092,
+    "question_answering": 0.0434,
+    "sentiment_emotion": 0.0211,
+    "speech": 0.0363,
+    "text_classification": 0.1976
+   },
+   "modality": {
+    "image_document": 0.14,
+    "multimodal": 0.036,
+    "speech_audio": 0.0181,
+    "text": 0.806
+   },
+   "contributions": {
+    "dataset": 0.0096,
+    "method": 0.0106,
+    "evaluation": 0.0123,
+    "survey": 0.0525,
+    "shared_task": 0.0189,
+    "tool": 0.0084
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "passing",
+    "perplexity_pplx-decider-v1.2": "passing",
+    "typesafe_jev-1.16": "passing"
+   },
+   "task": {
+    "google_gemini-decision-2": "language_models_representations",
+    "perplexity_pplx-decider-v1.2": "machine_translation",
+    "typesafe_jev-1.16": "text_classification"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
   "key": "alam-etal-2025-bnsentmix",
   "title": "BnSentMix: A Diverse Bengali-English Code-Mixed Dataset for Sentiment Analysis",
   "year": "2025",
@@ -5081,6 +5153,78 @@
     "google_gemini-decision-2": "hate_abuse_misinformation",
     "perplexity_pplx-decider-v1.2": "hate_abuse_misinformation",
     "typesafe_jev-1.16": "hate_abuse_misinformation"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "alam-etal-2025-front",
+  "title": "Front Matter",
+  "year": "2025",
+  "url": "https://aclanthology.org/2025.banglalp-1.0/",
+  "has_abstract": false,
+  "labels": {
+   "centrality": "passing",
+   "task": "other",
+   "modality": "text",
+   "contributions": []
+  },
+  "include": false,
+  "review": [
+   "every model picked a different task"
+  ],
+  "notes": [],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.9043,
+    "multilingual_many": 0.0393,
+    "multilingual_few": 0.0236,
+    "primary": 0.0328
+   },
+   "task_fits": 0.0209,
+   "task": {
+    "core_linguistics": 0.1367,
+    "generation_summarization": 0.0719,
+    "hate_abuse_misinformation": 0.0218,
+    "information_extraction": 0.056,
+    "language_models_representations": 0.0818,
+    "llm_evaluation": 0.0515,
+    "machine_translation": 0.1794,
+    "ocr_handwriting": 0.0858,
+    "question_answering": 0.0467,
+    "sentiment_emotion": 0.0211,
+    "speech": 0.0363,
+    "text_classification": 0.2109
+   },
+   "modality": {
+    "image_document": 0.1366,
+    "multimodal": 0.0327,
+    "speech_audio": 0.0148,
+    "text": 0.816
+   },
+   "contributions": {
+    "dataset": 0.0096,
+    "method": 0.0139,
+    "evaluation": 0.0123,
+    "survey": 0.0492,
+    "shared_task": 0.0189,
+    "tool": 0.0084
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "passing",
+    "perplexity_pplx-decider-v1.2": "passing",
+    "typesafe_jev-1.16": "passing"
+   },
+   "task": {
+    "google_gemini-decision-2": "language_models_representations",
+    "perplexity_pplx-decider-v1.2": "machine_translation",
+    "typesafe_jev-1.16": "text_classification"
    }
   },
   "models": {
@@ -12530,6 +12674,82 @@
   }
  },
  {
+  "key": "anon-2019-automated",
+  "title": "An Automated System of Sentiment Analysis from Bangla Text using Supervised Learning Techniques",
+  "year": "2019",
+  "url": "https://doi.org/10.1109/CCOMS.2019.8821658",
+  "has_abstract": false,
+  "labels": {
+   "centrality": "primary",
+   "task": "sentiment_emotion",
+   "modality": "text",
+   "contributions": [
+    "tool"
+   ]
+  },
+  "include": true,
+  "review": [
+   "contribution tool unsure (0.57)"
+  ],
+  "notes": [
+   "contribution method unsure (0.40)"
+  ],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0018,
+    "multilingual_many": 0.0023,
+    "multilingual_few": 0.0169,
+    "primary": 0.9789
+   },
+   "task_fits": 0.9963,
+   "task": {
+    "core_linguistics": 0.0007,
+    "generation_summarization": 0.0003,
+    "hate_abuse_misinformation": 0.0008,
+    "information_extraction": 0.0005,
+    "language_models_representations": 0.0005,
+    "llm_evaluation": 0.0003,
+    "machine_translation": 0.0005,
+    "ocr_handwriting": 0.0005,
+    "question_answering": 0.0003,
+    "sentiment_emotion": 0.9916,
+    "speech": 0.0012,
+    "text_classification": 0.0025
+   },
+   "modality": {
+    "image_document": 0.0017,
+    "multimodal": 0.0022,
+    "speech_audio": 0.0022,
+    "text": 0.9939
+   },
+   "contributions": {
+    "dataset": 0.0812,
+    "method": 0.3952,
+    "evaluation": 0.2713,
+    "survey": 0.0225,
+    "shared_task": 0.0236,
+    "tool": 0.5665
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "sentiment_emotion",
+    "perplexity_pplx-decider-v1.2": "sentiment_emotion",
+    "typesafe_jev-1.16": "sentiment_emotion"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
   "key": "anon-2019-automatic",
   "title": "Automatic Detection of Satire in Bangla Documents: A CNN Approach Based on Hybrid Feature Extraction Model",
   "year": "2019",
@@ -13265,6 +13485,82 @@
     "google_gemini-decision-2": "ocr_handwriting",
     "perplexity_pplx-decider-v1.2": "ocr_handwriting",
     "typesafe_jev-1.16": "ocr_handwriting"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "anon-2019-speech",
+  "title": "A Speech Recognition System for Bengali Language using Recurrent Neural Network",
+  "year": "2019",
+  "url": "https://doi.org/10.1109/CCOMS.2019.8821629",
+  "has_abstract": false,
+  "labels": {
+   "centrality": "primary",
+   "task": "speech",
+   "modality": "speech_audio",
+   "contributions": [
+    "tool"
+   ]
+  },
+  "include": true,
+  "review": [
+   "contribution tool unsure (0.59)"
+  ],
+  "notes": [
+   "contribution method unsure (0.46)"
+  ],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0015,
+    "multilingual_many": 0.0029,
+    "multilingual_few": 0.0179,
+    "primary": 0.9777
+   },
+   "task_fits": 0.9942,
+   "task": {
+    "core_linguistics": 0.0009,
+    "generation_summarization": 0.0004,
+    "hate_abuse_misinformation": 0.0003,
+    "information_extraction": 0.0004,
+    "language_models_representations": 0.0008,
+    "llm_evaluation": 0.0003,
+    "machine_translation": 0.0006,
+    "ocr_handwriting": 0.001,
+    "question_answering": 0.0003,
+    "sentiment_emotion": 0.0004,
+    "speech": 0.9943,
+    "text_classification": 0.0003
+   },
+   "modality": {
+    "image_document": 0.0018,
+    "multimodal": 0.0033,
+    "speech_audio": 0.9915,
+    "text": 0.0034
+   },
+   "contributions": {
+    "dataset": 0.0622,
+    "method": 0.4617,
+    "evaluation": 0.1676,
+    "survey": 0.0789,
+    "shared_task": 0.0287,
+    "tool": 0.589
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "speech",
+    "perplexity_pplx-decider-v1.2": "speech",
+    "typesafe_jev-1.16": "speech"
    }
   },
   "models": {
@@ -14512,6 +14808,154 @@
   }
  },
  {
+  "key": "anon-2021-bangla",
+  "title": "Bangla Handwritten Word Recognition System Using Convolutional Neural Network",
+  "year": "2021",
+  "url": "https://doi.org/10.1109/IMCOM51814.2021.9377410",
+  "has_abstract": false,
+  "labels": {
+   "centrality": "primary",
+   "task": "ocr_handwriting",
+   "modality": "image_document",
+   "contributions": []
+  },
+  "include": true,
+  "review": [
+   "contribution tool unsure (0.43)"
+  ],
+  "notes": [
+   "contribution method unsure (0.48)"
+  ],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0017,
+    "multilingual_many": 0.0029,
+    "multilingual_few": 0.0176,
+    "primary": 0.9778
+   },
+   "task_fits": 0.9947,
+   "task": {
+    "core_linguistics": 0.0008,
+    "generation_summarization": 0.0004,
+    "hate_abuse_misinformation": 0.0003,
+    "information_extraction": 0.0005,
+    "language_models_representations": 0.0007,
+    "llm_evaluation": 0.0004,
+    "machine_translation": 0.0005,
+    "ocr_handwriting": 0.9945,
+    "question_answering": 0.0003,
+    "sentiment_emotion": 0.0003,
+    "speech": 0.0007,
+    "text_classification": 0.0007
+   },
+   "modality": {
+    "image_document": 0.9891,
+    "multimodal": 0.0041,
+    "speech_audio": 0.0014,
+    "text": 0.0054
+   },
+   "contributions": {
+    "dataset": 0.0679,
+    "method": 0.4811,
+    "evaluation": 0.1994,
+    "survey": 0.0294,
+    "shared_task": 0.0307,
+    "tool": 0.4324
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "ocr_handwriting",
+    "perplexity_pplx-decider-v1.2": "ocr_handwriting",
+    "typesafe_jev-1.16": "ocr_handwriting"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "anon-2021-bangla-2",
+  "title": "Bangla hate speech detection on social media using attention-based recurrent neural network",
+  "year": "2021",
+  "url": "https://doi.org/10.1515/jisys-2020-0060",
+  "has_abstract": false,
+  "labels": {
+   "centrality": "primary",
+   "task": "hate_abuse_misinformation",
+   "modality": "text",
+   "contributions": [
+    "method"
+   ]
+  },
+  "include": true,
+  "review": [],
+  "notes": [
+   "contribution method unsure (0.56)"
+  ],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0012,
+    "multilingual_many": 0.0026,
+    "multilingual_few": 0.0196,
+    "primary": 0.9765
+   },
+   "task_fits": 0.9972,
+   "task": {
+    "core_linguistics": 0.0006,
+    "generation_summarization": 0.0004,
+    "hate_abuse_misinformation": 0.9922,
+    "information_extraction": 0.0004,
+    "language_models_representations": 0.0007,
+    "llm_evaluation": 0.0004,
+    "machine_translation": 0.0005,
+    "ocr_handwriting": 0.0004,
+    "question_answering": 0.0002,
+    "sentiment_emotion": 0.0015,
+    "speech": 0.0007,
+    "text_classification": 0.002
+   },
+   "modality": {
+    "image_document": 0.0021,
+    "multimodal": 0.0063,
+    "speech_audio": 0.0028,
+    "text": 0.9888
+   },
+   "contributions": {
+    "dataset": 0.2047,
+    "method": 0.5631,
+    "evaluation": 0.2727,
+    "survey": 0.0132,
+    "shared_task": 0.0555,
+    "tool": 0.048
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "hate_abuse_misinformation",
+    "perplexity_pplx-decider-v1.2": "hate_abuse_misinformation",
+    "typesafe_jev-1.16": "hate_abuse_misinformation"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
   "key": "anon-2021-based",
   "title": "CNN-based segmentation of speech balloons and narrative text boxes from comic book page images",
   "year": "2021",
@@ -15008,6 +15452,79 @@
     "survey": 0.0198,
     "shared_task": 0.0397,
     "tool": 0.068
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "sentiment_emotion",
+    "perplexity_pplx-decider-v1.2": "sentiment_emotion",
+    "typesafe_jev-1.16": "sentiment_emotion"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "anon-2021-depressed",
+  "title": "Depressed People Detection from Bangla Social Media Status using LSTM and CNN Approach",
+  "year": "2021",
+  "url": "https://publons.com/wos-op/publon/51749743/",
+  "has_abstract": false,
+  "labels": {
+   "centrality": "primary",
+   "task": "sentiment_emotion",
+   "modality": "text",
+   "contributions": []
+  },
+  "include": true,
+  "review": [],
+  "notes": [
+   "contribution method unsure (0.44)",
+   "contribution evaluation unsure (0.33)"
+  ],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.002,
+    "multilingual_many": 0.0022,
+    "multilingual_few": 0.0163,
+    "primary": 0.9796
+   },
+   "task_fits": 0.8519,
+   "task": {
+    "core_linguistics": 0.0025,
+    "generation_summarization": 0.002,
+    "hate_abuse_misinformation": 0.0186,
+    "information_extraction": 0.0038,
+    "language_models_representations": 0.0039,
+    "llm_evaluation": 0.0024,
+    "machine_translation": 0.0036,
+    "ocr_handwriting": 0.0021,
+    "question_answering": 0.0018,
+    "sentiment_emotion": 0.8178,
+    "speech": 0.0101,
+    "text_classification": 0.1315
+   },
+   "modality": {
+    "image_document": 0.0021,
+    "multimodal": 0.0047,
+    "speech_audio": 0.0023,
+    "text": 0.9908
+   },
+   "contributions": {
+    "dataset": 0.1922,
+    "method": 0.4376,
+    "evaluation": 0.3261,
+    "survey": 0.015,
+    "shared_task": 0.0289,
+    "tool": 0.045
    }
   },
   "votes": {
@@ -15544,6 +16061,82 @@
   }
  },
  {
+  "key": "anon-2021-implementation",
+  "title": "Implementation Of Recurrent Neural Network With Language Model For Automatic Articulation Identification System In Bangla",
+  "year": "2021",
+  "url": "https://publons.com/wos-op/publon/48190233/",
+  "has_abstract": false,
+  "labels": {
+   "centrality": "primary",
+   "task": "speech",
+   "modality": "speech_audio",
+   "contributions": [
+    "method"
+   ]
+  },
+  "include": true,
+  "review": [
+   "contribution tool unsure (0.36)"
+  ],
+  "notes": [
+   "contribution method unsure (0.52)"
+  ],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0044,
+    "multilingual_many": 0.0054,
+    "multilingual_few": 0.0198,
+    "primary": 0.9705
+   },
+   "task_fits": 0.8943,
+   "task": {
+    "core_linguistics": 0.1055,
+    "generation_summarization": 0.0118,
+    "hate_abuse_misinformation": 0.0028,
+    "information_extraction": 0.0049,
+    "language_models_representations": 0.0518,
+    "llm_evaluation": 0.0026,
+    "machine_translation": 0.0263,
+    "ocr_handwriting": 0.067,
+    "question_answering": 0.0041,
+    "sentiment_emotion": 0.0065,
+    "speech": 0.7017,
+    "text_classification": 0.0149
+   },
+   "modality": {
+    "image_document": 0.0548,
+    "multimodal": 0.0254,
+    "speech_audio": 0.7486,
+    "text": 0.1712
+   },
+   "contributions": {
+    "dataset": 0.0535,
+    "method": 0.5199,
+    "evaluation": 0.2077,
+    "survey": 0.0164,
+    "shared_task": 0.0322,
+    "tool": 0.3592
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "speech",
+    "perplexity_pplx-decider-v1.2": "speech",
+    "typesafe_jev-1.16": "speech"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
   "key": "anon-2021-novel",
   "title": "A novel skew correction methodology for handwritten words in multilingual multi-oriented documents",
   "year": "2021",
@@ -15602,6 +16195,78 @@
     "google_gemini-decision-2": "multilingual_few",
     "perplexity_pplx-decider-v1.2": "multilingual_few",
     "typesafe_jev-1.16": "multilingual_few"
+   },
+   "task": {
+    "google_gemini-decision-2": "ocr_handwriting",
+    "perplexity_pplx-decider-v1.2": "ocr_handwriting",
+    "typesafe_jev-1.16": "ocr_handwriting"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "anon-2021-performance",
+  "title": "Performance Analysis On Bangla Handwritten Digit Recognition Using CNN And Transfer Learning",
+  "year": "2021",
+  "url": "https://publons.com/wos-op/publon/49207053/",
+  "has_abstract": false,
+  "labels": {
+   "centrality": "primary",
+   "task": "ocr_handwriting",
+   "modality": "image_document",
+   "contributions": [
+    "evaluation"
+   ]
+  },
+  "include": true,
+  "review": [],
+  "notes": [],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0063,
+    "multilingual_many": 0.0041,
+    "multilingual_few": 0.0259,
+    "primary": 0.9637
+   },
+   "task_fits": 0.9865,
+   "task": {
+    "core_linguistics": 0.0006,
+    "generation_summarization": 0.0004,
+    "hate_abuse_misinformation": 0.0003,
+    "information_extraction": 0.0005,
+    "language_models_representations": 0.0006,
+    "llm_evaluation": 0.0005,
+    "machine_translation": 0.0006,
+    "ocr_handwriting": 0.9939,
+    "question_answering": 0.0003,
+    "sentiment_emotion": 0.0004,
+    "speech": 0.0008,
+    "text_classification": 0.001
+   },
+   "modality": {
+    "image_document": 0.9929,
+    "multimodal": 0.0027,
+    "speech_audio": 0.0012,
+    "text": 0.0031
+   },
+   "contributions": {
+    "dataset": 0.029,
+    "method": 0.2237,
+    "evaluation": 0.9038,
+    "survey": 0.0467,
+    "shared_task": 0.0175,
+    "tool": 0.0383
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
    },
    "task": {
     "google_gemini-decision-2": "ocr_handwriting",
@@ -15679,6 +16344,78 @@
     "google_gemini-decision-2": "ocr_handwriting",
     "perplexity_pplx-decider-v1.2": "ocr_handwriting",
     "typesafe_jev-1.16": "ocr_handwriting"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "anon-2021-sentiment",
+  "title": "Sentiment Analysis on Bengali Facebook Comments To Predict Fan's Emotions Towards a Celebrity",
+  "year": "2021",
+  "url": "https://publons.com/wos-op/publon/51749712/",
+  "has_abstract": false,
+  "labels": {
+   "centrality": "primary",
+   "task": "sentiment_emotion",
+   "modality": "text",
+   "contributions": []
+  },
+  "include": true,
+  "review": [],
+  "notes": [
+   "contribution evaluation unsure (0.32)"
+  ],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0022,
+    "multilingual_many": 0.0027,
+    "multilingual_few": 0.0157,
+    "primary": 0.9794
+   },
+   "task_fits": 0.996,
+   "task": {
+    "core_linguistics": 0.0008,
+    "generation_summarization": 0.0005,
+    "hate_abuse_misinformation": 0.0014,
+    "information_extraction": 0.0008,
+    "language_models_representations": 0.0008,
+    "llm_evaluation": 0.0005,
+    "machine_translation": 0.0006,
+    "ocr_handwriting": 0.0006,
+    "question_answering": 0.0003,
+    "sentiment_emotion": 0.9901,
+    "speech": 0.0013,
+    "text_classification": 0.0024
+   },
+   "modality": {
+    "image_document": 0.0022,
+    "multimodal": 0.0049,
+    "speech_audio": 0.0024,
+    "text": 0.9905
+   },
+   "contributions": {
+    "dataset": 0.2394,
+    "method": 0.2961,
+    "evaluation": 0.3234,
+    "survey": 0.0195,
+    "shared_task": 0.0214,
+    "tool": 0.0713
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "sentiment_emotion",
+    "perplexity_pplx-decider-v1.2": "sentiment_emotion",
+    "typesafe_jev-1.16": "sentiment_emotion"
    }
   },
   "models": {
@@ -15963,6 +16700,82 @@
     "survey": 0.0087,
     "shared_task": 0.0097,
     "tool": 0.1637
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "language_models_representations",
+    "perplexity_pplx-decider-v1.2": "language_models_representations",
+    "typesafe_jev-1.16": "language_models_representations"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "anon-2022-bangla-2",
+  "title": "Bangla-BERT: Transformer-Based Efficient Model for Transfer Learning and Language Understanding",
+  "year": "2022",
+  "url": "https://doi.org/10.1109/ACCESS.2022.3197662",
+  "has_abstract": true,
+  "labels": {
+   "centrality": "primary",
+   "task": "language_models_representations",
+   "modality": "text",
+   "contributions": [
+    "dataset",
+    "method",
+    "evaluation"
+   ]
+  },
+  "include": true,
+  "review": [],
+  "notes": [
+   "contribution evaluation unsure (0.64)"
+  ],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0008,
+    "multilingual_many": 0.0012,
+    "multilingual_few": 0.01,
+    "primary": 0.988
+   },
+   "task_fits": 0.9885,
+   "task": {
+    "core_linguistics": 0.003,
+    "generation_summarization": 0.0012,
+    "hate_abuse_misinformation": 0.0035,
+    "information_extraction": 0.0174,
+    "language_models_representations": 0.9508,
+    "llm_evaluation": 0.0025,
+    "machine_translation": 0.0013,
+    "ocr_handwriting": 0.0007,
+    "question_answering": 0.0012,
+    "sentiment_emotion": 0.0087,
+    "speech": 0.0016,
+    "text_classification": 0.0081
+   },
+   "modality": {
+    "image_document": 0.0011,
+    "multimodal": 0.0015,
+    "speech_audio": 0.0014,
+    "text": 0.996
+   },
+   "contributions": {
+    "dataset": 0.8345,
+    "method": 0.9791,
+    "evaluation": 0.6404,
+    "survey": 0.0087,
+    "shared_task": 0.0095,
+    "tool": 0.171
    }
   },
   "votes": {
@@ -16790,6 +17603,79 @@
     "google_gemini-decision-2": "ocr_handwriting",
     "perplexity_pplx-decider-v1.2": "ocr_handwriting",
     "typesafe_jev-1.16": "ocr_handwriting"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "anon-2022-inclusive",
+  "title": "Inclusive bidirectional conversion system between Chittagonian and standard Bangla",
+  "year": "2022",
+  "url": "https://doi.org/10.11591/eei.v11i1.3237",
+  "has_abstract": true,
+  "labels": {
+   "centrality": "primary",
+   "task": "machine_translation",
+   "modality": "text",
+   "contributions": [
+    "method",
+    "tool"
+   ]
+  },
+  "include": true,
+  "review": [],
+  "notes": [],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0201,
+    "multilingual_many": 0.0055,
+    "multilingual_few": 0.2815,
+    "primary": 0.6929
+   },
+   "task_fits": 0.893,
+   "task": {
+    "core_linguistics": 0.139,
+    "generation_summarization": 0.025,
+    "hate_abuse_misinformation": 0.0017,
+    "information_extraction": 0.0021,
+    "language_models_representations": 0.0045,
+    "llm_evaluation": 0.0021,
+    "machine_translation": 0.791,
+    "ocr_handwriting": 0.0054,
+    "question_answering": 0.0015,
+    "sentiment_emotion": 0.0025,
+    "speech": 0.0234,
+    "text_classification": 0.0019
+   },
+   "modality": {
+    "image_document": 0.0056,
+    "multimodal": 0.0084,
+    "speech_audio": 0.0446,
+    "text": 0.9414
+   },
+   "contributions": {
+    "dataset": 0.0659,
+    "method": 0.8254,
+    "evaluation": 0.0705,
+    "survey": 0.0456,
+    "shared_task": 0.2162,
+    "tool": 0.8256
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "machine_translation",
+    "perplexity_pplx-decider-v1.2": "machine_translation",
+    "typesafe_jev-1.16": "machine_translation"
    }
   },
   "models": {
@@ -18623,6 +19509,155 @@
     "google_gemini-decision-2": "primary",
     "perplexity_pplx-decider-v1.2": "primary",
     "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "speech",
+    "perplexity_pplx-decider-v1.2": "speech",
+    "typesafe_jev-1.16": "speech"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "anon-2023-improved-2",
+  "title": "Improved Speech Emotion Recognition in Bengali Language using Deep Learning",
+  "year": "2023",
+  "url": "https://openreview.net/forum?id=f8OAwoozIa",
+  "has_abstract": false,
+  "labels": {
+   "centrality": "primary",
+   "task": "speech",
+   "modality": "speech_audio",
+   "contributions": [
+    "method"
+   ]
+  },
+  "include": true,
+  "review": [],
+  "notes": [
+   "contribution method unsure (0.63)",
+   "contribution evaluation unsure (0.32)"
+  ],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0024,
+    "multilingual_many": 0.0045,
+    "multilingual_few": 0.0262,
+    "primary": 0.9669
+   },
+   "task_fits": 0.9453,
+   "task": {
+    "core_linguistics": 0.0023,
+    "generation_summarization": 0.0017,
+    "hate_abuse_misinformation": 0.0016,
+    "information_extraction": 0.0018,
+    "language_models_representations": 0.0016,
+    "llm_evaluation": 0.0013,
+    "machine_translation": 0.0021,
+    "ocr_handwriting": 0.0014,
+    "question_answering": 0.0011,
+    "sentiment_emotion": 0.1145,
+    "speech": 0.8679,
+    "text_classification": 0.0027
+   },
+   "modality": {
+    "image_document": 0.0019,
+    "multimodal": 0.0052,
+    "speech_audio": 0.9889,
+    "text": 0.004
+   },
+   "contributions": {
+    "dataset": 0.0781,
+    "method": 0.6302,
+    "evaluation": 0.3246,
+    "survey": 0.0173,
+    "shared_task": 0.0316,
+    "tool": 0.0578
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "speech",
+    "perplexity_pplx-decider-v1.2": "speech",
+    "typesafe_jev-1.16": "speech"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "anon-2023-model",
+  "title": "Model Adaptation for ASR in low-resource Indian Languages",
+  "year": "2023",
+  "url": "https://doi.org/10.48550/arXiv.2307.07948",
+  "has_abstract": true,
+  "labels": {
+   "centrality": "multilingual_few",
+   "task": "speech",
+   "modality": "speech_audio",
+   "contributions": [
+    "survey"
+   ]
+  },
+  "include": true,
+  "review": [
+   "contribution survey unsure (0.59)"
+  ],
+  "notes": [],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0377,
+    "multilingual_many": 0.0231,
+    "multilingual_few": 0.9023,
+    "primary": 0.037
+   },
+   "task_fits": 0.9862,
+   "task": {
+    "core_linguistics": 0.0021,
+    "generation_summarization": 0.0007,
+    "hate_abuse_misinformation": 0.0004,
+    "information_extraction": 0.0006,
+    "language_models_representations": 0.0048,
+    "llm_evaluation": 0.0008,
+    "machine_translation": 0.002,
+    "ocr_handwriting": 0.0012,
+    "question_answering": 0.0005,
+    "sentiment_emotion": 0.0006,
+    "speech": 0.9858,
+    "text_classification": 0.0005
+   },
+   "modality": {
+    "image_document": 0.0021,
+    "multimodal": 0.0214,
+    "speech_audio": 0.9702,
+    "text": 0.0063
+   },
+   "contributions": {
+    "dataset": 0.0406,
+    "method": 0.0992,
+    "evaluation": 0.0792,
+    "survey": 0.5915,
+    "shared_task": 0.194,
+    "tool": 0.0311
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "multilingual_few",
+    "perplexity_pplx-decider-v1.2": "multilingual_few",
+    "typesafe_jev-1.16": "multilingual_few"
    },
    "task": {
     "google_gemini-decision-2": "speech",
@@ -35914,7 +36949,7 @@
   }
  },
  {
-  "key": "bei-zong-2021-gtcom",
+  "key": "bei-etal-2021-gtcom",
   "title": "GTCOM Neural Machine Translation Systems for WMT21",
   "year": "2021",
   "url": "https://aclanthology.org/2021.wmt-1.3/",
@@ -35932,46 +36967,46 @@
   "notes": [],
   "probabilities": {
    "centrality": {
-    "passing": 0.0233,
-    "multilingual_many": 0.5515,
-    "multilingual_few": 0.4156,
+    "passing": 0.0243,
+    "multilingual_many": 0.5584,
+    "multilingual_few": 0.4076,
     "primary": 0.0096
    },
-   "task_fits": 0.9946,
+   "task_fits": 0.9947,
    "task": {
     "core_linguistics": 0.0008,
     "generation_summarization": 0.0009,
-    "hate_abuse_misinformation": 0.0003,
+    "hate_abuse_misinformation": 0.0004,
     "information_extraction": 0.0004,
     "language_models_representations": 0.0019,
     "llm_evaluation": 0.0004,
-    "machine_translation": 0.9926,
-    "ocr_handwriting": 0.0005,
+    "machine_translation": 0.9924,
+    "ocr_handwriting": 0.0006,
     "question_answering": 0.0003,
     "sentiment_emotion": 0.0002,
-    "speech": 0.0012,
-    "text_classification": 0.0004
+    "speech": 0.0013,
+    "text_classification": 0.0005
    },
    "modality": {
     "image_document": 0.0015,
     "multimodal": 0.0014,
-    "speech_audio": 0.0018,
-    "text": 0.9953
+    "speech_audio": 0.0017,
+    "text": 0.9955
    },
    "contributions": {
-    "dataset": 0.0114,
-    "method": 0.1737,
-    "evaluation": 0.111,
+    "dataset": 0.0116,
+    "method": 0.1776,
+    "evaluation": 0.1231,
     "survey": 0.0094,
     "shared_task": 0.9909,
-    "tool": 0.1312
+    "tool": 0.1297
    }
   },
   "votes": {
    "centrality": {
     "google_gemini-decision-2": "multilingual_many",
     "perplexity_pplx-decider-v1.2": "multilingual_many",
-    "typesafe_jev-1.16": "multilingual_few"
+    "typesafe_jev-1.16": "multilingual_many"
    },
    "task": {
     "google_gemini-decision-2": "machine_translation",

@@ -4866,6 +4866,34 @@
     abstract = "This paper presents our approach to Grammatical Error Correction (GEC) for five low-resource Indic languages, a task severely limited by a scarcity of annotated data. Our core methodology involves two stages: synthetic data generation and model optimization. First, we leverage the provided training data to build a Statistical Machine Translation (SMT) system, which is then used to generate large-scale synthetic noisy-to-clean parallel data from available monolingual text. This artificially corrupted data significantly enhances model robustness. Second, we train Transformer-based sequence-to-sequence models using an asymmetric and symmetric Byte Pair Encoding (BPE) configuration, where the number of merge operations differs between the source (erroneous) and target (corrected) sides to better capture language-specific characteristics. For instance, source BPE sizes 4000, 8000 and 16000, with target sizes at 500, 1000, 2000, 3000 and 4000. Our experiments demonstrated competitive performance across all five languages, with the best results achieving a GLUE score of 94.16 for Malayalam (Rank 4th) followed by Bangla at 92.44 (ranked 5th), Tamil at 85.52 (ranked 5th), Telugu at 81.9 (7th), and Hindi at 79.45(10th) in the shared task. These findings substantiate the effectiveness of combining SMT-based synthetic data generation with asymmetric BPE configurations for low-resource GEC."
 }
 
+@inproceedings{alam-etal-2025-front,
+    title = "Front Matter",
+    author = "Alam, Firoj  and
+      Kar, Sudipta  and
+      Chowdhury, Shammur Absar  and
+      Hassan, Naeemul  and
+      Hoque, Enamul  and
+      Laskar, Md Tahmid Rahman  and
+      Mohiuddin, Tasnim  and
+      Rony, Md Rashad Al Hasan",
+    editor = "Alam, Firoj  and
+      Kar, Sudipta  and
+      Chowdhury, Shammur Absar  and
+      Hassan, Naeemul  and
+      Hoque, Enamul  and
+      Laskar, Md Tahmid Rahman  and
+      Mohiuddin, Tasnim  and
+      Rony, Md Rashad Al Hasan",
+    booktitle = "Proceedings of the Second Workshop on {B}angla Language Processing ({BLP}-2025)",
+    month = dec,
+    year = "2025",
+    address = "Mumbai, India",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2025.banglalp-1.0/",
+    doi = "10.18653/v1/2025.banglalp-1.0",
+    ISBN = "979-8-89176-314-2"
+}
+
 @inproceedings{samin-2025-byte,
     title = "Byte Pair Encoding Is All You Need For Automatic {B}engali Speech Recognition",
     author = "Samin, Ahnaf Mozib",
@@ -8346,6 +8374,26 @@
     abstract = "Critical studies found NLP systems to bias based on gender and racial identities. However, few studies focused on identities defined by cultural factors like religion and nationality. Compared to English, such research efforts are even further limited in major languages like Bengali due to the unavailability of labeled datasets. This paper describes a process for developing a bias evaluation dataset highlighting cultural influences on identity. We also provide a Bengali dataset as an artifact outcome that can contribute to future critical research."
 }
 
+@inproceedings{alam-etal-2023-front,
+    title = "Front Matter",
+    author = "Alam, Firoj  and
+      Kar, Sudipta  and
+      Chowdhury, Shammur Absar  and
+      Sadeque, Farig  and
+      Amin, Ruhul",
+    editor = "Alam, Firoj  and
+      Kar, Sudipta  and
+      Chowdhury, Shammur Absar  and
+      Sadeque, Farig  and
+      Amin, Ruhul",
+    booktitle = "Proceedings of the First Workshop on {B}angla Language Processing ({BLP}-2023)",
+    month = dec,
+    year = "2023",
+    address = "Singapore",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2023.banglalp-1.0/"
+}
+
 @inproceedings{raihan-etal-2023-offensive,
     title = "Offensive Language Identification in Transliterated and Code-Mixed {B}angla",
     author = "Raihan, Md Nishat  and
@@ -10376,10 +10424,12 @@
     abstract = "The exponential surge of social media has enabled information propagation at an unprecedented rate. However, it also led to the generation of a vast amount of malign content, such as hateful memes. To eradicate the detrimental impact of this content, over the last few years hateful memes detection problem has grabbed the attention of researchers. However, most past studies were conducted primarily for English memes, while memes on resource constraint languages (i.e., Bengali) are under-studied. Moreover, current research considers memes with a caption written in monolingual (either English or Bengali) form. However, memes might have code-mixed captions (English+Bangla), and the existing models can not provide accurate inference in such cases. Therefore, to facilitate research in this arena, this paper introduces a multimodal hate speech dataset (named MUTE) consisting of 4158 memes having Bengali and code-mixed captions. A detailed annotation guideline is provided to aid the dataset creation in other resource constraint languages. Additionally, extensive experiments have been carried out on MUTE, considering the only visual, only textual, and both modalities. The result demonstrates that joint evaluation of visual and textual features significantly improves ({\ensuremath{\approx}} 3{\%}) the hateful memes classification compared to the unimodal evaluation."
 }
 
-@inproceedings{bei-zong-2021-gtcom,
+@inproceedings{bei-etal-2021-gtcom,
     title = "{GTCOM} Neural Machine Translation Systems for {WMT}21",
     author = "Bei, Chao  and
-      Zong, Hao",
+      Zong, Hao  and
+      Liu, Qinming  and
+      Yuan, Conghu",
     editor = "Barrault, Loic  and
       Bojar, Ondrej  and
       Bougares, Fethi  and
@@ -16595,6 +16645,16 @@
     abstract = {Google Translate has been prominent for language translation; however, limited work has been done in evaluating the quality of translation when compared to expert translators. Sanskrit, one of the oldest written languages in the world was added to the Google Translate engine in 2022. Sanskrit is known as the mother of North Indian languages such as Hindi, Punjabi, and Bengali. Sanskrit has been used for composing sacred Hindu texts such as the Bhagavad Gita and the Upanishads. In this study, we present a framework that evaluates Google Translate for Sanskrit using the Bhagavad Gita. We first published a translation of the Bhagavad Gita in Sanskrit using Google Translate and then compared it with selected prominent translations by experts. Our framework features a BERT-based language model that implements sentiment and semantic analysis. The results indicate that there is a low level of similarity between the Bhagavad Gita by Google Translate and expert translators in terms of sentiment and semantic analyses. We found major inconsistencies in the translation of philosophical terms and metaphors. We further implemented a qualitative evaluation and found that Google Translate was unsuitable for the translation of certain Sanskrit words and phrases due to the poetic nature, contextual significance, metaphor and imagery. The mistranslations are not surprising since the Bhagavad Gita is known as a difficult text not only to translate but also to interpret since it relies on contextual, philosophical and historical information. It is difficult to distinguish different names and philosophical concepts such as karma and dharma without knowing the context and having a background of Hindu philosophy. Our framework lays the foundation for the automatic evaluation of other languages that can be translated by Google Translate.}
 }
 
+@inproceedings{anon-2023-improved,
+    title = {An improved extrinsic monolingual plagiarism detection approach of the Bengali text},
+    booktitle = {International Journal of Electrical and Computer Engineering (IJECE)},
+    year = {2023},
+    url = {https://doi.org/10.11591/ijece.v13i4.pp4256-4267},
+    pdf = {https://ijece.iaescore.com/index.php/IJECE/article/download/28080/16707},
+    openreview = {https://openreview.net/forum?id=V4851OpTrY},
+    abstract = {An improved extrinsic monolingual plagiarism detection approach of the Bengali text}
+}
+
 @article{atabuzzaman-2023-arabic,
     title = {Arabic Sentiment Analysis with Noisy Deep Explainable Model},
     author = {Atabuzzaman, Md. and Shajalal, Md and Baby, Maksuda Bilkis and Boden, Alexander},
@@ -17031,7 +17091,7 @@
     abstract = {The study investigates the effectiveness of utilizing multimodal information in Neural Machine Translation (NMT). While prior research focused on using multimodal data in low-resource scenarios, this study examines how image features impact translation when added to a large-scale, pre-trained unimodal NMT system. Surprisingly, the study finds that images might be redundant in this context. Additionally, the research introduces synthetic noise to assess whether images help the model deal with textual noise. Multimodal models slightly outperform text-only models in noisy settings, even with random images. The study's experiments translate from English to Hindi, Bengali, and Malayalam, outperforming state-of-the-art benchmarks significantly. Interestingly, the effect of visual context varies with source text noise: no visual context works best for non-noisy translations, cropped image features are optimal for low noise, and full image features work better in high-noise scenarios. This sheds light on the role of visual context, especially in noisy settings, opening up a new research direction for Noisy Neural Machine Translation in multimodal setups. The research emphasizes the importance of combining visual and textual information for improved translation in various environments.}
 }
 
-@inproceedings{anon-2023-improved,
+@inproceedings{anon-2023-improved-2,
     title = {Improved Speech Emotion Recognition in Bengali Language using Deep Learning},
     booktitle = {2023 26th International Conference on Computer and Information Technology (ICCIT)},
     year = {2023},
@@ -17123,6 +17183,16 @@
     pdf = {http://arxiv.org/pdf/2309.10272v2},
     openreview = {https://openreview.net/forum?id=VELGFwt6bh},
     abstract = {One of the most popular downstream tasks in the field of Natural Language Processing is text classification. Text classification tasks have become more daunting when the texts are code-mixed. Though they are not exposed to such text during pre-training, different BERT models have demonstrated success in tackling Code-Mixed NLP challenges. Again, in order to enhance their performance, Code-Mixed NLP models have depended on combining synthetic data with real-world data. It is crucial to understand how the BERT models' performance is impacted when they are pretrained using corresponding code-mixed languages. In this paper, we introduce Tri-Distil-BERT, a multilingual model pre-trained on Bangla, English, and Hindi, and Mixed-Distil-BERT, a model fine-tuned on code-mixed data. Both models are evaluated across multiple NLP tasks and demonstrate competitive performance against larger models like mBERT and XLM-R. Our two-tiered pre-training approach offers efficient alternatives for multilingual and code-mixed language understanding, contributing to advancements in the field.}
+}
+
+@article{anon-2023-model,
+    title = {Model Adaptation for ASR in low-resource Indian Languages},
+    journal = {arXiv},
+    year = {2023},
+    url = {https://doi.org/10.48550/arXiv.2307.07948},
+    pdf = {https://arxiv.org/pdf/2307.07948v1},
+    openreview = {https://openreview.net/forum?id=XgHPEoWOqG},
+    abstract = {Automatic speech recognition (ASR) performance has improved drastically in recent years, mainly enabled by self-supervised learning (SSL) based acoustic models such as wav2vec2 and large-scale multi-lingual training like Whisper. A huge challenge still exists for low-resource languages where the availability of both audio and text is limited. This is further complicated by the presence of multiple dialects like in Indian languages. However, many Indian languages can be grouped into the same families and share the same script and grammatical structure. This is where a lot of adaptation and fine-tuning techniques can be applied to overcome the low-resource nature of the data by utilising well-resourced similar languages. In such scenarios, it is important to understand the extent to which each modality, like acoustics and text, is important in building a reliable ASR. It could be the case that an abundance of acoustic data in a language reduces the need for large text-only corpora. Or, due to the availability of various pretrained acoustic models, the vice-versa could also be true. In this proposed special session, we encourage the community to explore these ideas with the data in two low-resource Indian languages of Bengali and Bhojpuri. These approaches are not limited to Indian languages, the solutions are potentially applicable to various languages spoken around the world.}
 }
 
 @article{madasu-2023-mukhyansh,
@@ -17591,6 +17661,14 @@
     abstract = {Handwritten signature verification is a crucial yet challenging problem. While previous studies have made great progress in this problem, they learn signature features passively from given existing data. In this paper, we propose a novel adversarial variation network (AVN) model for handwritten signature verification which mines effective features by actively varying existing data and generating new data. Powered by a proposed novel variation consistency mechanism, the AVN contains three different types of modules unified under one end-to-end framework: the extractor seeks to extract deep discriminative features of handwritten signatures, the discriminator aims to make verification decisions based on the extracted features, and the variator is designed to actively generate signature variants for constructing a more discriminative model. The proposed model is trained in an adversarial way with a min-max loss function, by which the three modules cooperate and compete to enhance the entire model’s ability and therefore the signature verification performance is improved. We test the proposed method on four challenging signature datasets of different languages: CEDAR, BHSig-Hindi, BHSig-Bengali, and GPDS Synthetic Signature. Extensive experiments with in-depth discussions validate the effectiveness of the proposed method.}
 }
 
+@inproceedings{anon-2022-bangla,
+    title = {Bangla Handwritten Character and Digit Recognition Using Deep Convolutional Neural Network on Augmented Dataset and Its Applications},
+    booktitle = {IMCOM 2022},
+    year = {2022},
+    url = {https://doi.org/10.1109/IMCOM53663.2022.9721634},
+    openreview = {https://openreview.net/forum?id=ksxxERVhpN}
+}
+
 @inproceedings{sen-2022-bangla,
     title = {Bangla Natural Language Processing: A Comprehensive Analysis of Classical, Machine Learning, and Deep Learning-Based Methods},
     author = {Sen, Ovishake and Fuad, Mohtasim and Islam, Md. Nazrul and Rabbi, Jakaria and Masud, Mehedi and Hasan, Md. Kamrul and Awal, Md. Abdul and Fime, Awal Ahmed and Fuad, Md. Tahmid Hasan and Sikder, Delowar and Iftee, Md. Akil Raihan},
@@ -17602,7 +17680,7 @@
     abstract = {The Bangla language is the seventh most spoken language, with 265 million native and non-native speakers worldwide. However, English is the predominant language for online resources and technical knowledge, journals, and documentation. Consequently, many Bangla-speaking people, who have limited command of English, face hurdles to utilize English resources. To bridge the gap between limited support and increasing demand, researchers conducted many experiments and developed valuable tools and techniques to create and process Bangla language materials. Many efforts are also ongoing to make it easy to use the Bangla language in the online and technical domains. There are some review papers to understand the past, previous, and future Bangla Natural Language Processing (BNLP) trends. The studies are mainly concentrated on the specific domains of BNLP, such as sentiment analysis, speech recognition, optical character recognition, and text summarization. There is an apparent scarcity of resources that contain a comprehensive review of the recent BNLP tools and methods. Therefore, in this paper, we present a thorough analysis of 75 BNLP research papers and categorize them into 11 categories, namely Information Extraction, Machine Translation, Named Entity Recognition, Parsing, Parts of Speech Tagging, Question Answering System, Sentiment Analysis, Spam and Fake Detection, Text Summarization, Word Sense Disambiguation, and Speech Processing and Recognition. We study articles published between 1999 to 2021, and 50% of the papers were published after 2015. Furthermore, we discuss Classical, Machine Learning and Deep Learning approaches with different datasets while addressing the limitations and current and future trends of the BNLP.}
 }
 
-@inproceedings{anon-2022-bangla,
+@inproceedings{anon-2022-bangla-2,
     title = {Bangla-BERT: Transformer-Based Efficient Model for Transfer Learning and Language Understanding},
     booktitle = {IEEE Access},
     year = {2022},
@@ -17928,6 +18006,16 @@
     url = {https://doi.org/10.1145/3490389},
     openreview = {https://openreview.net/forum?id=W88GBSTp3sA},
     abstract = {Numerous attempts for hypernymy relation (e.g., dog “is-a” animal) detection have been made for resourceful languages like English, whereas efforts made for low-resource languages are scarce primarily due to lack of gold-standard datasets and suitable distributional models. Therefore, we introduce four gold-standard datasets for hypernymy detection for each of the two languages, namely, Hindi and Bengali, and two gold-standard datasets for Amharic. Another major contribution of this work is to prepare distributional thesaurus (DT) embeddings for all three languages using three different network embedding methods (DeepWalk, role2vec, and M-NMF) for the first time on these languages and to show their utility for hypernymy detection. Posing this problem as a binary classification task, we experiment with supervised classifiers like Support Vector Machine, Random Forest, and so on, and we show that these classifiers fed with DT embeddings can obtain promising results while evaluated against proposed gold-standard datasets, specifically in an experimental setup that counteracts lexical memorization. We further incorporate DT embeddings and pre-trained fastText embeddings together using two different hybrid approaches, both of which produce an excellent performance. Additionally, we validate our methodology on gold-standard English datasets as well, where we reach a comparable performance to state-of-the-art models for hypernymy detection.}
+}
+
+@inproceedings{anon-2022-inclusive,
+    title = {Inclusive bidirectional conversion system between Chittagonian and standard Bangla},
+    booktitle = {Bulletin of Electrical Engineering and Informatics},
+    year = {2022},
+    url = {https://doi.org/10.11591/eei.v11i1.3237},
+    pdf = {https://beei.org/index.php/EEI/article/download/3237/2462},
+    openreview = {https://openreview.net/forum?id=StIkIEjyoy},
+    abstract = {Inclusive bidirectional conversion system between Chittagonian and standard Bangla}
 }
 
 @article{anon-2022-incongruity,
@@ -18400,6 +18488,22 @@
     abstract = {There have recently been many cases of unverified or misleading information circulating quickly over bogus web networks and news portals. This false news creates big damage to society and misleads people. For Example, in 2019 there was a rumor that the Padma Bridge of Bangladesh needed 100,000 human heads for sacrifice. This rumor turns into a deadly position and this misleading information takes the lives of innocent people. There is a lot of work in English but a few works in Bangla. In this study, we are going to identify the fake news from the unconsidered news source to provide the newsreader with natural news or real news. The paper is based on the combination of convolutional neural network (CNN) and long short term memory (LSTM) where CNN is used for deep feature extraction and LSTM is used for detection using the extracted feature. The first thing we did to deploy this piece of work was data collection. We compiled a data set from websites and attempted to deploy it using the methodology of deep learning which contains about 50k of news. With the proposed model of Multichannel combined CNN-LSTM architecture, our model gained an accuracy of 75.05% which is a good sign for detecting fake news in Bangla.}
 }
 
+@inproceedings{anon-2021-bangla,
+    title = {Bangla Handwritten Word Recognition System Using Convolutional Neural Network},
+    booktitle = {IMCOM 2021},
+    year = {2021},
+    url = {https://doi.org/10.1109/IMCOM51814.2021.9377410},
+    openreview = {https://openreview.net/forum?id=L7yReRPOpL}
+}
+
+@inproceedings{anon-2021-bangla-2,
+    title = {Bangla hate speech detection on social media using attention-based recurrent neural network},
+    booktitle = {J. Intell. Syst. 2021},
+    year = {2021},
+    url = {https://doi.org/10.1515/jisys-2020-0060},
+    openreview = {https://openreview.net/forum?id=Snr8CQq5bT}
+}
+
 @inproceedings{nihal-2021-bangla,
     title = {Bangla Sign alphabet recognition with zero-shot and transfer learning},
     author = {Nihal, Ragib Amin and Rahman, Sejuti and Broti, Nawara Mahmood and Deowan, Shamim Ahmed},
@@ -18600,6 +18704,14 @@
     url = {https://doi.org/10.1016/j.cviu.2021.103168},
     openreview = {https://openreview.net/forum?id=IIWWSvpHv5_},
     abstract = {Highlights • We propose a new RNN-free architecture for handwritten string recognition task. • We achieve the state-of-the-art performances on several HDSR benchmarks. • We show that how RNNs affect the recognition performance. • Our proposed method has faster speed and fewer parameters than RNN-based models. Abstract String recognition is one of the challenging tasks in document analysis and recognition areas. Recently, with the surge of interest in end-to-end segmentation-free methods, CRNN (Convolution Recurrent Neural Network), which is a combination of CNN (Convolutional Neural Network) and RNN-CTC (Recurrent Neural Network-Connectionist Temporal Classification), has been widely applied to string recognition. However, in some context-free cases, where a character is followed by arbitrary characters like the digit string, there may be no or very few context links in these strings. In this paper, we propose a new end-to-end RNN-free architecture especially for context-free string recognition and apply it to Handwritten Digit String Recognition (HDSR) task. The proposed architecture is based on CNN and CTC, but without the usage of RNN, and we apply column-wise fully connected layers to connect the convolutional layers and CTC directly. Moreover, to compensate for the possible reduction in modeling capabilities caused by the absence of RNN, we apply densely connected convolutional layers to extract efficient features. We test this new architecture on three public HDSR benchmarks (ORAND-CAR-A, ORAND-CAR-B and CVL HDS) and three other datasets that include a handwritten telephone/postcode dataset PhPAIS and two non-Arabic digit datasets (C-Bangla and C-Hindi). Furthermore, we generate three handwritten digit string datasets to further analyze the influence of RNN. The recognition results on all datasets demonstrate the superiority of the proposed model.}
+}
+
+@inproceedings{anon-2021-depressed,
+    title = {Depressed People Detection from Bangla Social Media Status using LSTM and CNN Approach},
+    booktitle = {Journal of Engineering Advancements},
+    year = {2021},
+    url = {https://publons.com/wos-op/publon/51749743/},
+    openreview = {https://openreview.net/forum?id=GmWVmqsQMd}
 }
 
 @inproceedings{nihal-2021-design,
@@ -18814,6 +18926,14 @@
     abstract = {The presence of abusive and vulgar language in social media has become an issue of increasing concern in recent years. However, research pertaining to the prevalence and identification of vulgar language has remained largely unexplored in low-resource languages such as Bengali. In this paper, we provide the first comprehensive analysis on the presence of vulgarity in Bengali social media content. We develop two benchmark corpora consisting of 7,245 reviews collected from YouTube and manually annotate them into vulgar and non-vulgar categories. The manual annotation reveals the ubiquity of vulgar and swear words in Bengali social media content (i.e., in two corpora), ranging from 20% to 34%. To automatically identify vulgarity, we employ various approaches, such as classical machine learning (CML) classifiers, Stochastic Gradient Descent (SGD) optimizer, a deep learning (DL) based architecture, and lexicon-based methods. Although small in size, we find that the swear/vulgar lexicon is effective at identifying the vulgar language due to the high presence of some swear terms in Bengali social media. We observe that the performances of machine leanings (ML) classifiers are affected by the class distribution of the dataset. The DL-based BiLSTM (Bidirectional Long Short Term Memory) model yields the highest recall scores for identifying vulgarity in both datasets (i.e., in both original and class-balanced settings). Besides, the analysis reveals that vulgarity is highly correlated with negative sentiment in social media comments.}
 }
 
+@inproceedings{anon-2021-implementation,
+    title = {Implementation Of Recurrent Neural Network With Language Model For Automatic Articulation Identification System In Bangla},
+    booktitle = {International Journal of Advanced Networking and Applications},
+    year = {2021},
+    url = {https://publons.com/wos-op/publon/48190233/},
+    openreview = {https://openreview.net/forum?id=xcjENIUcmc}
+}
+
 @inproceedings{sazzed-2021-improving,
     title = {Improving Sentiment Classification in Low-Resource Bengali Language Utilizing Cross-Lingual Self-supervised Learning},
     author = {Sazzed, Salim},
@@ -18945,6 +19065,14 @@
     abstract = {Natural Language processing is an important part of Artificial Intelligence which enriches languages. It creates a bridge between humans and machines to communicate. In this paper, we have proposed a method that can automatically predict a person's community where he may belong by using their name. Based on the research available on online literature, we are the first to do research on it. We have collected more than 8,000 names of the four major communities of Bangladesh, including both males and females. Then data has been preprocessed to clean those texts by following the natural language processing approach. The six most popular machine learning classifiers have been used to train and test this data. Usually, human names have some prefix or suffix of their community. From that prefix or suffix, this method determines the community of that person's or their predecessors' community. The used approaches worked really well for these data and give higher accuracy for the models. The total performance of those classifiers is up to 65.12%-78.25%. Random Forest (RF) classifiers achieved the highest accuracy which is 78.25%.}
 }
 
+@inproceedings{anon-2021-performance,
+    title = {Performance Analysis On Bangla Handwritten Digit Recognition Using CNN And Transfer Learning},
+    booktitle = {International Journal of Advanced Networking and Applications},
+    year = {2021},
+    url = {https://publons.com/wos-op/publon/49207053/},
+    openreview = {https://openreview.net/forum?id=QHRYXsdfDx}
+}
+
 @inproceedings{islam-2021-performance,
     title = {Performance Comparison of Multiple Supervised Learning Algorithms for YouTube Exaggerated Bangla Titles Classification},
     author = {Islam, Mirajul and Ria, Nushrat Jahan and Masum, Abu Kaisar Mohammad and Ani, Jannatul Ferdous},
@@ -19006,6 +19134,14 @@
     pdf = {https://link.springer.com/content/pdf/10.1007/978-3-030-76776-1_10.pdf},
     openreview = {https://openreview.net/forum?id=0tGIBM6pBJ},
     abstract = {Emotion is the most important gear for human textual communication with each other via social media. Nowadays, people use text for reviewing or recommending things, sharing opinions, rating their choices or unlikeness, providing feedback for different services, and so on. Bangladeshi people use Bangla to express their emotions. Current research based on sentiment analysis has got low-performance output by using several approaches on detecting sentiment polarity and emotion from Bangla texts. In this study, we have developed four models with the hybrid of Convolutional Neural Network (CNN) and Long Short Term Memory (LSTM) with various Word Embeddings including Embedding Layer, Word2Vec, Global Vectors (Glove), and Continuous Bag of Words (CBOW) to detect emotion from Bangla texts (words, sentences). Our models can define the basic three emotions; happiness, anger, and sadness. It will make interaction lively and interesting. Our comparisons are bestowed against CNN, LSTM with different Word Embeddings, and also against some previous researches with the same dataset based on classical Machine Learning techniques such as Support Vector Machine (SVM), Naïve Bayes, and K-Nearest Neighbors (K-NN). In our proposed study, we have used Facebook Bangla comments for a suitable dataset. In our study, we have tried to detect the exact emotion from the text. And in result, the best model integrating Word2Vec embedding layer with a hybrid of CNN-LSTM detected emotions from raw textual data with an accuracy of 90.49% and F1 score of 92.83%.}
+}
+
+@inproceedings{anon-2021-sentiment,
+    title = {Sentiment Analysis on Bengali Facebook Comments To Predict Fan's Emotions Towards a Celebrity},
+    booktitle = {Journal of Engineering Advancements},
+    year = {2021},
+    url = {https://publons.com/wos-op/publon/51749712/},
+    openreview = {https://openreview.net/forum?id=ofOLGr24BE}
 }
 
 @inproceedings{khatri-2021-simple,
@@ -19906,6 +20042,14 @@
     abstract = {The resource constraints in many languages have made the multi-lingual sentiment analysis approach a viable alternative for sentiment classification. Although a good amount of research has been conducted using a multi-lingual approach in languages like Chinese, Italian, Romanian, etc. very limited research has been done in Bengali. This paper presents a bilingual approach to sentiment analysis by comparing machine translated Bengali corpus to its original form. We apply multiple machine learning algorithms: Logistic Regression (LR), Ridge Regression (RR), Support Vector Machine (SVM), Random Forest (RF), Extra Randomized Trees (ET) and Long Short-Term Memory (LSTM) to a collection of Bengali corpus and corresponding machine translated English version. The results suggest that using machine translation improves classifiers performance in both datasets. Moreover, the results show that the unigram model performs better than higher-order n-gram model in both datasets due to linguistic variations and presence of misspelled words results from complex typing system of Bengali language; sparseness and noise in the machine translated data, and because of small datasets.}
 }
 
+@inproceedings{anon-2019-speech,
+    title = {A Speech Recognition System for Bengali Language using Recurrent Neural Network},
+    booktitle = {ICCCS 2019},
+    year = {2019},
+    url = {https://doi.org/10.1109/CCOMS.2019.8821629},
+    openreview = {https://openreview.net/forum?id=1XKHGTWNoF}
+}
+
 @inproceedings{karim-2019-step,
     title = {A step towards information extraction: Named entity recognition in Bangla using deep learning},
     author = {Karim, Redwanul and Islam, M. A. Muhiminul and Simanto, Sazid Rahman and Chowdhury, Saif Ahmed and Roy, Kalyan and Neon, Adnan Al and Hasan, Md. Sajid and Firoze, Adnan and Rahman, Rashedur M.},
@@ -19926,6 +20070,14 @@
     pdf = {https://ieeexplore.ieee.org/iel7/8932651/8944341/08944536.pdf},
     openreview = {https://openreview.net/forum?id=kW5NAF4wCr},
     abstract = {Text Summarization is one of the mentionable research areas of Natural language processing. Several approaches have already been developed in this concern. Such as - Abstractive approach and extractive approach. Most recent recurrent neural network methods are producing much better results. Several mentionable research has already been discussed for English language summarizer, but a few have already done for the Bengali language. There are so many prerequisites for data analysis purpose-word2vector is one of them. Understanding the vector representation of any text leads the way to identify the key main points of that specific text and helps to measure the relationship of that text with other texts in similarity/dissimilarity [11]. Generated matrix using word2vector can easily applicable for identifying top-ranked sentence/words, either domain specific or in general form. In this paper, a word2vector approach has been discussed in the context of text summarization for the Bengali language.}
+}
+
+@inproceedings{anon-2019-automated,
+    title = {An Automated System of Sentiment Analysis from Bangla Text using Supervised Learning Techniques},
+    booktitle = {ICCCS 2019},
+    year = {2019},
+    url = {https://doi.org/10.1109/CCOMS.2019.8821658},
+    openreview = {https://openreview.net/forum?id=tJ5kK5KGPk}
 }
 
 @inproceedings{das-2019-empirical,
