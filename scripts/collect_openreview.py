@@ -210,13 +210,30 @@ def _authors(names: list[str]) -> str:
     return " and ".join(_esc(x) for x in out)
 
 
-def to_bibtex(rec: dict, taken: set[str]) -> str:
+def previous_keys(bib_text: str) -> dict[str, str]:
+    """Keys given to OpenReview papers in earlier months, by OpenReview page and by title.
+
+    Labels and citation data are stored under these keys, so a paper must keep
+    its key when a new paper with the same first word and year arrives.
+    """
+    keys: dict[str, str] = {}
+    for e in re.split(r"\n(?=@)", bib_text):
+        m = re.match(r"@\w+\s*\{\s*([^,\s]+)\s*,", e)
+        forum = get_field(e, "openreview") if m else ""
+        if forum:
+            keys.setdefault(forum, m.group(1))
+            keys.setdefault(norm_title(get_field(e, "title")), m.group(1))
+    return keys
+
+
+def to_bibtex(rec: dict, taken: set[str], key: str = "") -> str:
     first = surname(rec["authors"][0]) if rec["authors"] else "anon"
     word = next((w for w in re.findall(r"[A-Za-z]+", rec["title"]) if len(w) > 3), "paper").lower()
     base = re.sub(r"[^a-z0-9-]", "", f"{first or 'anon'}-{rec['year'] or 'nd'}-{word}")
-    key, i = base, 2
-    while key in taken:
-        key, i = f"{base}-{i}", i + 1
+    if not key:
+        key, i = base, 2
+        while key in taken:
+            key, i = f"{base}-{i}", i + 1
     taken.add(key)
     forum = f"https://openreview.net/forum?id={rec['id']}"
     is_arxiv = rec["venue"].startswith("CoRR") or rec["venue"].lower() == "arxiv"
@@ -227,7 +244,8 @@ def to_bibtex(rec: dict, taken: set[str]) -> str:
         ("journal" if is_arxiv else "booktitle",
          "arXiv" if is_arxiv else ("" if rec["venue"] == "Crossref" else rec["venue"])),
         ("year", str(rec["year"] or "")),
-        ("url", rec["html"] or forum),
+        # Publons closed, so its links no longer open the paper.
+        ("url", forum if "publons.com" in rec["html"] else rec["html"] or forum),
         ("pdf", rec["pdf"]),
         ("openreview", forum),
         ("abstract", rec["abstract"]),
@@ -236,7 +254,8 @@ def to_bibtex(rec: dict, taken: set[str]) -> str:
     return f"@{'article' if is_arxiv else 'inproceedings'}{{{key},\n{body}\n}}"
 
 
-def collect(acl: Seen, taken_keys: set[str], log=print, fetched=None) -> tuple[list[str], dict]:
+def collect(acl: Seen, taken_keys: set[str], log=print, fetched=None,
+            previous: dict[str, str] | None = None) -> tuple[list[str], dict]:
     """BibTeX entries for OpenReview papers not already in the ACL list, plus counts."""
     recs, hits, complete = fetched or fetch_all(log)
     stats = {"found": len(recs), "complete": complete}
@@ -258,7 +277,16 @@ def collect(acl: Seen, taken_keys: set[str], log=print, fetched=None) -> tuple[l
             picked.append(r)
     stats.update(duplicate_of_acl=dup_acl, duplicate_within_openreview=dup_or, added=len(picked))
     picked.sort(key=lambda r: (-(r["year"] or 0), r["title"].lower()))
-    return [to_bibtex(r, taken_keys) for r in picked], stats
+    previous = previous or {}
+    kept, used = {}, set(taken_keys)
+    for r in picked:
+        key = previous.get(f"https://openreview.net/forum?id={r['id']}") or previous.get(norm_title(_esc(r["title"])))
+        if key and key not in used:
+            kept[r["id"]] = key
+            used.add(key)
+    # A key that was ever in the list is never handed to another paper.
+    taken_keys |= set(previous.values())
+    return [to_bibtex(r, taken_keys, kept.get(r["id"], "")) for r in picked], stats
 
 
 def acl_index(bib_text: str) -> tuple[Seen, set[str]]:

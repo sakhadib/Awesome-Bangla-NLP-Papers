@@ -158,9 +158,9 @@ def main() -> int:
 
     or_entries: list[str] = []
     if not args.no_openreview:
-        from collect_openreview import acl_index, collect
+        from collect_openreview import acl_index, collect, previous_keys
         acl_seen, keys = acl_index("\n\n".join(acl_entries))
-        or_entries, stats = collect(acl_seen, keys)
+        or_entries, stats = collect(acl_seen, keys, previous=previous_keys(previous))
         print("OpenReview:", ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in stats.items()))
         if not stats["complete"]:
             # A failed search must not drop papers found in earlier months.
@@ -182,9 +182,13 @@ def main() -> int:
     out_path.write_text("\n\n".join(entries) + "\n", encoding="utf-8")
     kept = len(entries)
     new_entries = []
+    # The Anthology sometimes renames a key; a paper with a known title is not new.
+    def title_key(e: str) -> str:
+        return re.sub(r"\W+", "", plain(get_field(e, "title")).lower())
+    known_titles = {title_key(e) for e in re.split(r"\n(?=@)", previous) if e.strip()}
     for entry in entries:
         key = re.match(r"@\w+\s*\{\s*([^,\s]+)\s*,", entry)
-        if key and key.group(1) not in known:
+        if key and key.group(1) not in known and title_key(entry) not in known_titles:
             new_entries.append(entry)
 
     if new_entries:

@@ -249,6 +249,10 @@ def main() -> int:
 
     if args.fresh and out.exists():
         out.unlink()
+    # An answer counts only if it was given for this title, not for another
+    # paper that once had the same key.
+    same = lambda t: re.sub(r"\W+", "", t.lower())
+    titles = {p["key"]: same(p["title"]) for p in papers}
     done = set()
     if out.exists():
         for line in out.read_text(encoding="utf-8").splitlines():
@@ -257,7 +261,10 @@ def main() -> int:
             except json.JSONDecodeError:
                 continue
             if "answers" in rec:
-                done.add(rec["key"])
+                if same(rec.get("title", "")) == titles.get(rec["key"]):
+                    done.add(rec["key"])
+                else:
+                    done.discard(rec["key"])
     todo = [p for p in papers if p["key"] not in done]
     print(f"{os.path.relpath(bib, ROOT)}: {len(papers)} papers, {len(done & {p['key'] for p in papers})} "
           f"already done, {len(todo)} to classify with {args.model}")
