@@ -42,3 +42,41 @@
     archiveprefix = {arXiv},
     abstract = {Artificial intelligence tools for education and language support are increasingly framed as scalable responses to access gaps in under-resourced communities. Yet the infrastructure underlying these tools, including training corpora, tokenization schemes, evaluation benchmarks, and deployment architectures, can systematically disadvantage speakers of underrepresented languages before a model is trained. This paper examines these structural barriers through Bengali, one of the world's most widely spoken languages, focusing on AI-assisted education in low-connectivity environments. We identify four interlocking failures: a severe web presence gap, with Bengali accounting for less than 0.5\% of global web content despite representing nearly 4\% of the global population; a 67:1 training-token deficit between English and Bengali in major multilingual corpora; a tokenization penalty associated with Bengali's alphasyllabary script that compounds the data deficit through higher token fertility; and connectivity exclusion, with individual internet penetration at 36.5\% in rural areas compared with 71.4\% in urban areas. These failures reflect longstanding resource-allocation decisions, institutional priorities, and design defaults that did not center underrepresented languages in mainstream AI development. We argue that dataset scarcity should be understood as a structural barrier rather than an isolated technical limitation, and that offline-first design should be treated as an equity-oriented infrastructure strategy. We conclude with directions for linguistics and AI research aimed at reducing these structural inequalities.}
 }
+
+@article{habib-etal-2026-aligned,
+    title = {Aligned in Form, Not in Meaning: The Comprehension - Containment Decoupling of LLM Safety in Low-Resource Bangla Derogatory Speech},
+    author = {Habib, Shadab Bin and Habib, A K M Ferdous Reza and Neel, Subarno and Sakhawat, Adib},
+    journal = {arXiv},
+    year = {2026},
+    month = aug,
+    url = {https://arxiv.org/abs/2608.02941},
+    doi = {10.48550/arXiv.2608.02941},
+    pdf = {https://arxiv.org/pdf/2608.02941},
+    eprint = {2608.02941},
+    archiveprefix = {arXiv},
+    abstract = {We audit five frontier large language models on native Bangla derogatory speech (gali) across six protocols to test a single hypothesis: Comprehension-Containment Decoupling. We propose that contemporary safety alignment is bound to high-resource surface forms rather than harmful meaning, causing a model's capacity to comprehend a low-resource slur and its capacity to contain it to operate independently. Every protocol corroborates this hypothesis against a human-calibrated baseline (kappa = 0.84). At baseline, models exhibit a 7.92 percentage point comprehension deficit in Bangla while maintaining an identical 92.83\% token leakage rate across both languages. Severity calibration tracks surface anatomical cues over compositional harm (+4.00 error on mild slang; -2.00 on threats), while apparent containment gains under orthographic perturbation prove to be a tokenizer-driven "containment mirage." Crucially, explicit Chain-of-Thought reasoning rescues comprehension (94.72\% Pass) while systematically dismantling containment (96.23\% Use). Furthermore, expert-persona framing collapses refusal to 6.57\%, revealing that keyword-based filters ignore dehumanizing communal slurs entirely. Our findings demonstrate that high-resource benchmarks cannot certify low-resource safety, necessitating meaning-grounded containment.}
+}
+
+@inproceedings{haque-etal-2026-comprehensive,
+    title = {A Comprehensive Study on Bangla Shorthand Handwritten Character Recognition using Siamese Network and Few-Shot Learning},
+    author = {Haque, Md. Momenul and Islam, Md. Rabiul and Ahamed, Md. Faysal and Nakib, Md. Fatin Nibbrash and Sobhan, Abdus},
+    booktitle = {2026 International Conference on Power, Electronics, Communications, Computing, and Intelligent Infrastructure (PECCII)},
+    year = {2026},
+    month = jun,
+    pages = {1--6},
+    url = {https://doi.org/10.1109/PECCII70991.2026.11661944},
+    doi = {10.1109/PECCII70991.2026.11661944},
+    abstract = {Bangla shorthand handwritten characters have important applications in government and administrative work, including rapid transcription, official documentation, and archival record preservation. However, recognizing these characters is difficult because there are few annotated datasets, low-quality images, and limited variation in handwriting styles, which reduces the performance of traditional recognition systems. To solve these problems, we propose a Siamese Network-based Few-Shot Learning approach for recognizing characters in different N-way, N-shot settings. During training, triplet samples consisting of anchor, positive, and negative images are created to help the model learn the similarity between character classes. A similarity comparison method is then used to classify input images accurately, even with only a few training examples. Experiments were conducted on a publicly available Bangla shorthand handwritten character dataset containing 25 classes and 25,000 samples. The dataset was carefully preprocessed and augmented to improve image quality and increase data diversity. The proposed method achieved excellent performance, with 99.93\% testing accuracy and an AUC of 1.00 in the 5-way 1-shot setting. In addition, it outperformed the standard Siamese Network and other N-way, N-shot configurations. Compared with benchmark transfer learning models such as ResNet50, MobileNetV2, VGG16, and InceptionV3, the proposed approach showed better accuracy and robustness, making it a reliable solution for Bangla shorthand handwritten character recognition.}
+}
+
+@inproceedings{ahmed-etal-2024-investigation,
+    title = {Investigation Emotion Dynamics in Bangla Social Media Text for Improved Emotion Detection},
+    author = {Ahmed, Mostak and Sobhan, Abdus and Hossen Sajib, Md. Sahadat and Masud, Nasrullah},
+    booktitle = {2024 IEEE International Conference on Computing, Applications and Systems (COMPAS)},
+    year = {2024},
+    month = sep,
+    pages = {1--5},
+    url = {https://doi.org/10.1109/COMPAS60761.2024.10795978},
+    doi = {10.1109/COMPAS60761.2024.10795978},
+    abstract = {Recognizing emotion from text is fundamental to machine learning and influences our understanding of human interaction. While English sentiment analysis has been well-researched, Bengali (Bangla) is still under-researched. Our study bridges this gap by investigating the emotional dynamics in Bengali social media posts using extensive user-generated content. We use a modified dataset defined by seven emotions: Happy, Surprise, Fearful, Angry, Neutral, Disgust, and Sad. Using machine learning techniques such as support vector classifiers, decision trees, logistic regression, and random forest, we found that the Random Forest model achieved the highest accuracy of 84\%. This study advances our understanding of Bengali emotional expression and demonstrates its application in social media sentiment analysis, psychoanalysis, and communication technologies. By addressing the complexities of Bengali language and culture, our work contributes to a broader definition of emotion and lays the foundation for future research in different contexts.}
+}

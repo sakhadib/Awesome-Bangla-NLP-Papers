@@ -1,5 +1,7 @@
 """The pages that are mostly words or an app: people, map, my list, about, not found."""
 
+from pathlib import Path
+
 import seo
 from build_site import SITE_URL
 
@@ -84,3 +86,7 @@ def static_pages(sh, hero, sec, n) -> None:
             hero([], "This page does not exist", '<p class="hero-lede">The paper may have been renamed when a newer version was published. Try the search.</p>',
                  '<div class="hbs"><a class="hb hb-solid" href="index.html">Search the papers</a><a class="hb" href="topics.html">Browse topics</a></div>'),
             '<main class="pg-main" id="results"></main>', index=False)
+    # GitHub serves this page at any address, however deep, so its links start from the top.
+    out = Path(__file__).resolve().parent.parent / "site" / "404.html"
+    out.write_text(out.read_text(encoding="utf-8").replace("<head>", '<head>\n<base href="/">', 1)
+                   .replace('href="#results"', 'href="/404.html#results"'), encoding="utf-8")

@@ -9,7 +9,7 @@
 
 <p align="center"><!-- BADGES:START -->
   <a href="https://awesome.re"><img alt="Awesome" src="https://awesome.re/badge.svg"></a>
-  <a href="https://awesomebanglanlp.org/"><img alt="1585 papers" src="https://img.shields.io/badge/papers-1585-3D33E0?style=flat-square"></a>
+  <a href="https://awesomebanglanlp.org/"><img alt="1588 papers" src="https://img.shields.io/badge/papers-1588-3D33E0?style=flat-square"></a>
   <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/actions/workflows/update.yml"><img alt="Updated 2027-01" src="https://img.shields.io/badge/updated-2027--01-E0306E?style=flat-square"></a>
   <a href="https://awesomebanglanlp.org/"><img alt="Search the website" src="https://img.shields.io/badge/search-website-11142B?style=flat-square"></a>
   <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/sakhadib/Awesome-Bangla-NLP-Papers?style=flat-square&color=3D33E0"></a>
@@ -60,7 +60,7 @@ Looking for prior work in Bangla NLP means searching the ACL Anthology, then Ope
 
 ## At a glance
 
-**1585 papers** from 1994 to 2027: 570 from the ACL Anthology and 1015 from other venues and arXiv, found through OpenReview. Last refreshed 2027-01. The [website](https://awesomebanglanlp.org/) searches all of them, including abstracts.
+**1588 papers** from 1994 to 2027: 570 from the ACL Anthology and 1018 from other venues and arXiv, found through OpenReview. Last refreshed 2027-01. The [website](https://awesomebanglanlp.org/) searches all of them, including abstracts.
 
 <table>
 <tr>
@@ -97,8 +97,11 @@ Looking for prior work in Bangla NLP means searching the ACL Anthology, then Ope
 </tr>
 </table>
 
-## New this month (12)
+## New this month (15)
 
+- [A Comprehensive Study on Bangla Shorthand Handwritten Character Recognition using Siamese Network and Few-Shot Learning](https://doi.org/10.1109/PECCII70991.2026.11661944). Md. Momenul Haque et al., *2026 International Conference on Power, Electronics, Communications, Computing, and Intelligent Infrastructure (PECCII)*, 2026
+- [Aligned in Form, Not in Meaning: The Comprehension - Containment Decoupling of LLM Safety in Low-Resource Bangla Derogatory Speech](https://arxiv.org/abs/2608.02941). Shadab Bin Habib et al., *arXiv*, 2026
+- [Investigation Emotion Dynamics in Bangla Social Media Text for Improved Emotion Detection](https://doi.org/10.1109/COMPAS60761.2024.10795978). Mostak Ahmed et al., *2024 IEEE International Conference on Computing, Applications and Systems (COMPAS)*, 2024
 - [An improved extrinsic monolingual plagiarism detection approach of the Bengali text](https://doi.org/10.11591/ijece.v13i4.pp4256-4267). *International Journal of Electrical and Computer Engineering (IJECE)*, 2023
 - [Model Adaptation for ASR in low-resource Indian Languages](https://doi.org/10.48550/arXiv.2307.07948). Abhayjeet Singh et al., *arXiv*, 2023 `Survey`
 - [Bangla Handwritten Character and Digit Recognition Using Deep Convolutional Neural Network on Augmented Dataset and Its Applications](https://doi.org/10.1109/IMCOM53663.2022.9721634). *IMCOM 2022*, 2022
@@ -1718,8 +1721,10 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 </details>
 
 <details>
-<summary><b>Other</b> (56)</summary>
+<summary><b>Other</b> (59)</summary>
 
+- [A Comprehensive Study on Bangla Shorthand Handwritten Character Recognition using Siamese Network and Few-Shot Learning](https://doi.org/10.1109/PECCII70991.2026.11661944). Md. Momenul Haque et al., *2026 International Conference on Power, Electronics, Communications, Computing, and Intelligent Infrastructure (PECCII)*, 2026
+- [Aligned in Form, Not in Meaning: The Comprehension - Containment Decoupling of LLM Safety in Low-Resource Bangla Derogatory Speech](https://arxiv.org/abs/2608.02941). Shadab Bin Habib et al., *arXiv*, 2026
 - [BdSL-SPOTER: A Transformer-Based Framework for Bengali Sign Language Recognition with Cultural Adaptation](https://doi.org/10.1007/978-3-032-14495-9_23). Sayad Ibna Azad, Md. Atiqur Rahman, 2026 `Method`
 - [Bengali Sign Language Recognition Through Hand Pose Estimation Using Multi-branch Spatial-Temporal Attention Model](https://doi.org/10.1007/s42979-026-04990-x). Abu Saleh Musa Miah et al., *SN Computer Science*, 2026 `Dataset` `Method` `Evaluation`
 - [BLAD: A Historically Contextualized, Multilingual Dataset of Bangladeshi Legal Acts (1799 to 2025)](https://doi.org/10.48550/arXiv.2607.17111). Adib Sakhawat, *arXiv*, 2026 `Dataset`
@@ -1741,6 +1746,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [Usability and User Experience Evaluation of a Travel Planning App Developed in Bangla Utilizing User-Centered Design Principle](https://doi.org/10.1007/978-981-97-9532-1_24). Tasnuba Badrul et al., 2025 `Tool`
 - [EMPATH: MediaPipe-Aided Ensemble Learning with Attention-Based Transformers for Accurate Recognition of Bangla Word-Level Sign Language](https://doi.org/10.1007/978-3-031-78305-0_23). Kazi Reyazul Hasan, Muhammad Abdullah Adnan, *ICPR (21) 2024*, 2024 `Method`
 - [Explainable federated learning for privacy-preserving bangla sign language detection](https://doi.org/10.1016/j.engappai.2024.108657). Bidita Sarkar Diba et al., *Eng. Appl. Artif. Intell. 2024*, 2024 `Method`
+- [Investigation Emotion Dynamics in Bangla Social Media Text for Improved Emotion Detection](https://doi.org/10.1109/COMPAS60761.2024.10795978). Mostak Ahmed et al., *2024 IEEE International Conference on Computing, Applications and Systems (COMPAS)*, 2024
 - [MatrikalinDiabetes: User-Centered Design of a mHealth App for Gestational Diabetes Mellitus Management and Education Among Bangladeshi Women](https://doi.org/10.1007/978-3-031-76809-5_13). Mohammad Arshad Hossain Ratul et al., *HCI (65) 2024*, 2024 `Tool`
 - [Multi-View Bangla Sign Language Recognition: A New Word-Level Video Dataset](https://doi.org/10.1109/ABC61795.2024.10652018). Md Shamimul Islam et al., *ABC 2024*, 2024 `Dataset` `Method`
 - [ProbinShasthoBondhu: A User-Centered mHealth App for Enhancing Elderly Health Management in Bangladesh](https://doi.org/10.1007/978-3-031-76818-7_18). Sumyia Afnan Mukta et al., *HCI (68) 2024*, 2024 `Tool`

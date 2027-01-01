@@ -149,6 +149,28 @@ class ResolutionTests(unittest.TestCase):
         self.assertEqual(p[0]["a"], p[1]["a"])
         self.assertEqual(set(older["same-name"]), set(profiles))
 
+    def test_two_orcids_with_two_shared_coauthors_are_one_person(self):
+        team = [row("First Friend"), row("Second Friend")]
+        names = ["Same Name", "First Friend", "Second Friend"]
+        p, profiles, _ = run([names, names], [[row("Same Name", "A1", O1), *team], [row("Same Name", "A2", O2), *team]])
+        self.assertEqual(p[0]["ai"][0], "same-name")
+        self.assertEqual(p[1]["ai"][0], "same-name")
+        self.assertIn(profiles["same-name"]["orcid"], {O1, O2})
+
+    def test_one_shared_coauthor_is_not_enough_to_join(self):
+        names = ["Same Name", "First Friend"]
+        p, _, _ = run([names, names], [[row("Same Name", "A1", O1), row("First Friend")],
+                                       [row("Same Name", "A2", O2), row("First Friend")]])
+        self.assertNotEqual(p[0]["ai"][0], p[1]["ai"][0])
+
+    def test_people_named_on_the_same_paper_are_never_joined(self):
+        both = ["Same Name", "Same Name", "First Friend", "Second Friend"]
+        one = ["Same Name", "First Friend", "Second Friend"]
+        team = [row("First Friend"), row("Second Friend")]
+        p, _, _ = run([both, one, one], [[row("Same Name", "A1", O1), row("Same Name", "A2", O2), *team],
+                                         [row("Same Name", "A1", O1), *team], [row("Same Name", "A2", O2), *team]])
+        self.assertNotEqual(p[1]["ai"][0], p[2]["ai"][0])
+
     def test_same_orcid_different_spellings_and_openalex_ids(self):
         p, profiles, _ = run([["A. K. Sam"], ["AK Sam"]], [[row("A. K. Sam", "A1", O1)], [row("AK Sam", "A2", O1)]])
         self.assertEqual(p[0]["ai"], p[1]["ai"])

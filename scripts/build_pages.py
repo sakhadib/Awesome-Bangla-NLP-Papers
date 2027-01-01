@@ -394,11 +394,32 @@ def legacy_profile_label(profile):
     return profile["orcid"] or ", ".join(profile["openalex"]) or "unresolved name"
 
 
-def legacy_pages(aliases, profiles, authors):
+def choose_page(sh, old, targets, profiles, authors):
+    """One page for a name that several researchers share."""
+    name = profiles[targets[0]]["name"]
+    rows = ""
+    for i in sorted(targets, key=lambda i: (bool(profiles[i].get("unresolved")), -len(authors[i]))):
+        ps = authors[i]
+        n = f'{len(ps)} paper{"s" if len(ps) > 1 else ""}'
+        if profiles[i].get("unresolved"):
+            n += " by someone with this name, but it is not known who"
+        latest = max(ps, key=lambda p: p["y"] or 0)["t"]
+        rows += (f'<li class="mini"><a class="mini-t" href="{person_url(i)}">{esc(profiles[i]["name"])}</a>'
+                 f'<span class="mini-m">{n}</span><span class="mini-m">Latest: {esc(latest)}</span></li>')
+    sh.page(person_url(old), f"{name} | Awesome Bangla NLP", f"{len(targets)} author pages share the name {name}.",
+            hero([("People", "people.html")], esc(name),
+                 '<p class="hero-lede">More than one researcher has published under this name. Choose the one you are looking for.</p>'),
+            f'<main class="pg-main" id="results"><ul class="minis">{rows}</ul></main>', "people.html", index=False)
+
+
+def legacy_pages(aliases, profiles, authors, sh=None):
     """Preserve old author URLs without choosing between same-name people."""
     for old, ids in aliases.items():
         targets = [i for i in ids if i in authors]
         if not targets or old in authors:
+            continue
+        if sh and len(targets) > 1:
+            choose_page(sh, old, targets, profiles, authors)
             continue
         # IDs and aliases are generated internally, not arbitrary paths.
         path = SITE / unquote(person_url(old))
@@ -689,7 +710,7 @@ def main() -> int:
     ok = paper_pages(sh, P, by, cited_by, related(P), res_of)
     orcids = json.loads((SITE / "orcid.json").read_text(encoding="utf-8"))["people"] if (SITE / "orcid.json").exists() else {}
     ok += person_pages(sh, A, co, B, profiles, orcids)
-    legacy_pages(aliases, profiles, A)
+    legacy_pages(aliases, profiles, A, sh)
     ok += topic_pages(sh, M, D, Mo, cells, B)
     ok += year_pages(sh, M, B)
     topics_page(sh, M, D, Mo, cells, keys, B)

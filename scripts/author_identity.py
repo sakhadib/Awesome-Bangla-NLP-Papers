@@ -11,6 +11,10 @@ from hashlib import sha256
 from people import canonical, key, slug, tidy
 
 
+# Same-name profiles with this many co-authors in common are one person.
+SHARED_COAUTHORS = 2
+
+
 def orcid(value):
     if not isinstance(value, str):
         return None
@@ -138,6 +142,59 @@ def name_orcids(papers, matched, show):
     return groups
 
 
+def coauthor_circles(papers, matched, show, groups, claims):
+    """Co-authors of every ORCID in a shared name, and of every paper without one."""
+    circles = defaultdict(lambda: defaultdict(set))      # name group -> ORCID or paper number -> co-authors
+    count, apart = Counter(), defaultdict(list)
+    for n, (paper, rows) in enumerate(zip(papers, matched)):
+        names = [name_group(a, show) for a in paper["a"]]
+        on_paper = defaultdict(set)
+        for g, row in zip(names, rows):
+            if len(groups[g]) < 2:
+                continue
+            part = partition_for(row, groups[g], claims)
+            # A list of 40 names says little about who works together.
+            circles[g][part or n].update(x for x in names if x != g and len(names) <= 40)
+            if part:
+                count[g, part] += 1
+                on_paper[g].add(part)
+        for g, parts in on_paper.items():
+            apart[g].append(parts)
+    return circles, count, apart
+
+
+def join_circles(sets, apart):
+    """Merge [ORCIDs, co-authors] pairs until no two share enough co-authors."""
+    for i, (ids, who) in enumerate(sets):
+        for j in range(i + 1, len(sets)):
+            both = ids | sets[j][0]
+            if len(who & sets[j][1]) >= SHARED_COAUTHORS and all(len(p & both) < 2 for p in apart):
+                rest = [s for k, s in enumerate(sets) if k not in (i, j)]
+                return join_circles([(both, who | sets[j][1]), *rest], apart)
+    return sets
+
+
+def same_people(papers, matched, show, groups, claims):
+    """Find same-name ORCIDs that belong to one person, by their co-authors.
+
+    Many people have registered more than one ORCID. Same-name profiles that
+    share at least SHARED_COAUTHORS co-authors are taken as one person, unless
+    both are named on the same paper. Returns {name group: {ORCID: the ORCID
+    to show}} and {(paper number, name group): ORCID} for papers without one.
+    """
+    circles, count, apart = coauthor_circles(papers, matched, show, groups, claims)
+    joined, placed = {}, {}
+    for g, circle in circles.items():
+        start = [({o}, circle[o]) for o in sorted(k for k in circle if isinstance(k, str))]
+        sets = [(min(ids, key=lambda o, g=g: (-count[g, o], o)), ids, who) for ids, who in join_circles(start, apart[g])]
+        joined[g] = {o: best for best, ids, _ in sets for o in ids}
+        for n in (k for k in circle if isinstance(k, int)):
+            near = [best for best, _, who in sets if len(who & circle[n]) >= SHARED_COAUTHORS]
+            if len(near) == 1:
+                placed[n, g] = near[0]
+    return joined, placed
+
+
 def partition_for(row, group_orcids, claims):
     """Use OpenAlex only to assign an already-established ORCID homonym."""
     if len(group_orcids) < 2:
@@ -153,10 +210,12 @@ def partition_for(row, group_orcids, claims):
     return None
 
 
-def add_profile(name, row, show, groups, claims, records, legacy):
+def add_profile(name, row, show, groups, claims, records, legacy, joined, near):
     group = name_group(name, show)
-    group_orcids = groups[group]
-    part = partition_for(row, group_orcids, claims)
+    one = joined.get(group, {})
+    group_orcids = {one.get(o, o) for o in groups[group]}
+    part = partition_for(row, groups[group], claims)
+    part = (one.get(part, part) or near) if len(group_orcids) > 1 else None
     o = part if len(group_orcids) > 1 else next(iter(group_orcids), None)
     ident = (group, part)
     profile, forms = records.setdefault(ident, (
@@ -174,12 +233,13 @@ def add_profile(name, row, show, groups, claims, records, legacy):
     return ident
 
 
-def collect_profiles(papers, matched, show, groups, claims):
+def collect_profiles(papers, matched, show, groups, claims, joined, placed):
     records, legacy = {}, defaultdict(set)
-    for paper, rows in zip(papers, matched):
+    for n, (paper, rows) in enumerate(zip(papers, matched)):
         ids = []
         for name, row in zip(paper["a"], rows):
-            ident = add_profile(name, row, show, groups, claims, records, legacy)
+            near = placed.get((n, name_group(name, show)))
+            ident = add_profile(name, row, show, groups, claims, records, legacy, joined, near)
             if ident not in ids:
                 ids.append(ident)
         paper["ai"] = ids
@@ -229,5 +289,6 @@ def resolve(papers, metadata):
                for p in papers]
     claims = collect_claims(matched)
     groups = name_orcids(papers, matched, show)
-    profiles, legacy = collect_profiles(papers, matched, show, groups, claims)
+    joined, placed = same_people(papers, matched, show, groups, claims)
+    profiles, legacy = collect_profiles(papers, matched, show, groups, claims, joined, placed)
     return retain_legacy_names(papers, profiles, legacy)
