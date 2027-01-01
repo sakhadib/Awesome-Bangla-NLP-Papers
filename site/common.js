@@ -238,6 +238,21 @@ window.ABN = (() => {
     }).catch(() => {});
   }
 
+  // Treat Bangla, Bengali and বাংলা as equivalent search terms unless quoted.
+  const BANGLA_TERMS = ["bangla", "bengali", "বাংলা"];
+  const termForms = (t, exact = false) => (!exact && BANGLA_TERMS.includes(t) ? BANGLA_TERMS : [t]);
+  function parseTerms(q, foldFn = fold) {
+    const out = [];
+    const re = /"([^"]+)"|(\S+)/g;
+    let m;
+    while ((m = re.exec(q || ""))) {
+      const exact = m[1] !== undefined;
+      const text = foldFn(exact ? m[1] : m[2]).trim();
+      if (text) out.push({ text, exact, forms: termForms(text, exact) });
+    }
+    return out;
+  }
+
   // The same display name can belong to multiple author profiles.
   function identifyPeople(data) {
     const counts = new Map();
@@ -253,5 +268,5 @@ window.ABN = (() => {
       n._f = fold(`${n[0]} ${n._detail} ${openalex}`);
     }
   }
-  return { group, bindGroups, chips, popular, esc, fold, slug, identifyPeople, toast, copy, download, saved, save, badge };
+  return { group, bindGroups, chips, popular, esc, fold, slug, parseTerms, identifyPeople, toast, copy, download, saved, save, badge };
 })();

@@ -168,7 +168,20 @@ def readme(kind: str, rid: str, token: str | None, session) -> str:
 
 def clean_card(text: str) -> str:
     """Card prose without YAML front matter, code, tables, HTML or images."""
-    text = re.sub(r"\A---.*?\n---\s*\n", "", text, flags=re.S)
+    text = text.lstrip("\ufeff \t\r\n")
+    # Strip YAML front matter even with leading blanks, CRLF, trailing spaces, or EOF closing,
+    # without eating markdown prose, headings, or lists wrapped between horizontal rules.
+    fm = re.match(r"\A---[ \t]*\r?\n(?:(.*?)\r?\n)?---[ \t]*(?:\r?\n|\Z)", text, flags=re.S)
+    if fm:
+        body_lines = [ln for ln in (fm.group(1) or "").splitlines() if ln.strip()]
+        kv_re = re.compile(r"^[A-Za-z0-9_.-]+[ \t]*:")
+        if not body_lines or (
+            any(kv_re.match(ln) for ln in body_lines)
+            and all(ln.startswith((" ", "\t", "#", "-")) or kv_re.match(ln) for ln in body_lines)
+        ):
+            text = text[fm.end():]
+    # Strip a lone leading horizontal rule (---) before card prose.
+    text = re.sub(r"\A---[ \t]*(?:\r?\n|\Z)", "", text)
     text = re.sub(r"```.*?```", " ", text, flags=re.S)
     text = re.sub(r"<[^>]+>|!\[[^\]]*\]\([^)]*\)", " ", text)
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)

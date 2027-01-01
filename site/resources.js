@@ -37,11 +37,13 @@
   const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const num = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M"
     : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
-  const terms = () => (state.q.match(/"[^"]+"|\S+/g) || []).map((t) => fold(t.replace(/"/g, ""))).filter(Boolean);
+  const terms = () => ABN.parseTerms(state.q, fold);
+  const allForms = (ts) => [...new Set(ts.flatMap((t) => t.forms))];
 
   function hl(text, ts) {
-    if (!ts.length || !text) return esc(text);
-    const re = new RegExp(`(${ts.map(reEsc).sort((a, b) => b.length - a.length).join("|")})`, "gi");
+    const forms = allForms(ts);
+    if (!forms.length || !text) return esc(text);
+    const re = new RegExp(`(${forms.map(reEsc).sort((a, b) => b.length - a.length).join("|")})`, "gi");
     return String(text).split(re).map((p, i) => (i % 2 ? `<mark>${esc(p)}</mark>` : esc(p))).join("");
   }
 
@@ -86,7 +88,7 @@
 
   function compute() {
     const ts = terms();
-    const base = DATA.filter((r) => ts.every((t) => r._hay.includes(t)));
+    const base = DATA.filter((r) => ts.every((t) => t.forms.some((f) => r._hay.includes(f))));
     const counts = {};
     for (const g of GROUPS) {
       const c = {};
@@ -101,7 +103,8 @@
       name: (a, b) => a.id.localeCompare(b.id),
     }[state.sort] || ((a, b) => b.downloads - a.downloads);
     if (ts.length && state.sort === "downloads") {
-      list.sort((a, b) => (ts.some((t) => b._name.includes(t)) - ts.some((t) => a._name.includes(t))) || by(a, b));
+      const forms = allForms(ts);
+      list.sort((a, b) => (forms.some((f) => b._name.includes(f)) - forms.some((f) => a._name.includes(f))) || by(a, b));
     } else list.sort(by);
     return { ts, list, counts };
   }

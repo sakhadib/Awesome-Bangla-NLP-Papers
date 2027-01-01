@@ -37,29 +37,26 @@
   const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
   function parseQuery(q) {
-    const terms = [];
-    const re = /"([^"]+)"|(\S+)/g;
-    let m;
-    while ((m = re.exec(q))) {
-      const t = fold(m[1] || m[2]).trim();
-      if (t) terms.push(t);
-    }
-    return terms;
+    return ABN.parseTerms(q, fold);
   }
 
+  const allForms = (terms) => [...new Set(terms.flatMap((t) => t.forms))];
+
   function highlight(text, terms) {
-    if (!terms.length || !text) return esc(text);
+    const forms = allForms(terms);
+    if (!forms.length || !text) return esc(text);
     // Match on the original text, ignoring case; accents in the query are optional.
-    const pattern = terms.map((t) => reEsc(t)).sort((a, b) => b.length - a.length).join("|");
+    const pattern = forms.map((t) => reEsc(t)).sort((a, b) => b.length - a.length).join("|");
     const re = new RegExp(`(${pattern})`, "gi");
     return text.split(re).map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part))).join("");
   }
 
   function snippet(text, terms) {
-    if (!text || !terms.length) return "";
+    const forms = allForms(terms);
+    if (!text || !forms.length) return "";
     const low = text.toLowerCase();
     let at = -1;
-    for (const t of terms) {
+    for (const t of forms) {
       const i = low.indexOf(t);
       if (i >= 0 && (at < 0 || i < at)) at = i;
     }
@@ -118,11 +115,12 @@
   function score(p, terms) {
     let s = 0;
     for (const t of terms) {
-      if (!p._hay.includes(t)) return -1;
-      if (p._t.includes(t)) s += 6;
-      if (p._a.includes(t)) s += 4;
-      if (p._v.includes(t)) s += 1.5;
-      if (p._ab.includes(t)) s += 1;
+      const forms = t.forms || [t];
+      if (!forms.some((f) => p._hay.includes(f))) return -1;
+      if (forms.some((f) => p._t.includes(f))) s += 6;
+      if (forms.some((f) => p._a.includes(f))) s += 4;
+      if (forms.some((f) => p._v.includes(f))) s += 1.5;
+      if (forms.some((f) => p._ab.includes(f))) s += 1;
     }
     return s;
   }
@@ -269,8 +267,9 @@
   const EXTRA_LABELS = { arxiv: "arXiv", dataset: "Dataset", code: "Code", pdf: "PDF", page: "Website" };
 
   function paperHTML(p, terms, i) {
-    const titleMatch = terms.some((t) => p._t.includes(t));
-    const absMatch = terms.length && !titleMatch && terms.some((t) => p._ab.includes(t));
+    const forms = allForms(terms);
+    const titleMatch = forms.some((t) => p._t.includes(t));
+    const absMatch = forms.length && !titleMatch && forms.some((t) => p._ab.includes(t));
     const tags = [
       p.task && p.task !== "other" ? tagButton("task", p.task, "tag-task") : "",
       ...(p.c || []).map((c) => tagButton("c", c)),
