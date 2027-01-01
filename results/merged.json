@@ -2655,6 +2655,78 @@
   }
  },
  {
+  "key": "ahmed-etal-2024-investigation",
+  "title": "Investigation Emotion Dynamics in Bangla Social Media Text for Improved Emotion Detection",
+  "year": "2024",
+  "url": "https://doi.org/10.1109/COMPAS60761.2024.10795978",
+  "has_abstract": true,
+  "labels": {
+   "centrality": "primary",
+   "task": "sentiment_emotion",
+   "modality": "text",
+   "contributions": [
+    "evaluation"
+   ]
+  },
+  "include": true,
+  "review": [],
+  "notes": [],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0013,
+    "multilingual_many": 0.0015,
+    "multilingual_few": 0.0114,
+    "primary": 0.9858
+   },
+   "task_fits": 0.9954,
+   "task": {
+    "core_linguistics": 0.0011,
+    "generation_summarization": 0.0005,
+    "hate_abuse_misinformation": 0.0008,
+    "information_extraction": 0.0007,
+    "language_models_representations": 0.0009,
+    "llm_evaluation": 0.0005,
+    "machine_translation": 0.0004,
+    "ocr_handwriting": 0.0003,
+    "question_answering": 0.0003,
+    "sentiment_emotion": 0.9908,
+    "speech": 0.0006,
+    "text_classification": 0.003
+   },
+   "modality": {
+    "image_document": 0.0016,
+    "multimodal": 0.0028,
+    "speech_audio": 0.0016,
+    "text": 0.9939
+   },
+   "contributions": {
+    "dataset": 0.1946,
+    "method": 0.0871,
+    "evaluation": 0.8012,
+    "survey": 0.0098,
+    "shared_task": 0.0145,
+    "tool": 0.0217
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "sentiment_emotion",
+    "perplexity_pplx-decider-v1.2": "sentiment_emotion",
+    "typesafe_jev-1.16": "sentiment_emotion"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
   "key": "ahmed-etal-2025-bennumeval",
   "title": "BenNumEval: A Benchmark to Assess LLMs' Numerical Reasoning Capabilities in Bengali",
   "year": "2025",
@@ -16721,6 +16793,78 @@
   }
  },
  {
+  "key": "anon-2022-bangla-2",
+  "title": "Bangla Handwritten Character and Digit Recognition Using Deep Convolutional Neural Network on Augmented Dataset and Its Applications",
+  "year": "2022",
+  "url": "https://doi.org/10.1109/IMCOM53663.2022.9721634",
+  "has_abstract": false,
+  "labels": {
+   "centrality": "primary",
+   "task": "ocr_handwriting",
+   "modality": "image_document",
+   "contributions": []
+  },
+  "include": true,
+  "review": [],
+  "notes": [
+   "contribution method unsure (0.47)"
+  ],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0014,
+    "multilingual_many": 0.0032,
+    "multilingual_few": 0.0171,
+    "primary": 0.9784
+   },
+   "task_fits": 0.9937,
+   "task": {
+    "core_linguistics": 0.0008,
+    "generation_summarization": 0.0005,
+    "hate_abuse_misinformation": 0.0003,
+    "information_extraction": 0.0005,
+    "language_models_representations": 0.0007,
+    "llm_evaluation": 0.0005,
+    "machine_translation": 0.0006,
+    "ocr_handwriting": 0.9936,
+    "question_answering": 0.0003,
+    "sentiment_emotion": 0.0004,
+    "speech": 0.0009,
+    "text_classification": 0.0008
+   },
+   "modality": {
+    "image_document": 0.9909,
+    "multimodal": 0.0035,
+    "speech_audio": 0.0016,
+    "text": 0.004
+   },
+   "contributions": {
+    "dataset": 0.2934,
+    "method": 0.4669,
+    "evaluation": 0.2606,
+    "survey": 0.0142,
+    "shared_task": 0.0182,
+    "tool": 0.2213
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "ocr_handwriting",
+    "perplexity_pplx-decider-v1.2": "ocr_handwriting",
+    "typesafe_jev-1.16": "ocr_handwriting"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
   "key": "anon-2022-bcbid",
   "title": "BCBId: first Bangla comic dataset and its applications",
   "year": "2022",
@@ -19438,6 +19582,78 @@
     "google_gemini-decision-2": "speech",
     "perplexity_pplx-decider-v1.2": "speech",
     "typesafe_jev-1.16": "speech"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "anon-2023-improved-2",
+  "title": "An improved extrinsic monolingual plagiarism detection approach of the Bengali text",
+  "year": "2023",
+  "url": "https://doi.org/10.11591/ijece.v13i4.pp4256-4267",
+  "has_abstract": true,
+  "labels": {
+   "centrality": "primary",
+   "task": "other",
+   "modality": "text",
+   "contributions": [
+    "method"
+   ]
+  },
+  "include": true,
+  "review": [],
+  "notes": [],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.002,
+    "multilingual_many": 0.002,
+    "multilingual_few": 0.0149,
+    "primary": 0.9812
+   },
+   "task_fits": 0.2107,
+   "task": {
+    "core_linguistics": 0.0455,
+    "generation_summarization": 0.0458,
+    "hate_abuse_misinformation": 0.113,
+    "information_extraction": 0.0267,
+    "language_models_representations": 0.0274,
+    "llm_evaluation": 0.0072,
+    "machine_translation": 0.1558,
+    "ocr_handwriting": 0.0044,
+    "question_answering": 0.0072,
+    "sentiment_emotion": 0.0048,
+    "speech": 0.0061,
+    "text_classification": 0.5558
+   },
+   "modality": {
+    "image_document": 0.0027,
+    "multimodal": 0.0016,
+    "speech_audio": 0.0013,
+    "text": 0.9944
+   },
+   "contributions": {
+    "dataset": 0.0274,
+    "method": 0.9387,
+    "evaluation": 0.1279,
+    "survey": 0.0251,
+    "shared_task": 0.0368,
+    "tool": 0.0553
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "text_classification",
+    "perplexity_pplx-decider-v1.2": "machine_translation",
+    "typesafe_jev-1.16": "text_classification"
    }
   },
   "models": {
@@ -62979,6 +63195,78 @@
   }
  },
  {
+  "key": "habib-etal-2026-aligned",
+  "title": "Aligned in Form, Not in Meaning: The Comprehension - Containment Decoupling of LLM Safety in Low-Resource Bangla Derogatory Speech",
+  "year": "2026",
+  "url": "https://arxiv.org/abs/2608.02941",
+  "has_abstract": true,
+  "labels": {
+   "centrality": "primary",
+   "task": "llm_evaluation",
+   "modality": "text",
+   "contributions": [
+    "evaluation"
+   ]
+  },
+  "include": true,
+  "review": [],
+  "notes": [],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0015,
+    "multilingual_many": 0.0022,
+    "multilingual_few": 0.0585,
+    "primary": 0.9379
+   },
+   "task_fits": 0.9887,
+   "task": {
+    "core_linguistics": 0.006,
+    "generation_summarization": 0.0033,
+    "hate_abuse_misinformation": 0.1747,
+    "information_extraction": 0.0028,
+    "language_models_representations": 0.0055,
+    "llm_evaluation": 0.7896,
+    "machine_translation": 0.0028,
+    "ocr_handwriting": 0.0018,
+    "question_answering": 0.0017,
+    "sentiment_emotion": 0.003,
+    "speech": 0.0059,
+    "text_classification": 0.0028
+   },
+   "modality": {
+    "image_document": 0.0016,
+    "multimodal": 0.0022,
+    "speech_audio": 0.004,
+    "text": 0.9921
+   },
+   "contributions": {
+    "dataset": 0.0984,
+    "method": 0.0471,
+    "evaluation": 0.9764,
+    "survey": 0.0067,
+    "shared_task": 0.0102,
+    "tool": 0.0117
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "llm_evaluation",
+    "perplexity_pplx-decider-v1.2": "llm_evaluation",
+    "typesafe_jev-1.16": "llm_evaluation"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
   "key": "haider-alam-2025-comprehensive",
   "title": "A Comprehensive Text Optimization Approach to Bangla Summarization",
   "year": "2025",
@@ -63785,6 +64073,81 @@
     "google_gemini-decision-2": "llm_evaluation",
     "perplexity_pplx-decider-v1.2": "text_classification",
     "typesafe_jev-1.16": "text_classification"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "haque-etal-2026-comprehensive",
+  "title": "A Comprehensive Study on Bangla Shorthand Handwritten Character Recognition using Siamese Network and Few-Shot Learning",
+  "year": "2026",
+  "url": "https://doi.org/10.1109/PECCII70991.2026.11661944",
+  "has_abstract": true,
+  "labels": {
+   "centrality": "primary",
+   "task": "ocr_handwriting",
+   "modality": "image_document",
+   "contributions": [
+    "method",
+    "evaluation"
+   ]
+  },
+  "include": true,
+  "review": [],
+  "notes": [
+   "contribution evaluation unsure (0.66)"
+  ],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0011,
+    "multilingual_many": 0.0013,
+    "multilingual_few": 0.0089,
+    "primary": 0.9888
+   },
+   "task_fits": 0.9925,
+   "task": {
+    "core_linguistics": 0.0008,
+    "generation_summarization": 0.0004,
+    "hate_abuse_misinformation": 0.0003,
+    "information_extraction": 0.0005,
+    "language_models_representations": 0.0006,
+    "llm_evaluation": 0.0004,
+    "machine_translation": 0.0006,
+    "ocr_handwriting": 0.9945,
+    "question_answering": 0.0004,
+    "sentiment_emotion": 0.0002,
+    "speech": 0.0006,
+    "text_classification": 0.0008
+   },
+   "modality": {
+    "image_document": 0.9944,
+    "multimodal": 0.0021,
+    "speech_audio": 0.0011,
+    "text": 0.0025
+   },
+   "contributions": {
+    "dataset": 0.0105,
+    "method": 0.9439,
+    "evaluation": 0.657,
+    "survey": 0.0152,
+    "shared_task": 0.0084,
+    "tool": 0.0244
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "ocr_handwriting",
+    "perplexity_pplx-decider-v1.2": "ocr_handwriting",
+    "typesafe_jev-1.16": "ocr_handwriting"
    }
   },
   "models": {
