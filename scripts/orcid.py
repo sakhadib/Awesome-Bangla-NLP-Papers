@@ -206,14 +206,29 @@ def write(people: dict) -> None:
     OUT.write_text('{"source":"Public records from orcid.org, shown with the ORCID of each person","people":{\n' + lines + "\n}}\n", encoding="utf-8")
 
 
-def add_claims(people: dict) -> int:
+def current_cache(current: dict) -> dict:
+    """Keep published profiles only when the current page still has that ORCID."""
+    cached = live()
+    if not isinstance(cached, dict):
+        raise ValueError("invalid ORCID profile cache")
+    return {a: record for a, record in cached.items()
+            if a in current and isinstance(record, dict) and record.get("orcid") == current[a]["orcid"]}
+
+
+def restore_cache() -> None:
+    """On refresh failure, never restore profiles without a current association."""
+    try:
+        data = json.loads((SITE / "papers.json").read_text(encoding="utf-8"))
+        write(current_cache(candidates(data, {})))
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError):
+        write({})
+
+
+def add_claims(people: dict, data: dict, current: dict) -> int:
     """Read the claimed records that the website does not show yet, so nobody waits for the monthly update."""
-    if not (SITE / "papers.json").exists():
-        return 0
-    data = json.loads((SITE / "papers.json").read_text(encoding="utf-8"))
     ours = {norm(p["t"]) for p in data["papers"]} | {p["doi"].lower() for p in data["papers"] if p.get("doi")}
     new = 0
-    for a, c in candidates(data, {}).items():
+    for a, c in current.items():
         if not c["by_hand"] or people.get(a, {}).get("orcid") == c["orcid"]:
             continue
         try:
@@ -232,19 +247,20 @@ def add_claims(people: dict) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--reuse", action="store_true", help="use the file that is on the website now")
-    if ap.parse_args().reuse:
-        old = live()
-        new = add_claims(old)
+    reuse = ap.parse_args().reuse
+    data = json.loads((SITE / "papers.json").read_text(encoding="utf-8"))
+    C = candidates(data, {})
+    if reuse:
+        old = current_cache(C)
+        new = add_claims(old, data, C)
         write(old)
         print(f"kept {len(old) - new} ORCID profiles from the website, read {new} newly claimed")
         return 0
-    data = json.loads((SITE / "papers.json").read_text(encoding="utf-8"))
     metadata = json.loads((BIB_DIR / "openalex.json").read_text(encoding="utf-8"))["papers"]
     ours = {norm(p["t"]) for p in data["papers"]} | {p["doi"].lower() for p in data["papers"] if p.get("doi")}
-    C = candidates(data, metadata)
     session, people, failed, not_same = requests.Session(), {}, 0, 0
     try:
-        old = live()
+        old = current_cache(C)
     except (requests.RequestException, ValueError, KeyError):
         old = {}
     print(f"{len(C)} people have an ORCID")
@@ -276,9 +292,6 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (requests.RequestException, RuntimeError, ValueError, KeyError) as e:
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as e:
         print(f"::warning::ORCID profiles were not updated: {e}")
-        try:
-            write(live())
-        except Exception:                            # the pages are complete without them
-            write({})
+        restore_cache()
