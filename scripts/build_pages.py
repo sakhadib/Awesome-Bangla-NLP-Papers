@@ -335,15 +335,19 @@ def person_sidebar(ps, coauthors, names, profile, name, path, o=None):
         if len(cs) > 12:
             side += (f'<details class="rest"><summary>Show {len(cs) - 12} more</summary><p class="side-p">'
                      + ", ".join(f'<a href="{person_url(b)}">{esc(names[b])}</a>' for b, _ in cs[12:]) + "</p></details>")
-    if profile.get("orcid") and not o:
-        i = profile["orcid"]
-        side += f'<p class="side-p">ORCID (via OpenAlex): <a href="https://orcid.org/{esc(i)}">{esc(i)}</a></p>'
+    identifiers = []
+    if o or profile.get("orcid"):
+        i = o["orcid"] if o else profile["orcid"]
+        label = "ORCID" if o else "ORCID (via OpenAlex)"
+        identifiers.append(f'<li>{label}: {ov.a(ov.ORCID_BASE_URL + i, i)}</li>')
     if profile.get("openalex"):
-        side += '<p class="side-p">OpenAlex: ' + ", ".join(
-            f'<a href="https://openalex.org/{esc(i)}">{esc(i)}</a>' for i in profile["openalex"]) + '</p>'
+        links = ", ".join(ov.a("https://openalex.org/" + i, i) for i in profile["openalex"])
+        identifiers.append(f"<li>OpenAlex: {links}</li>")
+    if identifiers:
+        side += '<h2>Author identifiers</h2><ul class="side-l">' + "".join(identifiers) + "</ul>"
     if o:
         side += ('<p class="pg-fix">The biography, positions and links come from this person’s public '
-                 f'<a href="https://orcid.org/{o["orcid"]}">ORCID record</a>. Is this you? Change it there and this page follows next month.</p>')
+                 f'{ov.a(ov.ORCID_BASE_URL + o["orcid"], "ORCID record")}. Is this you? Change it there and this page follows next month.</p>')
     else:
         side += (f'<p class="pg-fix">Is this you? Your ORCID biography, positions and links can be shown here. '
                  f'<a href="{esc(fix_url("person", name, path))}">Send us your ORCID</a></p>')
